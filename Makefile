@@ -1,6 +1,7 @@
-.PHONY: help install install-python install-latex check-latex test offres cv lettre pdf clean
+.PHONY: help install install-python install-latex check-latex test offres rechercher cv lettre pdf clean
 
 PYTHON ?= python3
+CODEX ?= codex
 VENV := .venv
 PIP := $(VENV)/bin/python -m pip
 LATEXMK := latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error
@@ -13,6 +14,7 @@ help:
 	@echo "  make install-latex   Installe LaTeX si nécessaire (Debian/Ubuntu)"
 	@echo "  make test           Lance les tests"
 	@echo "  make offres         Liste les offres enregistrées"
+	@echo "  make rechercher     Lance la recherche des offres avec Codex"
 	@echo "  make cv             Compile le CV"
 	@echo "  make lettre         Compile la lettre"
 	@echo "  make pdf            Compile le CV et la lettre"
@@ -49,6 +51,10 @@ test: $(VENV)/bin/python
 
 offres: $(VENV)/bin/python
 	$(VENV)/bin/python -m candidatures.offres lister
+
+rechercher:
+	@command -v $(CODEX) >/dev/null || { echo "Commande Codex introuvable : installez ou ouvrez le CLI Codex." >&2; exit 1; }
+	$(CODEX) exec -C . "Lis RECHERCHE_OFFRES.md et, si disponible, data/profil.json. Cherche maintenant de nouvelles alternances sur plusieurs sites publics. Vérifie les offres et enregistre-les dans offres/catalogue.json avec l'outil du projet. Si le catalogue change, crée un commit limité à ce fichier et pousse-le sur origin/main. Résume les nouveaux liens et les incertitudes."
 
 cv: check-latex
 	mkdir -p $(OUTPUT)

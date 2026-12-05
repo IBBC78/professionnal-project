@@ -21,6 +21,7 @@ make lettre    # lettre seulement
 make test      # tests Python
 make clean     # fichiers de compilation
 make help      # toutes les commandes
+make rechercher # recherche des offres avec le CLI Codex
 ```
 
 Les sorties, données personnelles structurées (`data/`) et secrets sont ignorés par Git.
@@ -39,7 +40,7 @@ make offres
 Les statuts disponibles sont `a_etudier`, `retenue`, `postulee` et `ecartee`.
 Le même lien ne sera pas enregistré deux fois. Le profil de recherche local dans `data/profil.json` vise une alternance en Île-de-France, de préférence à Paris ou près des Yvelines, dans la data science ou le développement logiciel. Le début souhaité se situe entre décembre 2026 et septembre 2027, avec une fin visée en septembre 2028. Les intitulés précis, le jour de début et les autres contraintes restent à confirmer avant un score d'adéquation ou des candidatures en série.
 
-Pour lancer la recherche avec Codex à la demande, demandez-lui : « Suis [RECHERCHE_OFFRES.md](RECHERCHE_OFFRES.md), cherche de nouvelles alternances et ajoute les offres vérifiées au catalogue. » Les recherches régulières peuvent utiliser la même consigne.
+Pour lancer la recherche depuis un terminal où le CLI Codex est installé et connecté, exécutez `make rechercher`. La commande lance un agent Codex qui suit [RECHERCHE_OFFRES.md](RECHERCHE_OFFRES.md), vérifie les offres, met à jour le catalogue et pousse les nouveautés sur GitHub. Vous pouvez aussi demander la même recherche dans le chat. La veille quotidienne utilise cette consigne.
 
 ## Corrections du collage
 

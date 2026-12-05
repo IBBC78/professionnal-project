@@ -78,7 +78,7 @@ offres: $(VENV)/bin/python
 
 rechercher:
 	@command -v $(CODEX) >/dev/null || { echo "Commande Codex introuvable : installez ou ouvrez le CLI Codex." >&2; exit 1; }
-	$(CODEX) exec -C . --approve-for-me --model $(CODEX_MODEL) --config model_reasoning_effort=$(CODEX_REASONING) "Lis RECHERCHE_OFFRES.md et, si disponible, data/profil.json. Cherche maintenant de nouvelles alternances sur plusieurs sites publics. Vérifie les offres et enregistre-les dans offres/catalogue.json avec l'outil du projet. Si le catalogue change, crée un commit limité à ce fichier et pousse-le sur origin/main. Résume les nouveaux liens et les incertitudes."
+	$(CODEX) exec -C . --approve-for-me --model $(CODEX_MODEL) --config model_reasoning_effort=$(CODEX_REASONING) "Lis RECHERCHE_OFFRES.md et PROFIL.md. Cherche maintenant de nouvelles alternances sur plusieurs sites publics. Vérifie les offres et enregistre-les dans offres/catalogue.json avec l'outil du projet. Si le catalogue change, crée un commit limité à ce fichier et pousse-le sur origin/main. Résume les nouveaux liens et les incertitudes."
 
 cv: check-latex
 	mkdir -p $(OUTPUT)

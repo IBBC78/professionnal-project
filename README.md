@@ -28,7 +28,7 @@ Les sorties, données personnelles structurées (`data/`) et secrets sont ignor�
 
 ## Répertoire des offres
 
-Le catalogue des offres est `offres/catalogue.json` (suivi par Git). Le profil personnel reste dans `data/profil.json` (ignoré par Git).
+Le catalogue des offres est `offres/catalogue.json`. Le profil de référence est [PROFIL.md](PROFIL.md). Ces deux fichiers sont suivis par Git.
 Après `make install-python`, ajoutez une offre trouvée en ligne :
 
 ```sh
@@ -38,7 +38,7 @@ make offres
 ```
 
 Les statuts disponibles sont `a_etudier`, `retenue`, `postulee` et `ecartee`.
-Le même lien ne sera pas enregistré deux fois. Le profil de recherche local dans `data/profil.json` vise une alternance en Île-de-France, de préférence à Paris ou près des Yvelines, dans la data science ou le développement logiciel. Le début souhaité se situe entre décembre 2026 et septembre 2027, avec une fin visée en septembre 2028. Les intitulés précis, le jour de début et les autres contraintes restent à confirmer avant un score d'adéquation ou des candidatures en série.
+Le même lien ne sera pas enregistré deux fois. Le profil de recherche dans `PROFIL.md` vise une alternance en Île-de-France, de préférence à Paris ou près des Yvelines, dans la data science ou le développement logiciel. Le début souhaité se situe entre décembre 2026 et septembre 2027, avec une fin visée en septembre 2028. Les intitulés précis, le jour de début et les autres contraintes restent à confirmer avant un score d'adéquation ou des candidatures en série.
 
 Pour lancer la recherche depuis un terminal où le CLI Codex est installé et connecté, exécutez `make rechercher`. La commande lance `gpt-6-sol` avec un effort de raisonnement `low`, un accès en écriture au dépôt et une revue automatique des actions qui demandent une autorisation. Il suit [RECHERCHE_OFFRES.md](RECHERCHE_OFFRES.md), vérifie les offres, met à jour le catalogue et pousse les nouveautés sur GitHub. Vous pouvez aussi demander la même recherche dans le chat. La veille quotidienne utilise cette consigne.
 

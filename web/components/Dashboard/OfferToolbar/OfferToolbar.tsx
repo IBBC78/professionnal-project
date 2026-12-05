@@ -6,12 +6,16 @@ export default function OfferToolbar({
   status,
   onStatus,
   count,
+  mode,
+  onMode,
 }: {
   query: string;
   onQuery: (value: string) => void;
   status: string;
   onStatus: (value: string) => void;
   count: number;
+  mode: "template" | "codex";
+  onMode: (mode: "template" | "codex") => void;
 }) {
   return (
     <div className={styles.toolbar}>
@@ -38,6 +42,18 @@ export default function OfferToolbar({
           <option value="ecartee">Écartées</option>
         </select>
       </div>
+      <label className={styles.mode}>
+        <span>Génération</span>
+        <select
+          value={mode}
+          onChange={(event) =>
+            onMode(event.target.value as "template" | "codex")
+          }
+        >
+          <option value="template">Rapide</option>
+          <option value="codex">Avec Codex</option>
+        </select>
+      </label>
       <span className={styles.count}>
         {count} résultat{count > 1 ? "s" : ""}
       </span>

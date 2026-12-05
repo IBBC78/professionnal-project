@@ -1,32 +1,63 @@
 import { spawn } from "node:child_process";
 import { randomUUID } from "node:crypto";
+import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
+import path from "node:path";
 import type { Job } from "./types";
 import { repoRoot } from "./catalogue";
-const jobs = new Map<string, Job>();
-let active = false;
-const queue: Array<() => void> = [];
+
+const jobDir = path.join(repoRoot, "candidatures", "jobs");
+type QueueState = { active: boolean; queue: Array<() => void> };
+const shared = globalThis as typeof globalThis & {
+  __candidaturesQueue?: QueueState;
+};
+const state = (shared.__candidaturesQueue ??= { active: false, queue: [] });
+
+async function save(job: Job) {
+  await mkdir(jobDir, { recursive: true });
+  const target = path.join(jobDir, `${job.id}.json`);
+  const temporary = `${target}.${process.pid}.tmp`;
+  await writeFile(temporary, JSON.stringify(job));
+  await rename(temporary, target);
+}
+
+export async function getJob(id: string): Promise<Job | undefined> {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return undefined;
+  try {
+    return JSON.parse(await readFile(path.join(jobDir, `${id}.json`), "utf8"));
+  } catch {
+    return undefined;
+  }
+}
+
 function next() {
-  if (active) return;
-  const task = queue.shift();
+  if (state.active) return;
+  const task = state.queue.shift();
   if (task) {
-    active = true;
+    state.active = true;
     task();
   }
 }
-export function getJob(id: string) {
-  return jobs.get(id);
-}
-export function startJob(action: Job["action"], offerId?: string) {
+
+export async function startJob(
+  action: Job["action"],
+  offerId?: string,
+  mode: "template" | "codex" = "template",
+) {
   const job: Job = {
     id: randomUUID(),
     action,
     offerId,
+    mode,
     status: "running",
     startedAt: new Date().toISOString(),
   };
-  jobs.set(job.id, job);
-  const args = [action, ...(offerId ? [`OFFER_ID=${offerId}`] : [])];
-  queue.push(() => {
+  await save(job);
+  const args = [
+    action,
+    ...(offerId ? [`OFFER_ID=${offerId}`] : []),
+    `GENERATOR=${mode}`,
+  ];
+  state.queue.push(() => {
     const child = spawn("make", args, {
       cwd: repoRoot,
       env: process.env,
@@ -37,21 +68,26 @@ export function startJob(action: Job["action"], offerId?: string) {
       stream.on("data", (chunk: Buffer) => {
         output = (output + chunk.toString()).slice(-4000);
       });
-    child.on("error", (error) => {
-      job.status = "error";
-      job.message = error.message;
-      job.finishedAt = new Date().toISOString();
-      active = false;
-      next();
-    });
-    child.on("close", (code) => {
+    let finished = false;
+    async function finish(code: number | null, error?: Error) {
+      if (finished) return;
+      finished = true;
       job.status = code === 0 ? "success" : "error";
       job.message =
-        code === 0 ? "Terminé" : output.trim().slice(-800) || `Échec (${code})`;
+        error?.message ||
+        (code === 0
+          ? "Terminé"
+          : output.trim().slice(-800) || `Échec (${code})`);
       job.finishedAt = new Date().toISOString();
-      active = false;
-      next();
-    });
+      try {
+        await save(job);
+      } finally {
+        state.active = false;
+        next();
+      }
+    }
+    child.on("error", (error) => void finish(null, error));
+    child.on("close", (code) => void finish(code));
   });
   next();
   return job;

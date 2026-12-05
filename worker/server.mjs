@@ -1,12 +1,27 @@
 import { createServer } from "node:http";
-import { readFile, stat } from "node:fs/promises";
+import { mkdir, readFile, rename, stat, writeFile } from "node:fs/promises";
 import { spawn } from "node:child_process";
 import { randomUUID, timingSafeEqual } from "node:crypto";
 import path from "node:path";
 const root = path.resolve(import.meta.dirname, "..");
 const token = process.env.WORKER_TOKEN;
 if (!token) throw new Error("WORKER_TOKEN is required");
-const jobs = new Map();
+const jobDir = path.join(root, "candidatures", "jobs");
+async function saveJob(job) {
+  await mkdir(jobDir, { recursive: true });
+  const target = path.join(jobDir, `${job.id}.json`);
+  const temporary = `${target}.${process.pid}.tmp`;
+  await writeFile(temporary, JSON.stringify(job));
+  await rename(temporary, target);
+}
+async function getJob(id) {
+  if (!/^[0-9a-f-]{36}$/.test(id)) return undefined;
+  try {
+    return JSON.parse(await readFile(path.join(jobDir, `${id}.json`), "utf8"));
+  } catch {
+    return undefined;
+  }
+}
 let active = false;
 const queue = [];
 const json = (response, status, value) => {
@@ -43,6 +58,7 @@ function next() {
   const args = [
     job.action,
     ...(job.offerId ? [`OFFER_ID=${job.offerId}`] : []),
+    `GENERATOR=${job.mode || "template"}`,
   ];
   const child = spawn("make", args, {
     cwd: root,
@@ -54,21 +70,24 @@ function next() {
     stream.on("data", (chunk) => {
       output = (output + chunk.toString()).slice(-4000);
     });
-  child.on("error", (error) => {
-    job.status = "error";
-    job.message = error.message;
-    job.finishedAt = new Date().toISOString();
-    active = false;
-    next();
-  });
-  child.on("close", (code) => {
+  let finished = false;
+  async function finish(code, error) {
+    if (finished) return;
+    finished = true;
     job.status = code === 0 ? "success" : "error";
     job.message =
-      code === 0 ? "Terminé" : output.trim().slice(-800) || `Échec (${code})`;
+      error?.message ||
+      (code === 0 ? "Terminé" : output.trim().slice(-800) || `Échec (${code})`);
     job.finishedAt = new Date().toISOString();
-    active = false;
-    next();
-  });
+    try {
+      await saveJob(job);
+    } finally {
+      active = false;
+      next();
+    }
+  }
+  child.on("error", (error) => void finish(null, error));
+  child.on("close", (code) => void finish(code));
 }
 createServer(async (request, response) => {
   try {
@@ -85,7 +104,7 @@ createServer(async (request, response) => {
     )
       return json(response, 200, await availability(parts[1]));
     if (request.method === "GET" && parts[0] === "jobs") {
-      const job = jobs.get(parts[1]);
+      const job = await getJob(parts[1]);
       return json(
         response,
         job ? 200 : 404,
@@ -122,9 +141,11 @@ createServer(async (request, response) => {
       }
       const data = JSON.parse(body),
         action = data.action,
-        offerId = data.offerId;
+        offerId = data.offerId,
+        mode = data.mode || "template";
       if (
         !["rechercher", "cv", "lettre", "pdf"].includes(action) ||
+        !["template", "codex"].includes(mode) ||
         (action === "rechercher" && offerId) ||
         (action !== "rechercher" &&
           (!/^[a-f0-9]{12}$/.test(offerId || "") ||
@@ -135,10 +156,11 @@ createServer(async (request, response) => {
         id: randomUUID(),
         action,
         offerId,
+        mode,
         status: "running",
         startedAt: new Date().toISOString(),
       };
-      jobs.set(job.id, job);
+      await saveJob(job);
       queue.push(job);
       next();
       return json(response, 202, job);

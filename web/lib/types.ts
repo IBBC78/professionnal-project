@@ -13,6 +13,7 @@ export type Job = {
   id: string;
   action: "rechercher" | "cv" | "lettre" | "pdf";
   offerId?: string;
+  mode?: "template" | "codex";
   status: "running" | "success" | "error";
   message?: string;
   startedAt: string;

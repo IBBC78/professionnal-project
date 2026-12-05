@@ -4,6 +4,7 @@ PYTHON ?= python3
 CODEX ?= $(if $(wildcard .tools/node_modules/.bin/codex),.tools/node_modules/.bin/codex,codex)
 CODEX_MODEL ?= gpt-6-sol
 CODEX_REASONING ?= low
+GENERATOR ?= template
 VENV := .venv
 PIP := $(VENV)/bin/python -m pip
 LATEXMK := latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error
@@ -81,12 +82,13 @@ rechercher:
 	$(CODEX) exec -C . --approve-for-me --model $(CODEX_MODEL) --config model_reasoning_effort=$(CODEX_REASONING) "Lis RECHERCHE_OFFRES.md et, si disponible, data/profil.json. Cherche maintenant de nouvelles alternances sur plusieurs sites publics. Vérifie les offres et enregistre-les dans offres/catalogue.json avec l'outil du projet. Si le catalogue change, crée un commit limité à ce fichier et pousse-le sur origin/main. Résume les nouveaux liens et les incertitudes."
 
 cv: check-latex
-	@if [ -n "$(OFFER_ID)" ]; then $(PYTHON) scripts/generate_offer.py cv "$(OFFER_ID)"; else mkdir -p $(OUTPUT); TEXINPUTS=templates/cv//: $(LATEXMK) -output-directory=$(OUTPUT) templates/cv/cv.tex; fi
+	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py cv "$(OFFER_ID)"; else mkdir -p $(OUTPUT); TEXINPUTS=templates/cv//: $(LATEXMK) -output-directory=$(OUTPUT) templates/cv/cv.tex; fi
 
 lettre: check-latex
-	@if [ -n "$(OFFER_ID)" ]; then $(PYTHON) scripts/generate_offer.py lettre "$(OFFER_ID)"; else mkdir -p $(OUTPUT); $(LATEXMK) -output-directory=$(OUTPUT) templates/lettre/lettre.tex; fi
+	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py lettre "$(OFFER_ID)"; else mkdir -p $(OUTPUT); $(LATEXMK) -output-directory=$(OUTPUT) templates/lettre/lettre.tex; fi
 
-pdf: cv lettre
+pdf:
+	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py pdf "$(OFFER_ID)"; else $(MAKE) cv lettre; fi
 
 clean:
 	@if [ -d $(OUTPUT) ]; then latexmk -C -output-directory=$(OUTPUT) templates/cv/cv.tex templates/lettre/lettre.tex; fi

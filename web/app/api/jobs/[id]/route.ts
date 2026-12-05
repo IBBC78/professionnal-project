@@ -20,7 +20,7 @@ export async function GET(
       status: response.status,
     });
   }
-  const job = getJob(id);
+  const job = await getJob(id);
   return job
     ? NextResponse.json(job)
     : NextResponse.json({ error: "Tâche introuvable." }, { status: 404 });

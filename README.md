@@ -61,7 +61,7 @@ cp web/.env.example web/.env.local
 npm --prefix web run dev
 ```
 
-Ouvrir `http://localhost:3000`, saisir la clé d'accès affichée dans votre configuration, puis utiliser les actions. `make cv OFFER_ID=<id>`, `make lettre OFFER_ID=<id>` et `make pdf OFFER_ID=<id>` produisent les fichiers dans `candidatures/offres/<id>/`. Le CV reprend le modèle de référence ; la lettre utilise les informations de l'offre et un texte générique à relire avant envoi. Aucun dossier n'est envoyé automatiquement.
+Ouvrir `http://localhost:3000`, saisir la clé d'accès affichée dans votre configuration, puis utiliser les actions. `make cv OFFER_ID=<id>`, `make lettre OFFER_ID=<id>` et `make pdf OFFER_ID=<id>` produisent les fichiers dans `candidatures/offres/<id>/`. Le mode « Rapide » reprend le CV de référence et produit une lettre générique à partir des informations de l’offre. Le mode « Avec Codex » demande au CLI Codex, installé et authentifié sur la machine qui exécute Make, de rédiger un résumé de CV et trois paragraphes de lettre à partir des seuls faits du CV de référence et du catalogue. Les deux modes produisent des brouillons à relire avant envoi. En terminal : `make pdf OFFER_ID=<id> GENERATOR=codex`. Aucun dossier n'est envoyé automatiquement.
 
 ### Vercel et worker
 
@@ -71,4 +71,4 @@ Déployer `web/` comme projet Next.js sur Vercel (Root Directory : `web`). Confi
 WORKER_TOKEN=une-cle-longue PORT=3001 node worker/server.mjs
 ```
 
-Le worker expose le catalogue, les tâches et les PDF. Restreindre son accès réseau au serveur Next.js et conserver les deux secrets hors de Git. Les PDF sont stockés sur son disque persistant. Pour plusieurs instances ou une disponibilité après redémarrage, remplacer la file en mémoire par une file et un stockage partagés ; les tâches en cours sont perdues si le worker redémarre.
+Le worker expose le catalogue, les tâches et les PDF. Restreindre son accès réseau au serveur Next.js et conserver les deux secrets hors de Git. Les PDF sont stockés sur son disque persistant. Pour plusieurs instances ou une disponibilité après redémarrage, remplacer la file en mémoire par une file et un stockage partagés ; les tâches en cours peuvent être interrompues si le worker redémarre. Le suivi des tâches terminées est conservé dans `candidatures/jobs/`.

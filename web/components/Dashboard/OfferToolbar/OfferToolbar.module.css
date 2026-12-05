@@ -54,3 +54,21 @@
     text-align: right;
   }
 }
+
+.mode {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  color: var(--muted);
+  font-size: 12px;
+  white-space: nowrap;
+}
+.mode select {
+  border: 1px solid var(--line);
+  border-radius: 9px;
+  background: white;
+  color: var(--green);
+  padding: 10px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}

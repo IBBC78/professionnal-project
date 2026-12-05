@@ -20,6 +20,7 @@ export default function Dashboard({
     [availability, setAvailability] = useState(initialAvailability),
     [query, setQuery] = useState(""),
     [status, setStatus] = useState("tous"),
+    [mode, setMode] = useState<"template" | "codex">("template"),
     [token, setToken] = useState(""),
     [unlocked, setUnlocked] = useState(false),
     [job, setJob] = useState<Job | null>(null),
@@ -46,13 +47,35 @@ export default function Dashboard({
       .catch(() => {});
   }, []);
   useEffect(() => {
+    if (!unlocked) return;
+    const id = sessionStorage.getItem("active-job");
+    if (id) {
+      fetch(`/api/jobs/${id}`, { cache: "no-store" })
+        .then((response) => (response.ok ? response.json() : null))
+        .then((saved) => {
+          if (saved?.status === "running") setJob(saved);
+          else sessionStorage.removeItem("active-job");
+        })
+        .catch(() => {});
+    }
+  }, [unlocked]);
+  useEffect(() => {
     if (!job || job.status !== "running" || !unlocked) return;
     const timer = setInterval(async () => {
       try {
         const response = await fetch(`/api/jobs/${job.id}`, {
           cache: "no-store",
         });
-        if (!response.ok) return;
+        if (!response.ok) {
+          setJob({
+            ...job,
+            status: "error",
+            message: "Suivi de la tâche indisponible. Relancez la génération.",
+          });
+          setNotice("Suivi de la tâche indisponible. Relancez la génération.");
+          sessionStorage.removeItem("active-job");
+          return;
+        }
         const next: Job = await response.json();
         setJob(next);
         if (next.status !== "running") {
@@ -61,6 +84,7 @@ export default function Dashboard({
               ? "Opération terminée."
               : next.message || "La commande a échoué.",
           );
+          sessionStorage.removeItem("active-job");
           refresh();
         }
       } catch {}
@@ -77,12 +101,17 @@ export default function Dashboard({
       const response = await fetch("/api/actions", {
         method: "POST",
         headers: { "content-type": "application/json" },
-        body: JSON.stringify({ action, offerId }),
+        body: JSON.stringify({
+          action,
+          offerId,
+          mode: action === "rechercher" ? "template" : mode,
+        }),
       });
       const data = await response.json();
       if (!response.ok)
         throw new Error(data.error || "Impossible de lancer la commande.");
       setJob(data);
+      sessionStorage.setItem("active-job", data.id);
       setNotice("Commande lancée.");
     } catch (error) {
       setNotice(error instanceof Error ? error.message : "Erreur inconnue.");
@@ -191,6 +220,8 @@ export default function Dashboard({
             status={status}
             onStatus={setStatus}
             count={filtered.length}
+            mode={mode}
+            onMode={setMode}
           />
           <OfferTable
             offers={filtered}

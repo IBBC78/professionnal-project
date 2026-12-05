@@ -9,6 +9,16 @@ import OfferTable from "./OfferTable/OfferTable";
 import PdfPreview from "./PdfPreview/PdfPreview";
 import styles from "./Dashboard.module.css";
 type Availability = Record<string, { cv: boolean; lettre: boolean }>;
+function uniqueOffers(offers: Offer[]): Offer[] {
+  const byId = new Map<string, Offer>();
+  for (const offer of offers) {
+    const previous = byId.get(offer.id);
+    if (!previous || offer.ajoutee_le > previous.ajoutee_le) {
+      byId.set(offer.id, offer);
+    }
+  }
+  return [...byId.values()];
+}
 export default function Dashboard({
   locale,
   initialOffers,
@@ -20,7 +30,7 @@ export default function Dashboard({
   initialAvailability: Availability;
   actionsEnabled: boolean;
 }) {
-  const [offers, setOffers] = useState(initialOffers),
+  const [offers, setOffers] = useState(() => uniqueOffers(initialOffers)),
     [availability, setAvailability] = useState(initialAvailability),
     [query, setQuery] = useState(""),
     [status, setStatus] = useState("tous"),
@@ -41,7 +51,7 @@ export default function Dashboard({
       });
       if (response.ok) {
         const data = await response.json();
-        setOffers(data.offers);
+        setOffers(uniqueOffers(data.offers));
         setAvailability(data.availability);
       }
     } catch {}

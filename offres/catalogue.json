@@ -58,5 +58,45 @@
     "source": "ISCOD",
     "statut": "a_etudier",
     "ajoutee_le": "2026-12-05T19:57:53.805861+00:00"
+  },
+  {
+    "id": "05a212441b95",
+    "titre": "Apprenti Développeur Informatique sur Applications Web H/F",
+    "entreprise": "Siège de l'AP-HP",
+    "lieu": "Paris (75)",
+    "url": "https://www.hellowork.com/fr-fr/emplois/79532798.html",
+    "source": "Hellowork",
+    "statut": "a_etudier",
+    "ajoutee_le": "2026-12-05T22:21:22.451757+00:00"
+  },
+  {
+    "id": "d0d90e298a91",
+    "titre": "Chargé d'Etudes Data Analyste (H/F)-Alternance",
+    "entreprise": "Allianz France",
+    "lieu": "Puteaux (92)",
+    "url": "https://www.welcometothejungle.com/fr/companies/allianz/jobs/charge-d-etudes-data-analyste-h-f-alternance_puteaux",
+    "source": "Welcome to the Jungle",
+    "statut": "a_etudier",
+    "ajoutee_le": "2026-12-05T22:21:22.532769+00:00"
+  },
+  {
+    "id": "e546165883d3",
+    "titre": "Data / BI & Innovation (F/H) - Alternant",
+    "entreprise": "Carrefour",
+    "lieu": "Massy (91)",
+    "url": "https://www.welcometothejungle.com/fr/companies/carrefour/jobs/alternant-charge-de-mission-marketing-digital-acquisition_massy",
+    "source": "Welcome to the Jungle",
+    "statut": "a_etudier",
+    "ajoutee_le": "2026-12-05T22:21:22.617831+00:00"
+  },
+  {
+    "id": "e8612a24550a",
+    "titre": "Alternance Data & IA : Chargé.e de la qualité des données H/F",
+    "entreprise": "Groupe VYV",
+    "lieu": "Paris 13e (75)",
+    "url": "https://www.welcometothejungle.com/fr/companies/groupe-vyv/jobs/alternance-data-ia-charge-e-de-la-qualite-des-donnees-h-f_paris",
+    "source": "Welcome to the Jungle",
+    "statut": "a_etudier",
+    "ajoutee_le": "2026-12-05T22:21:22.683176+00:00"
   }
 ]

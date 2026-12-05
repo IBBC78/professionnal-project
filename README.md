@@ -5,20 +5,22 @@ Socle Python et modèles LaTeX de référence. Aucun appel IA ni recherche d'off
 ## Installation
 
 ```sh
-python3 -m venv .venv
-.venv/bin/python -m pip install -e .
+make install
 ```
 
-La compilation nécessite `latexmk`, `pdflatex`, `moderncv` et les paquets LaTeX utilisés par les modèles.
+Cette commande crée `.venv`, installe le projet Python et vérifie les dépendances LaTeX. Si elles manquent, elle les installe avec `apt-get` sur Debian/Ubuntu (droits administrateur requis). Sur un autre système, installez `latexmk`, `pdflatex`, `moderncv` et les paquets LaTeX utilisés par les modèles avec votre gestionnaire de paquets.
 
 ## Compilation
 
 Depuis la racine du dépôt :
 
 ```sh
-mkdir -p candidatures/references
-TEXINPUTS=templates/cv//: latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=candidatures/references templates/cv/cv.tex
-latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error -output-directory=candidatures/references templates/lettre/lettre.tex
+make pdf       # CV et lettre
+make cv        # CV seulement
+make lettre    # lettre seulement
+make test      # tests Python
+make clean     # fichiers de compilation
+make help      # toutes les commandes
 ```
 
 Les sorties, données personnelles structurées (`data/`) et secrets sont ignorés par Git.

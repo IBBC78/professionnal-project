@@ -49,3 +49,34 @@ Le CV fourni dans le message avait des antislashs de fin de ligne, des URL écha
 ## Étape suivante
 
 Définir les sources et critères de recherche, puis produire des copies personnalisées des modèles et compiler les PDF dans `candidatures/`.
+
+## Interface web Next.js
+
+L'application est dans `web/`. Démarrage local :
+
+```sh
+npm install --prefix web
+cp web/.env.example web/.env.local
+# Renseigner DASHBOARD_TOKEN dans web/.env.local
+npm --prefix web run dev
+```
+
+Ouvrir `http://localhost:3000/fr` pour générer en français ou `http://localhost:3000/en` pour générer en anglais. Le sélecteur FR/EN en haut de page change la langue des CV et lettres produits. Les PDF sont séparés dans `candidatures/offres/<id>/<fr|en>/` ; les templates LaTeX originaux restent dans `templates/`.
+
+Le mode « Avec Codex » est sélectionné par défaut. Codex lit [CV.md](CV.md), le template de la langue choisie et les seules informations de l'offre. Il reformule l'accroche et les onze puces existantes, sans modifier la structure du CV, puis rédige trois paragraphes de lettre. Le mode « Rapide » copie le CV du template et crée une lettre générique. Si le texte Codex déborde sur une deuxième page, le générateur reprend progressivement des phrases du template et le signale. Dans les deux cas, la sortie est un brouillon à relire avant candidature. Le CLI Codex doit être installé et connecté sur la machine qui exécute Make ; aucune candidature n'est envoyée automatiquement.
+
+```sh
+make cv OFFER_ID=<id> LOCALE=fr GENERATOR=codex
+make lettre OFFER_ID=<id> LOCALE=en GENERATOR=codex
+make pdf OFFER_ID=<id> LOCALE=fr GENERATOR=template
+```
+
+### Vercel et worker
+
+Déployer `web/` comme projet Next.js sur Vercel (Root Directory : `web`). Configurer `DASHBOARD_TOKEN`, `WORKER_URL` et `WORKER_TOKEN`. Le worker fourni dans `worker/server.mjs` doit tourner sur une machine persistante avec ce dépôt, Python, Codex, LaTeX et Poppler (`pdfinfo`) installés :
+
+```sh
+WORKER_TOKEN=une-cle-longue PORT=3001 node worker/server.mjs
+```
+
+Le worker expose le catalogue, les tâches et les PDF. Restreindre son accès réseau au serveur Next.js et conserver les deux secrets hors de Git. Les PDF sont stockés sur son disque persistant. Pour plusieurs instances ou une disponibilité après redémarrage, remplacer la file en mémoire par une file et un stockage partagés ; les tâches en cours peuvent être interrompues si le worker redémarre. Le suivi des tâches terminées est conservé dans `candidatures/jobs/`.

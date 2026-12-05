@@ -16,3 +16,6 @@ __pycache__/
 *.pem
 
 *.egg-info/
+/web/node_modules/
+/web/.next/
+/web/*.tsbuildinfo

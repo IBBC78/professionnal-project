@@ -1,0 +1,52 @@
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0d2729a8;
+  z-index: 20;
+}
+.panel {
+  position: fixed;
+  z-index: 21;
+  inset: 4vh 8vw;
+  background: #fff;
+  border-radius: 16px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 25px 80px #06191550;
+}
+.header {
+  height: 60px;
+  flex: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
+}
+.header div {
+  display: flex;
+  gap: 13px;
+  align-items: center;
+}
+.header a,
+.header button {
+  border: 0;
+  background: none;
+  color: var(--green);
+  display: grid;
+  place-items: center;
+  padding: 5px;
+}
+.panel iframe {
+  border: 0;
+  width: 100%;
+  flex: 1;
+}
+@media (max-width: 700px) {
+  .panel {
+    inset: 2vh 2vw;
+  }
+}

@@ -1,0 +1,79 @@
+.row {
+  border-bottom: 1px solid #edf0ec;
+}
+.row:last-child {
+  border-bottom: 0;
+}
+.row:hover {
+  background: #fcfdfb;
+}
+.row td {
+  padding: 17px 18px;
+  vertical-align: middle;
+}
+.offer {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-width: 250px;
+}
+.avatar {
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  background: #ecf2e8;
+  color: #4b6b5d;
+  font-size: 11px;
+  font-weight: 800;
+}
+.title {
+  font-size: 13px;
+  font-weight: 750;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  line-height: 1.4;
+}
+.title:hover {
+  color: var(--green);
+}
+.company {
+  display: block;
+  color: #9aa5a0;
+  font-size: 11px;
+  margin-top: 3px;
+}
+.place,
+.date {
+  font-size: 12px;
+  color: #677a73;
+  white-space: nowrap;
+}
+.status {
+  border-radius: 6px;
+  display: inline-block;
+  padding: 6px 8px;
+  font-size: 11px;
+  font-weight: 650;
+  white-space: nowrap;
+}
+.a_etudier {
+  color: #a57535;
+  background: #fcf3e5;
+}
+.retenue {
+  color: #25745e;
+  background: #e8f5ee;
+}
+.postulee {
+  color: #3f659c;
+  background: #eaf1fa;
+}
+.ecartee {
+  color: #797d83;
+  background: #f0f0f0;
+}

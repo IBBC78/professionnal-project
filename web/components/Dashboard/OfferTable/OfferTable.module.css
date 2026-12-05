@@ -1,0 +1,53 @@
+.frame {
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  overflow: hidden;
+}
+.scroll {
+  overflow-x: auto;
+}
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 940px;
+}
+.table th {
+  height: 46px;
+  background: #f8faf8;
+  text-align: left;
+  padding: 0 18px;
+  color: #82918b;
+  font-size: 10px;
+  letter-spacing: 0.12em;
+  font-weight: 800;
+  border-bottom: 1px solid var(--line);
+}
+.table th:first-child {
+  width: 32%;
+}
+.table th:nth-child(2) {
+  width: 17%;
+}
+.table th:nth-child(3) {
+  width: 11%;
+}
+.table th:nth-child(4) {
+  width: 11%;
+}
+.table th button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  letter-spacing: inherit;
+  padding: 8px 0;
+}
+.table th button span {
+  color: var(--green);
+}
+.empty {
+  text-align: center;
+  padding: 46px;
+  color: var(--muted);
+  font-size: 14px;
+}

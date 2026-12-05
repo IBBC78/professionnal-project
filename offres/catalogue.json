@@ -48,5 +48,25 @@
     "source": "Alter Recrut",
     "statut": "a_etudier",
     "ajoutee_le": "2026-12-05T18:30:45.036929+00:00"
+  },
+  {
+    "id": "76cc08bc2926",
+    "titre": "Développeur Data en alternance",
+    "entreprise": "setec tpi",
+    "lieu": "Paris (75)",
+    "url": "https://setec.nous-recrutons.fr/poste/vdez46b4um-developpeur-data-en-alternance-hf",
+    "source": "setec Careers",
+    "statut": "a_etudier",
+    "ajoutee_le": "2026-12-05T18:53:03.467345+00:00"
+  },
+  {
+    "id": "5c69ac51b2f9",
+    "titre": "Concepteur-développeur Salesforce",
+    "entreprise": "Paris Habitat",
+    "lieu": "Paris 5e (75)",
+    "url": "https://www.hellowork.com/fr-fr/emplois/86094407.html",
+    "source": "Hellowork",
+    "statut": "a_etudier",
+    "ajoutee_le": "2026-12-05T18:53:06.343294+00:00"
   }
 ]

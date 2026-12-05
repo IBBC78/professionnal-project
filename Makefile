@@ -1,4 +1,4 @@
-.PHONY: help install install-python install-latex check-latex test cv lettre pdf clean
+.PHONY: help install install-python install-latex check-latex test offres cv lettre pdf clean
 
 PYTHON ?= python3
 VENV := .venv
@@ -12,6 +12,7 @@ help:
 	@echo "  make install-python  Installe le projet dans .venv"
 	@echo "  make install-latex   Installe LaTeX si nécessaire (Debian/Ubuntu)"
 	@echo "  make test           Lance les tests"
+	@echo "  make offres         Liste les offres enregistrées"
 	@echo "  make cv             Compile le CV"
 	@echo "  make lettre         Compile la lettre"
 	@echo "  make pdf            Compile le CV et la lettre"
@@ -45,6 +46,9 @@ test: $(VENV)/bin/python
 	@if find tests -name 'test_*.py' -print -quit | grep -q .; then \
 		$(VENV)/bin/python -m unittest discover -s tests; \
 	else echo "Aucun test Python pour le moment."; fi
+
+offres: $(VENV)/bin/python
+	$(VENV)/bin/python -m candidatures.offres lister
 
 cv: check-latex
 	mkdir -p $(OUTPUT)

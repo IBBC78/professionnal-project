@@ -25,10 +25,26 @@ make help      # toutes les commandes
 
 Les sorties, données personnelles structurées (`data/`) et secrets sont ignorés par Git.
 
+## Répertoire des offres
+
+Le catalogue des offres est `offres/catalogue.json` (suivi par Git). Le profil personnel reste dans `data/profil.json` (ignoré par Git).
+Après `make install-python`, ajoutez une offre trouvée en ligne :
+
+```sh
+.venv/bin/python -m candidatures.offres ajouter --titre "Développeur Python" --entreprise "Exemple" --lieu "Paris" --url "https://example.com/offre/123" --source "Site de l'entreprise"
+make offres
+.venv/bin/python -m candidatures.offres statut ID retenue
+```
+
+Les statuts disponibles sont `a_etudier`, `retenue`, `postulee` et `ecartee`.
+Le même lien ne sera pas enregistré deux fois. Le profil de recherche local dans `data/profil.json` vise une alternance en Île-de-France, de préférence à Paris ou près des Yvelines, dans la data science ou le développement logiciel. Le début souhaité se situe entre décembre 2026 et septembre 2027, avec une fin visée en septembre 2028. Les intitulés précis, le jour de début et les autres contraintes restent à confirmer avant un score d'adéquation ou des candidatures en série.
+
+Pour lancer la recherche avec Codex à la demande, demandez-lui : « Suis [RECHERCHE_OFFRES.md](RECHERCHE_OFFRES.md), cherche de nouvelles alternances et ajoute les offres vérifiées au catalogue. » Les recherches régulières peuvent utiliser la même consigne.
+
 ## Corrections du collage
 
 Le CV fourni dans le message avait des antislashs de fin de ligne, des URL échappées et `tabular\*`; ces artefacts ont été retirés. Dans la lettre, les `**` Markdown entourant la signature ont été retirés. La classe `resume` est chargée via `TEXINPUTS`. La lettre conserve le style `classic`, mais utilise son option `nosymbols` car `fontawesome5.sty` manque dans cette installation et le gestionnaire de paquets système Cloud n’est pas présent ; `microtype` désactive l’expansion, incompatible avec la police non vectorielle installée. Les modèles et leur contenu sont autrement conservés.
 
 ## Étape suivante
 
-Définir un schéma local de données personnelles et d'offre, puis produire des copies personnalisées des modèles et compiler les PDF dans `candidatures/`. Les offres et candidatures ne sont pas traitées dans ce socle.
+Définir les sources et critères de recherche, puis produire des copies personnalisées des modèles et compiler les PDF dans `candidatures/`.

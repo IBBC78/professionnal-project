@@ -1,6 +1,7 @@
 .frame {
   border: 1px solid var(--line);
-  border-radius: 12px;
+  border-radius: 10px;
+  background: var(--white);
   overflow: hidden;
 }
 .scroll {
@@ -9,30 +10,29 @@
 .table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 940px;
+  min-width: 900px;
 }
 .table th {
-  height: 46px;
-  background: #f8faf8;
+  height: 45px;
   text-align: left;
   padding: 0 18px;
-  color: #82918b;
-  font-size: 10px;
-  letter-spacing: 0.12em;
-  font-weight: 800;
   border-bottom: 1px solid var(--line);
+  color: var(--muted);
+  font-size: 10px;
+  letter-spacing: 0.11em;
+  font-weight: 800;
 }
 .table th:first-child {
   width: 32%;
 }
 .table th:nth-child(2) {
-  width: 17%;
+  width: 15%;
 }
 .table th:nth-child(3) {
-  width: 11%;
+  width: 12%;
 }
 .table th:nth-child(4) {
-  width: 11%;
+  width: 12%;
 }
 .table th button {
   border: 0;
@@ -40,14 +40,30 @@
   color: inherit;
   font: inherit;
   letter-spacing: inherit;
-  padding: 8px 0;
+  padding: 9px 0;
+  text-align: left;
 }
 .table th button span {
-  color: var(--green);
+  color: var(--accent);
 }
 .empty {
   text-align: center;
-  padding: 46px;
+  padding: 44px 18px;
   color: var(--muted);
   font-size: 14px;
+}
+@media (max-width: 800px) {
+  .scroll {
+    overflow: visible;
+  }
+  .table {
+    min-width: 0;
+    display: block;
+  }
+  .table thead {
+    display: none;
+  }
+  .table tbody {
+    display: grid;
+  }
 }

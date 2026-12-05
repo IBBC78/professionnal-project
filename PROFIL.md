@@ -1,102 +1,110 @@
-# Profil de référence — Ibrahima Baldé Cissé
+# Profil de Référence — Ibrahima Baldé Cissé
 
-Ce fichier est la référence pour rechercher des offres et personnaliser les candidatures. Il rassemble les informations communiquées dans le brief de recherche et celles présentes dans les modèles du dépôt. Ne pas ajouter de faits absents de ce profil ou des documents fournis. En cas de divergence future, demander une confirmation avant de modifier un fait personnel ou un critère de recherche.
+> **Rôle du document** : Source de vérité unique pour le filtrage d'offres et la génération des CV (`CV.md`) et lettres de motivation (`LM.md`).  
+> **Règle d'or** : **Zéro extrapolation.** Ne jamais ajouter de fait absent de ce document ou des templates fournis. En cas de divergence future, demander confirmation avant de modifier un fait personnel ou un critère de recherche.
 
-Le modèle de CV affiche actuellement « Ibrahima Balde Cisse » : conserver ce choix typographique tant que son rendu n'a pas été vérifié. Le modèle de lettre et le présent fichier utilisent « Ibrahima Baldé Cissé ».
+---
 
-## Identité et coordonnées
+## 1. Identité & Coordonnées
 
-- Nom : Ibrahima Baldé Cissé.
-- Localisation : Paris, France.
-- Téléphone indiqué dans les modèles : +33 7 83 09 96 74.
-- Courriel indiqué dans les modèles : ibrahima.balde.cisse@gmail.com.
-- Profil LinkedIn indiqué dans le CV : <https://www.linkedin.com/in/ibrahimabaldecisse>.
-- Vérifier les coordonnées dans les modèles avant toute diffusion externe, conformément au README du dépôt.
+| Champ | Valeur de référence | Note technique / Vérification |
+| :--- | :--- | :--- |
+| **Nom complet** | Ibrahima Baldé Cissé | Le template CV utilise `Ibrahima Balde Cisse` (sans accents) : conserver ce choix typographique tant que le rendu PDF n'a pas été vérifié. La lettre et ce fichier utilisent la forme accentuée. |
+| **Localisation** | Paris, France | — |
+| **Téléphone** | `+33 7 83 09 96 74` | Vérifier la cohérence dans les templates avant toute diffusion externe (`README.md`). |
+| **Courriel** | `ibrahima.balde.cisse@gmail.com` | Vérifier avant diffusion externe. |
+| **LinkedIn** | [linkedin.com/in/ibrahimabaldecisse](https://www.linkedin.com/in/ibrahimabaldecisse) | Indiqué dans le CV. |
 
-## Formation
+---
 
-- Étudiant en deuxième année du cycle ingénieur à CY Tech, à Cergy, en filière génie informatique. Cette formulation doit servir à vérifier l'adéquation avec le niveau d'études et la spécialité demandés dans les offres.
-- Études à CY Tech commencées en 2023.
-- Diplôme attendu en septembre 2028, selon le brief de recherche ; le CV indique seulement « Expected 2028 ».
-- Pour 2026–2027, le CV mentionne les enseignements suivants : algorithmique avancée, bases de données avancées et NoSQL, programmation fonctionnelle, analyse de données, statistique inférentielle et séries temporelles. Les présenter comme enseignements mentionnés par le CV, sans supposer qu'ils ont tous déjà été validés.
+## 2. Formation & Enseignements
 
-## Expérience professionnelle — Base for Music
+* **Établissement** : **CY Tech** (Cergy) — Étudiant en **2e année du cycle ingénieur**, filière **Génie Informatique**.
+* **Période** : Début des études en **2023** ; diplôme attendu en **septembre 2028** *(le CV mentionne uniquement « Expected 2028 »)*.
+* **Enseignements mentionnés (2026–2027)** : Algorithmique avancée, bases de données avancées et NoSQL, programmation fonctionnelle, analyse de données, statistique inférentielle, séries temporelles.
+  * *Contrainte* : Présenter ces matières comme des enseignements suivis/mentionnés par le CV, **sans supposer qu'ils ont tous déjà été validés**.
 
-- Poste : développeur Full Stack en apprentissage, à Paris, depuis septembre 2025.
-- Refonte d'un tableau de bord d'analyse pour artistes comprenant plus de dix pages. Le CV décrit une contribution aux fonctionnalités frontend et aux API backend avec React, NestJS, SQL et Kysely.
-- Intégration des API Spotify, HubSpot et Soundcharts.
-- Travail sur des sources de données hétérogènes, des valeurs manquantes et des fréquences de mise à jour différentes.
-- Investigation des valeurs manquantes et des intervalles de mise à jour incohérents susceptibles de fausser les visualisations de séries temporelles et les indicateurs de campagne.
-- Harmonisation des données côté backend, notamment par propagation de la dernière valeur connue et alignement des intervalles temporels sur la fréquence de mise à jour des sources.
-- Contribution aux tests automatisés, aux revues de code et à des fonctionnalités d'authentification par jeton.
-- Ne pas déduire de ces éléments des résultats chiffrés, une responsabilité exclusive sur l'ensemble du produit ou une expertise non attestée.
+---
 
-## Projets académiques
+## 3. Expérience Professionnelle (Faits attestés)
 
-### SmartRace — plateforme de gestion de course automobile en temps réel
+### Développeur Full Stack en apprentissage — Base for Music (Paris | Depuis septembre 2025)
+* **Produit & Périmètre** : Contribution à la refonte d'un tableau de bord d'analyse pour artistes (plus de 10 pages), sur les volets frontend et API backend (**React, NestJS, SQL, Kysely**).
+* **Intégrations tierces** : Connexion aux API **Spotify**, **HubSpot** et **Soundcharts**.
+* **Ingénierie des données & Séries temporelles** :
+  * Traitement de sources de données hétérogènes, de valeurs manquantes et de fréquences de mise à jour variables.
+  * Investigation des valeurs manquantes et des intervalles incohérents faussant les visualisations de séries temporelles et les indicateurs de campagne.
+  * Harmonisation côté backend : propagation de la dernière valeur connue (*forward fill*) et alignement des intervalles temporels sur la fréquence de mise à jour des sources.
+* **Qualité & Sécurité** : Contribution aux tests automatisés, aux revues de code et à des fonctionnalités d'authentification par jeton.
+* **Garde-fou strict** : Ne déduire de cette expérience **aucun résultat chiffré**, **aucune responsabilité exclusive** sur le produit, ni **aucune expertise non attestée**.
 
-- Conception et développement d'une plateforme avec TypeScript et AdonisJS, comprenant des composants backend et une base de données.
-- Moteur de simulation générant des temps au tour, des résultats par secteur, des classements et des événements de course en direct.
-- Diffusion des événements en temps réel avec Socket.IO.
-- Base de données PostgreSQL/Supabase ; backend conteneurisé avec Docker.
+---
 
-### C-Wire — traitement de données de centrales électriques
+## 4. Projets Académiques (Faits attestés)
 
-- Application en C utilisant des arbres AVL et des outils en ligne de commande Unix pour traiter des jeux de données de centrales électriques.
-- Le CV qualifie ces jeux de données de volumineux, sans indiquer leur taille ni une mesure de performance.
+### 1. SmartRace — Plateforme de gestion de course automobile en temps réel
+* **Stack** : TypeScript, AdonisJS, PostgreSQL / Supabase, Socket.IO, Docker.
+* **Réalisations** : Conception et développement de composants backend et base de données ; moteur de simulation (temps au tour, résultats par secteur, classements, événements en direct) ; diffusion temps réel via Socket.IO ; conteneurisation Docker.
 
-### Urban Data Dashboard — analyse et visualisation de données
+### 2. C-Wire — Traitement de données de centrales électriques
+* **Stack** : Langage C (arbres AVL), outils en ligne de commande Unix.
+* **Réalisations** : Traitement de jeux de données qualifiés de « volumineux » par le CV.
+* **Garde-fou strict** : Le CV n'indique ni la taille exacte des fichiers ni de métrique de performance — **ne pas en inventer**.
 
-- Récupération et nettoyage d'indicateurs de développement urbain depuis les API de la Banque mondiale avec Python et Pandas.
-- Analyse et visualisation de tendances économiques et urbaines avec Matplotlib afin de comparer les jeux de données.
+### 3. Urban Data Dashboard — Analyse et visualisation de données
+* **Stack** : Python, Pandas, Matplotlib, API Banque mondiale.
+* **Réalisations** : Récupération et nettoyage d'indicateurs de développement urbain ; analyse et visualisation de tendances économiques et urbaines pour comparer les jeux de données.
 
-## Compétences et intérêts déclarés
+---
 
-| Catégorie | Éléments attestés |
-| --- | --- |
-| Langages | Python, TypeScript, C, SQL, R |
-| Backend et API | NestJS, AdonisJS, API REST, Socket.IO |
-| Frontend | React, Next.js |
-| Bases de données et données | PostgreSQL, Supabase, Kysely, Pandas, Matplotlib |
-| Outils et pratiques | Git, Docker, Unix/Linux, Jira, tests automatisés, revues de code |
-| Langues | Français natif, anglais professionnel, chinois élémentaire |
-| Centres d'intérêt | Génie logiciel, sport automobile, musique, piano |
+## 5. Compétences, Langues & Centres d'intérêt
 
-Ces listes attestent une utilisation ou une mention dans le CV ; elles ne définissent pas à elles seules un niveau de maîtrise pour chaque outil.
+> **Contrainte d'interprétation** : Ces éléments attestent une utilisation ou une mention dans le CV. Ils ne définissent pas à eux seuls un niveau d'expertise ou de maîtrise senior.
 
-## Recherche actuelle d'alternance
+| Catégorie | Éléments attestés dans le dépôt |
+| :--- | :--- |
+| **Langages** | Python, TypeScript, C, SQL, R |
+| **Backend & API** | NestJS, AdonisJS, API REST, Socket.IO |
+| **Frontend** | React, Next.js |
+| **Bases de données & Data** | PostgreSQL, Supabase, Kysely, Pandas, Matplotlib |
+| **Outils & Pratiques** | Git, Docker, Unix/Linux, Jira, tests automatisés, revues de code |
+| **Langues** | Français (natif), Anglais (professionnel), Chinois (élémentaire) |
+| **Centres d'intérêt** | Génie logiciel, sport automobile, musique, piano |
 
-- Contrat recherché : alternance uniquement. Écarter les offres de stage, de CDI ou de CDD sans alternance.
-- Domaines : data science et développement logiciel. Les intitulés de postes prioritaires restent à confirmer ; ne pas supposer que tous les postes de ces domaines sont équivalents.
-- Zone : Île-de-France, avec une préférence pour Paris ou les secteurs proches des Yvelines. Les villes exactes et la distance maximale restent à confirmer.
-- Début souhaité : dès maintenant (5 décembre 2026), ou à une date allant jusqu'à septembre 2027 inclus ; le jour exact reste à confirmer.
-- Fin visée : septembre 2028, année de diplomation. Vérifier que la période de l'offre peut couvrir cette échéance.
-- Employeurs : privilégier les grands groupes ; les PME sont acceptées. Éviter les startups dans les offres sélectionnées.
-- Rythme de l'alternance, langues de candidature et contraintes de visa ou de mobilité : à confirmer.
+---
 
-## Points à confirmer avant le filtrage ou la personnalisation à grande échelle
+## 6. Critères de Recherche d'Alternance
 
-1. Intitulés de postes prioritaires et éventuels intitulés à écarter dans chacun des deux domaines.
-2. Date de début précise et rythme de l'alternance ; la période recherchée se termine en septembre 2028.
-3. Villes acceptées, temps de trajet maximal et modalités de présence ou de télétravail acceptées.
-4. Langue souhaitée pour le CV et la lettre selon les offres.
+### Critères établis (Filtres actifs)
+* **Type de contrat** : **Alternance uniquement** (écarter strictement les stages, CDI ou CDD sans alternance).
+* **Domaines visés** : **Data Science** et **Développement Logiciel**.
+* **Zone géographique** : **Île-de-France**, avec préférence pour **Paris** ou les secteurs proches des **Yvelines**.
+* **Période visée** : Début souhaité **dès maintenant** (à partir du 5 décembre 2026) jusqu'à **septembre 2027 inclus** ; fin visée en **septembre 2028** (diplomation). Vérifier la compatibilité de durée avec septembre 2028.
+* **Typologie d'employeurs** : Privilégier les **grands groupes** ; **PME acceptées** ; **exclure les startups**.
+
+### Points ouverts (À confirmer avant tout filtrage ou génération en série)
+Les paramètres suivants **ne sont pas encore figés** et doivent faire l'objet d'une confirmation utilisateur avant d'automatiser un scoring ou un lot de candidatures :
+1. Intitulés de postes prioritaires et intitulés à écarter dans chacun des deux domaines (*Data Science* / *Développement Logiciel*).
+2. Date de début précise et rythme d'alternance souhaité.
+3. Villes exactes acceptées, temps de trajet maximal et modalités de télétravail.
+4. Langue souhaitée (`fr` ou `en`) selon le type d'offre.
 5. Contraintes éventuelles de visa, d'autorisation de travail ou de mobilité.
-6. Importance relative de la data science et du développement logiciel pour départager les offres.
+6. Pondération/priorité entre Data Science et Développement Logiciel pour départager les offres.
 
-Ces points sont des questions ouvertes, pas des critères déjà décidés.
+---
 
-## Règles pour la recherche et les candidatures
+## 7. Règles Opérationnelles pour Codex
 
-- Ne pas calculer de score d'adéquation ni générer des candidatures en série avant confirmation des critères restants.
-- Filtrer les offres sur le type de contrat, la période compatible avec septembre 2028, le niveau d'études et la filière génie informatique ; tenir compte de la préférence pour les grands groupes et de l'exclusion des startups.
-- Une offre fournie pour un essai ne devient pas une préférence permanente.
-- Ne pas postuler automatiquement.
-- Pour chaque adaptation de CV ou de lettre, relier les affirmations aux faits ci-dessus ou à un document fourni. Ne pas inventer de métriques, de responsabilités, de diplômes obtenus, de niveaux de langue ou de disponibilités.
-- Adapter la sélection et la formulation des faits à l'offre concernée, sans modifier les faits eux-mêmes.
+* **Pas de batch automatique** : Ne pas calculer de score d'adéquation ni générer de candidatures en série tant que les 6 points ouverts ci-dessus ne sont pas confirmés.
+* **Isolation des tests** : Une offre fournie ponctuellement pour un essai ne devient pas une préférence permanente.
+* **Pas d'envoi autonome** : Ne jamais postuler automatiquement.
+* **Traçabilité stricte** : Chaque affirmation dans un CV (`CV.md`) ou une lettre (`LM.md`) doit être directement reliée aux faits de ce fichier ou d'un document fourni. Adapter la formulation à l'offre sans altérer les faits.
 
-## Sources présentes dans le dépôt
+---
 
-- Brief de recherche et précisions fournis par Ibrahima dans la conversation du 5 décembre 2026 : identité, formation, préférences de recherche et règles de candidature.
-- `templates/cv/cv.tex` : formation, expérience, projets, compétences, langues, centres d'intérêt et coordonnées.
-- `templates/lettre/lettre.tex` : identité accentuée, coordonnées et ancien exemple de candidature en analyse de données.
-- `README.md` : état du dépôt et rappel de vérifier les coordonnées avant publication.
+## 8. Sources du Dépôt
+
+* **Conversation / Brief du 5 décembre 2026** : Identité, formation, critères de recherche et règles de candidature.
+* `templates/cv/cv.tex` : Formation, expérience, projets, compétences, langues, intérêts et coordonnées (non accentuées).
+* `templates/lettre/lettre.tex` : Identité accentuée, coordonnées et modèle historique de candidature en analyse de données.
+* `README.md` : État du dépôt et rappel de vérification des coordonnées avant diffusion.

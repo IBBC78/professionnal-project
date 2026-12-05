@@ -1,26 +1,27 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: #0d2729a8;
+  background: #2e2019ad;
   z-index: 20;
 }
 .panel {
   position: fixed;
   z-index: 21;
   inset: 4vh 8vw;
-  background: #fff;
-  border-radius: 16px;
-  overflow: hidden;
   display: flex;
   flex-direction: column;
-  box-shadow: 0 25px 80px #06191550;
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--white);
+  box-shadow: 0 25px 80px #2e201950;
 }
 .header {
-  height: 60px;
+  min-height: 60px;
   flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
+  gap: 12px;
   padding: 0 18px;
   border-bottom: 1px solid var(--line);
   font-size: 14px;
@@ -28,16 +29,16 @@
 }
 .header div {
   display: flex;
-  gap: 13px;
   align-items: center;
+  gap: 13px;
 }
 .header a,
 .header button {
-  border: 0;
-  background: none;
-  color: var(--green);
   display: grid;
   place-items: center;
+  border: 0;
+  background: none;
+  color: var(--brown);
   padding: 5px;
 }
 .panel iframe {

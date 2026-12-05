@@ -1,90 +1,60 @@
 .header {
-  height: 82px;
+  min-height: 76px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  border-bottom: 1px solid #dfe8df;
-  gap: 16px;
+  gap: 20px;
+  border-bottom: 1px solid var(--line);
 }
 .brand {
   display: flex;
-  gap: 12px;
   align-items: center;
+  gap: 12px;
   text-decoration: none;
-  font-weight: 800;
-  letter-spacing: -0.035em;
-  font-size: 19px;
+  font-size: 15px;
+  letter-spacing: -0.025em;
+}
+.brand strong {
+  font-weight: 750;
 }
 .mark {
-  width: 37px;
-  height: 37px;
-  background: var(--green);
-  color: white;
-  border-radius: 12px;
+  width: 35px;
+  height: 35px;
   display: grid;
   place-items: center;
+  border-radius: 7px;
+  background: var(--brown);
+  color: var(--white);
   font-family: Georgia, serif;
-  font-size: 27px;
-  font-weight: 400;
-  line-height: 1;
+  font-size: 23px;
 }
 .mark span {
-  color: #bddfce;
+  color: #d3a980;
 }
-.brandLight {
-  font-weight: 400;
-  color: #697c78;
-}
-.right {
-  display: flex;
-  align-items: center;
-  gap: 28px;
-}
-.live {
-  font-size: 12px;
-  color: #6b8279;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-}
-.live i {
-  width: 7px;
-  height: 7px;
-  background: #67b885;
-  border-radius: 50%;
-}
-@media (max-width: 650px) {
-  .header {
-    height: 70px;
-  }
-  .brand {
-    font-size: 16px;
-  }
-  .right {
-    gap: 10px;
-  }
-  .live {
-    display: none;
-  }
-}
-
 .languages {
   display: flex;
-  gap: 5px;
-  padding: 4px;
-  background: #e8eee8;
-  border-radius: 9px;
+  gap: 3px;
+  border: 1px solid var(--line);
+  padding: 3px;
+  border-radius: 7px;
 }
 .languages a {
   text-decoration: none;
+  color: var(--muted);
   font-size: 11px;
   font-weight: 800;
-  color: var(--muted);
-  padding: 7px;
-  border-radius: 6px;
+  padding: 7px 10px;
+  border-radius: 4px;
 }
 .languages a[aria-current="page"] {
-  background: white;
-  color: var(--green);
-  box-shadow: 0 1px 3px #172e3218;
+  background: var(--brown);
+  color: white;
+}
+@media (max-width: 650px) {
+  .header {
+    min-height: 66px;
+  }
+  .brand {
+    font-size: 13px;
+  }
 }

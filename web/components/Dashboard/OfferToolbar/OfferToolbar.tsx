@@ -1,4 +1,4 @@
-import { Search, SlidersHorizontal } from "lucide-react";
+import { Search } from "lucide-react";
 import styles from "./OfferToolbar.module.css";
 export default function OfferToolbar({
   query,
@@ -19,31 +19,30 @@ export default function OfferToolbar({
 }) {
   return (
     <div className={styles.toolbar}>
-      <div className={styles.search}>
-        <Search size={17} />
+      <label className={styles.search}>
+        <Search size={17} aria-hidden="true" />
         <input
           aria-label="Rechercher une offre"
           value={query}
           onChange={(event) => onQuery(event.target.value)}
-          placeholder="Chercher une offre, une entreprise…"
+          placeholder="Poste, entreprise ou lieu"
         />
-      </div>
-      <div className={styles.filter}>
-        <SlidersHorizontal size={16} />
+      </label>
+      <label className={styles.field}>
+        <span>Statut</span>
         <select
-          aria-label="Filtrer par statut"
           value={status}
           onChange={(event) => onStatus(event.target.value)}
         >
-          <option value="tous">Tous les statuts</option>
+          <option value="tous">Tous</option>
           <option value="a_etudier">À étudier</option>
           <option value="retenue">Retenues</option>
           <option value="postulee">Postulées</option>
           <option value="ecartee">Écartées</option>
         </select>
-      </div>
-      <label className={styles.mode}>
-        <span>Génération</span>
+      </label>
+      <label className={styles.field}>
+        <span>Préparation</span>
         <select
           value={mode}
           onChange={(event) =>
@@ -51,7 +50,7 @@ export default function OfferToolbar({
           }
         >
           <option value="template">Rapide</option>
-          <option value="codex">Avec Codex</option>
+          <option value="codex">Personnalisée</option>
         </select>
       </label>
       <span className={styles.count}>

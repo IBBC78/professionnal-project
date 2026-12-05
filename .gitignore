@@ -1,0 +1,17 @@
+.venv/
+__pycache__/
+*.py[cod]
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.synctex.gz
+*.pdf
+/candidatures/
+/data/
+.env
+.env.*
+*.pem
+
+*.egg-info/

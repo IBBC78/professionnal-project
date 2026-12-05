@@ -46,6 +46,25 @@ class GenerateOfferTests(unittest.TestCase):
         self.assertEqual(variants[-1]["cv_bullets"], originals)
         self.assertEqual(variants[-1]["cv_summary"], generator.SUMMARY.findall(source)[0])
 
+    def test_letter_uses_four_fixed_sections_without_changing_latex_structure(self):
+        offer = {"titre": "Développeur", "entreprise": "A&B", "lieu": "Paris"}
+        sections = {part: f"Texte vérifié de la section {part} pour A&B."
+                    for part in ("me", "you", "us", "closing")}
+        for locale in ("fr", "en"):
+            with self.subTest(locale=locale):
+                result = generator.make_letter(offer, locale, sections)
+                self.assertEqual(result.count(r"\par\vspace{0.25cm}"), 3)
+                self.assertEqual(result.count(r"\documentclass"), 1)
+                self.assertEqual(result.count(r"\textbf{Ibrahima Baldé Cissé}"), 1)
+                self.assertIn(r"A\&B", result)
+                self.assertNotIn("@@", result)
+
+    def test_letter_requires_research_sources(self):
+        for sources in ([], ["not a url"], ["https://example.com", "file:///tmp/x"]):
+            with self.subTest(sources=sources), self.assertRaises(ValueError):
+                generator.validate_letter_sources(sources)
+        generator.validate_letter_sources(["https://example.com/about"])
+
     def test_new_number_is_rejected(self):
         source = generator.cv_template("en")
         bullets = generator.source_bullets(source)

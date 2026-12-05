@@ -1,25 +1,51 @@
 \PassOptionsToPackage{expansion=false}{microtype}
 \documentclass[11pt,a4paper,roman]{moderncv}
+
 \usepackage[english]{babel}
 \usepackage[utf8]{inputenc}
 \usepackage[scale=0.78]{geometry}
 \usepackage{ragged2e}
+
 \moderncvstyle[nosymbols]{classic}
 \moderncvcolor{blue}
+
 \name{Ibrahima}{Baldé Cissé}
 \address{Paris, France}
 \phone[mobile]{+33 7 83 09 96 74}
 \email{ibrahima.balde.cisse@gmail.com}
+
 \begin{document}
+
 \recipient{@@RECIPIENT@@}{@@PLACE@@}
 \date{@@DATE@@}
 \opening{Dear Hiring Team,}
+
 \makelettertitle
 \justifying
-@@BODY@@
+
+% ME
+@@ME@@
+
 \par\vspace{0.25cm}
-Thank you for considering my application.
+
+% YOU
+@@YOU@@
+
+\par\vspace{0.25cm}
+
+% US
+@@US@@
+
+\par\vspace{0.25cm}
+
+@@CLOSING@@
+
 \vspace{0.35cm}
-Kind regards,\\
+
+Kind regards,
+
+\vspace{0.15cm}
+
 \textbf{Ibrahima Baldé Cissé}
+
 \end{document}

@@ -16,7 +16,7 @@ Certaines variantes changent toutefois l'ordre des projets, le nombre de puces, 
 4. Ne jamais inventer un poste, une responsabilité, un résultat chiffré, une durée, un diplôme, un cours, un niveau de langue, une technologie ou une réalisation. Ne pas transformer une contribution en responsabilité exclusive. Garder les chiffres et noms de produits déjà présents uniquement si la phrase d'origine les contient.
 5. L'intitulé de l'offre et l'entreprise servent à choisir le vocabulaire pertinent, pas à affirmer une expérience que le CV ne prouve pas. Le catalogue ne fournit pas la description complète du poste. En cas de doute, conserver la phrase du template.
 6. Ne modifier aucun fichier du dépôt directement. Produire seulement le contenu structuré demandé par le générateur ; celui-ci l'insère dans une copie du template et valide que la structure LaTeX est inchangée.
-7. La lettre de motivation doit suivre les mêmes règles factuelles. Elle peut exprimer un intérêt pour le poste et demander un échange, sans inventer des détails sur l'entreprise, des motivations personnelles précises ou une adéquation non démontrée.
+7. La lettre de motivation suit `LM.md`. Les faits sur l’entreprise doivent être vérifiés sur le web avant rédaction ; les faits personnels doivent rester attestés par `PROFIL.md` ou le CV de référence.
 
 ## Contrôle avant compilation
 

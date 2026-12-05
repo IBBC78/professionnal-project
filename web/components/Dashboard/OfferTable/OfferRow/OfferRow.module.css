@@ -1,79 +1,122 @@
 .row {
-  border-bottom: 1px solid #edf0ec;
+  border-bottom: 1px solid var(--line);
 }
 .row:last-child {
   border-bottom: 0;
 }
 .row:hover {
-  background: #fcfdfb;
+  background: #faf6f0;
 }
 .row td {
-  padding: 17px 18px;
+  padding: 20px 18px;
   vertical-align: middle;
 }
 .offer {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 12px;
-  min-width: 250px;
+  min-width: 220px;
 }
 .avatar {
   flex: none;
   width: 36px;
   height: 36px;
-  border-radius: 10px;
+  border-radius: 6px;
   display: grid;
   place-items: center;
-  background: #ecf2e8;
-  color: #4b6b5d;
+  background: var(--brown-soft);
+  color: var(--brown);
   font-size: 11px;
   font-weight: 800;
 }
 .title {
-  font-size: 13px;
-  font-weight: 750;
-  text-decoration: none;
   display: inline-flex;
-  align-items: center;
+  align-items: baseline;
   gap: 5px;
+  font-size: 14px;
+  font-weight: 750;
   line-height: 1.4;
+  text-decoration: none;
 }
 .title:hover {
-  color: var(--green);
+  color: var(--accent);
+  text-decoration: underline;
+}
+.title svg {
+  flex: none;
 }
 .company {
   display: block;
-  color: #9aa5a0;
+  margin-top: 5px;
+  color: var(--muted);
   font-size: 11px;
-  margin-top: 3px;
 }
 .place,
 .date {
+  color: var(--muted);
   font-size: 12px;
-  color: #677a73;
   white-space: nowrap;
 }
 .status {
-  border-radius: 6px;
   display: inline-block;
-  padding: 6px 8px;
+  padding: 6px 9px;
+  border-radius: 5px;
   font-size: 11px;
-  font-weight: 650;
+  font-weight: 700;
   white-space: nowrap;
 }
 .a_etudier {
-  color: #a57535;
-  background: #fcf3e5;
+  color: #825524;
+  background: #f3e5ce;
 }
 .retenue {
-  color: #25745e;
-  background: #e8f5ee;
+  color: #4a653f;
+  background: #e7ebdd;
 }
 .postulee {
-  color: #3f659c;
-  background: #eaf1fa;
+  color: #515c78;
+  background: #e7e9ef;
 }
 .ecartee {
-  color: #797d83;
-  background: #f0f0f0;
+  color: #69635f;
+  background: #eae6e1;
+}
+@media (max-width: 800px) {
+  .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+    padding: 18px;
+  }
+  .row td {
+    display: block;
+    padding: 5px 0;
+  }
+  .row .primary,
+  .row .actionCell {
+    grid-column: 1 / -1;
+  }
+  .row .primary {
+    padding-bottom: 12px;
+  }
+  .row .actionCell {
+    padding-top: 16px;
+  }
+  .row td[data-label]::before {
+    content: attr(data-label);
+    display: block;
+    margin-bottom: 5px;
+    color: var(--muted);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+  .offer {
+    min-width: 0;
+  }
+  .place,
+  .date {
+    white-space: normal;
+  }
 }

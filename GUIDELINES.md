@@ -1,19 +1,18 @@
 # Conventions du dépôt
 
-## État de l'architecture
+## Architecture constatée
 
-- Ce dépôt est un projet **Python 3.12+ et LaTeX** de dossiers de candidature. Il ne contient actuellement aucune application web, page HTML, vue serveur, feuille CSS, code JavaScript ou TypeScript, ni application NestJS.
-- Aucun `package.json`, bundler, moteur de template web, framework CSS, fichier de configuration TypeScript, linter ou formatter frontend n'est présent. Ne pas supposer leur existence ni attribuer au dépôt des règles frontend non définies.
-- `pyproject.toml` configure `setuptools` avec les packages sous `src/`, sans dépendance d'exécution. Le code Python est dans `src/candidatures/`; les tests `unittest` sont dans `tests/` et nommés `test_*.py`.
-- `templates/cv/` et `templates/lettre/` contiennent les modèles LaTeX. `offres/catalogue.json` est le catalogue suivi par Git. `data/`, `candidatures/`, `.venv/` et `.tools/` sont des données ou sorties locales ignorées.
+- La racine du dépôt contient un projet Python 3.12+ (`src/candidatures/`, `tests/`, `pyproject.toml`) et des modèles LaTeX (`templates/`). Ne pas modifier ces éléments pour une intervention web.
+- L'application web autonome se trouve dans `web/`. Elle utilise Next.js 15 App Router, React 19 et TypeScript strict. Les pages sont dans `web/app/`, les composants dans `web/components/`, les utilitaires et types dans `web/lib/`.
+- `web/app/page.tsx` redirige vers `/fr`; `web/app/[locale]/page.tsx` charge les offres et la disponibilité des documents côté serveur, puis passe les données au tableau de bord client. Les langues admises sont `fr` et `en`.
+- Les routes HTTP sont dans `web/app/api/`. Elles gèrent l'authentification, les offres, les tâches et les PDF. Le serveur `worker/server.mjs` exécute les tâches. La refonte d'interface ne doit pas changer leurs contrats, ni la logique métier Python ou les modèles LaTeX.
+- Les composants visuels ont un dossier propre avec un fichier `.tsx` et un `*.module.css` colocalisé. `web/app/globals.css` porte les styles et variables globaux. Les imports internes utilisent l'alias `@/*` vers `web/`.
 
-## Commandes et limites
+## Dépendances et qualité
 
-- Utiliser les cibles du `Makefile` depuis la racine du dépôt : `make test` pour les tests Python, `make cv`, `make lettre` ou `make pdf` pour les documents, et `make clean` pour les artefacts LaTeX. Aucune commande de lint, de build web ou de vérification TypeScript n'existe.
-- Conserver la séparation entre le catalogue, le code Python et les modèles LaTeX. Ne pas modifier le code métier Python ni les modèles pour une intervention limitée à l'interface web.
-- Ne pas ajouter de dépendance frontend ou d'infrastructure web sans identifier d'abord la page et l'architecture visées. Les seuls usages actuels de Node/npm sont l'installation facultative du CLI Codex dans `.tools/`.
-- Garder les sorties compilées, données personnelles et secrets hors de Git conformément à `.gitignore`.
-
-## Blocage de la refonte demandée
-
-L'audit des fichiers suivis et de l'arborescence ne révèle aucune page web existante à analyser ou refondre. Il faut localiser le dépôt ou la branche contenant cette page avant de définir des conventions frontend, une direction artistique fondée sur son contenu ou une implémentation.
+- Les dépendances directes sont déclarées dans `web/package.json` et verrouillées dans `web/package-lock.json`. `@tanstack/react-table` sert au tri, `@radix-ui/react-dialog` à l'aperçu PDF, `lucide-react` aux icônes et `zod` aux validations existantes. Éviter d'ajouter une dépendance pour un simple effet visuel.
+- Installer avec `npm --prefix web ci`. Vérifier avec `npm --prefix web run lint`, `npm --prefix web run typecheck` et `npm --prefix web run build`. Le développement utilise `npm --prefix web run dev`.
+- ESLint étend `next/core-web-vitals` et `next/typescript`; TypeScript active `strict`, `noEmit`, `isolatedModules` et la résolution `bundler`. Prettier est déclaré mais aucun script ni fichier de configuration dédié ne fixe des règles supplémentaires.
+- Employer des composants React fonctionnels et des types explicites pour leurs propriétés, comme dans le code existant. Réserver `"use client"` aux composants nécessitant état, effets ou événements; garder le chargement initial dans la page serveur.
+- Préserver les parcours existants : filtre et tri des offres, langue des documents, accès par clé privée, lancement et suivi des tâches, génération, aperçu et téléchargement des PDF. Les actions nécessitent `DASHBOARD_TOKEN` et éventuellement `WORKER_URL` sur Vercel.
+- Conserver les états clavier, les libellés accessibles, les messages d'état et une mise en page responsive. Aucun secret ne doit être exposé au client; `.env*`, `node_modules/` et `.next/` restent ignorés par Git.

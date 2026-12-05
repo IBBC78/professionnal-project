@@ -32,7 +32,7 @@ export default function OfferRow({
 }) {
   return (
     <tr className={styles.row}>
-      <td>
+      <td className={styles.primary}>
         <div className={styles.offer}>
           <span className={styles.avatar}>
             {offer.entreprise.slice(0, 2).toUpperCase()}
@@ -53,13 +53,15 @@ export default function OfferRow({
           </div>
         </div>
       </td>
-      <td className={styles.place}>{offer.lieu}</td>
-      <td>
+      <td className={styles.place} data-label="Lieu">
+        {offer.lieu}
+      </td>
+      <td data-label="Statut">
         <span className={`${styles.status} ${styles[offer.statut]}`}>
           {labels[offer.statut]}
         </span>
       </td>
-      <td className={styles.date}>
+      <td className={styles.date} data-label="Ajoutée">
         {new Date(offer.ajoutee_le).toLocaleDateString(
           locale === "fr" ? "fr-FR" : "en-GB",
           {
@@ -69,7 +71,7 @@ export default function OfferRow({
           },
         )}
       </td>
-      <td>
+      <td className={styles.actionCell}>
         <DocumentActions
           locale={locale}
           offer={offer}

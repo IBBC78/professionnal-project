@@ -30,20 +30,20 @@ export default function DocumentActions({
           disabled={busy || !enabled}
           onClick={() => onRun("cv", offer.id)}
         >
-          CV
+          Préparer le CV
         </button>
         <button
           disabled={busy || !enabled}
           onClick={() => onRun("lettre", offer.id)}
         >
-          LM
+          Préparer la lettre
         </button>
         <button
           className={styles.pdf}
           disabled={busy || !enabled}
           onClick={() => onRun("pdf", offer.id)}
         >
-          <FileText size={13} /> PDF
+          <FileText size={14} /> Dossier PDF
         </button>
       </div>
       {(available.cv || available.lettre) && (
@@ -52,7 +52,7 @@ export default function DocumentActions({
             .filter((kind) => available[kind])
             .map((kind) => (
               <div key={kind} className={styles.document}>
-                <span>{kind === "cv" ? "CV" : "LM"}</span>
+                <span>{kind === "cv" ? "CV prêt" : "Lettre prête"}</span>
                 <button
                   aria-label={`Voir ${kind === "cv" ? "le CV" : "la lettre"} pour ${offer.entreprise}`}
                   onClick={() =>

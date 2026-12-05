@@ -149,82 +149,42 @@ export default function Dashboard({
         .toLocaleLowerCase("fr")
         .includes(query.toLocaleLowerCase("fr")),
   );
+  const readyCount = offers.filter(
+    (offer) => availability[offer.id]?.cv && availability[offer.id]?.lettre,
+  ).length;
   return (
     <main className={styles.page}>
       <div className={styles.shell}>
         <Header locale={locale} count={offers.length} />
-        <section className={styles.intro}>
+        <section className={styles.intro} aria-labelledby="page-title">
           <div>
-            <span className={styles.eyebrow}>ESPACE DE TRAVAIL / 01</span>
-            <h1>
-              Vos opportunités,
-              <br />
-              <em>au même endroit.</em>
-            </h1>
-            <p>
-              Suivez les offres et préparez chaque dossier de candidature en
-              quelques gestes.
-            </p>
+            <span className={styles.eyebrow}>ATELIER DE CANDIDATURES</span>
+            <h1 id="page-title">Vos prochaines candidatures.</h1>
+            <p>Retrouvez vos offres et préparez un dossier adapté à chacune.</p>
           </div>
-          <div className={styles.metric}>
-            <span>{offers.length.toString().padStart(2, "0")}</span>
-            <small>offres dans votre sélection</small>
+          <div className={styles.summary} aria-label="Résumé des candidatures">
+            <div>
+              <strong>{offers.length}</strong>
+              <span>offres suivies</span>
+            </div>
+            <div>
+              <strong>{readyCount}</strong>
+              <span>dossiers prêts</span>
+            </div>
           </div>
         </section>
-        <section className={styles.workspace}>
+        <section className={styles.workspace} aria-labelledby="offers-title">
           <div className={styles.sectionHead}>
             <div>
               <span className={styles.eyebrow}>VOTRE SÉLECTION</span>
-              <h2>
-                Offres repérées <span>{offers.length}</span>
-              </h2>
+              <h2 id="offers-title">Les offres</h2>
             </div>
-            <div className={styles.sectionControls}>
-              <SearchOffersButton
-                onClick={() => run("rechercher")}
-                busy={job?.status === "running"}
-                enabled={actionsEnabled}
-              />
-              <form className={styles.access} onSubmit={unlock}>
-                <label htmlFor="access-key">
-                  {unlocked ? "Actions déverrouillées" : "Clé d’accès"}
-                </label>
-                {!unlocked && (
-                  <>
-                    <input
-                      id="access-key"
-                      type="password"
-                      autoComplete="off"
-                      placeholder="Clé privée"
-                      value={token}
-                      onChange={(event) => setToken(event.target.value)}
-                    />
-                    <button type="submit">Ouvrir</button>
-                  </>
-                )}
-              </form>
-            </div>
+            <SearchOffersButton
+              onClick={() => run("rechercher")}
+              busy={job?.status === "running"}
+              enabled={actionsEnabled && unlocked}
+            />
           </div>
-          {!actionsEnabled && (
-            <p className={styles.notice}>
-              Les actions sont indisponibles. Configurez DASHBOARD_TOKEN
-              {typeof window !== "undefined"
-                ? " et, sur Vercel, WORKER_URL"
-                : ""}
-              .
-            </p>
-          )}
-          {notice && (
-            <p role="status" className={styles.notice}>
-              {notice}
-            </p>
-          )}
-          {job?.status === "running" && (
-            <p role="status" className={styles.working}>
-              Traitement en cours : {job.action}
-              {job.offerId ? " pour cette offre" : ""}…
-            </p>
-          )}
           <OfferToolbar
             query={query}
             onQuery={setQuery}
@@ -243,11 +203,55 @@ export default function Dashboard({
             busy={job?.status === "running"}
             enabled={actionsEnabled && unlocked}
           />
+          <div className={styles.activity}>
+            <div className={styles.activityHead}>
+              <div>
+                <span className={styles.eyebrow}>ACTIONS</span>
+                <h2>Préparer les dossiers</h2>
+              </div>
+              {unlocked && (
+                <span className={styles.unlocked}>Accès activé</span>
+              )}
+            </div>
+            <p>
+              Choisissez le mode de génération ci-dessus, puis préparez le CV,
+              la lettre ou le dossier PDF depuis une offre.
+            </p>
+            {!unlocked && actionsEnabled && (
+              <form className={styles.access} onSubmit={unlock}>
+                <label htmlFor="access-key">Clé d’accès</label>
+                <div>
+                  <input
+                    id="access-key"
+                    type="password"
+                    autoComplete="off"
+                    placeholder="Votre clé privée"
+                    value={token}
+                    onChange={(event) => setToken(event.target.value)}
+                  />
+                  <button type="submit">Activer les actions</button>
+                </div>
+              </form>
+            )}
+            {!actionsEnabled && (
+              <p className={styles.notice}>
+                Les actions de génération ne sont pas configurées pour cet
+                espace.
+              </p>
+            )}
+            {notice && (
+              <p role="status" className={styles.notice}>
+                {notice}
+              </p>
+            )}
+            {job?.status === "running" && (
+              <p role="status" className={styles.working}>
+                Traitement en cours : {job.action}
+                {job.offerId ? " pour cette offre" : ""}…
+              </p>
+            )}
+          </div>
         </section>
-        <footer className={styles.footer}>
-          <span>ATELIER · CANDIDATURES</span>
-          <span>Un dossier à la fois, bien préparé.</span>
-        </footer>
       </div>
       <PdfPreview
         locale={locale}

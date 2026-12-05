@@ -1,0 +1,212 @@
+"use client";
+import { useCallback, useEffect, useState } from "react";
+import type { Job, Offer } from "@/lib/types";
+import Header from "./Header/Header";
+import OfferToolbar from "./OfferToolbar/OfferToolbar";
+import OfferTable from "./OfferTable/OfferTable";
+import PdfPreview from "./PdfPreview/PdfPreview";
+import styles from "./Dashboard.module.css";
+type Availability = Record<string, { cv: boolean; lettre: boolean }>;
+export default function Dashboard({
+  initialOffers,
+  initialAvailability,
+  actionsEnabled,
+}: {
+  initialOffers: Offer[];
+  initialAvailability: Availability;
+  actionsEnabled: boolean;
+}) {
+  const [offers, setOffers] = useState(initialOffers),
+    [availability, setAvailability] = useState(initialAvailability),
+    [query, setQuery] = useState(""),
+    [status, setStatus] = useState("tous"),
+    [token, setToken] = useState(""),
+    [unlocked, setUnlocked] = useState(false),
+    [job, setJob] = useState<Job | null>(null),
+    [notice, setNotice] = useState(""),
+    [preview, setPreview] = useState<{
+      id: string;
+      kind: "cv" | "lettre";
+      title: string;
+    } | null>(null);
+  const refresh = useCallback(async () => {
+    try {
+      const response = await fetch("/api/offres", { cache: "no-store" });
+      if (response.ok) {
+        const data = await response.json();
+        setOffers(data.offers);
+        setAvailability(data.availability);
+      }
+    } catch {}
+  }, []);
+  useEffect(() => {
+    fetch("/api/auth")
+      .then((response) => response.json())
+      .then((data) => setUnlocked(Boolean(data.authorized)))
+      .catch(() => {});
+  }, []);
+  useEffect(() => {
+    if (!job || job.status !== "running" || !unlocked) return;
+    const timer = setInterval(async () => {
+      try {
+        const response = await fetch(`/api/jobs/${job.id}`, {
+          cache: "no-store",
+        });
+        if (!response.ok) return;
+        const next: Job = await response.json();
+        setJob(next);
+        if (next.status !== "running") {
+          setNotice(
+            next.status === "success"
+              ? "Opération terminée."
+              : next.message || "La commande a échoué.",
+          );
+          refresh();
+        }
+      } catch {}
+    }, 1500);
+    return () => clearInterval(timer);
+  }, [job, unlocked, refresh]);
+  async function run(action: Job["action"], offerId?: string) {
+    if (!unlocked) {
+      setNotice("Déverrouillez les actions avec votre clé d’accès.");
+      return;
+    }
+    setNotice("");
+    try {
+      const response = await fetch("/api/actions", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ action, offerId }),
+      });
+      const data = await response.json();
+      if (!response.ok)
+        throw new Error(data.error || "Impossible de lancer la commande.");
+      setJob(data);
+      setNotice("Commande lancée.");
+    } catch (error) {
+      setNotice(error instanceof Error ? error.message : "Erreur inconnue.");
+    }
+  }
+  async function unlock(event: React.FormEvent) {
+    event.preventDefault();
+    const response = await fetch("/api/auth", {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ token }),
+    });
+    const data = await response.json();
+    setUnlocked(Boolean(data.authorized));
+    setNotice(
+      data.authorized
+        ? "Actions déverrouillées."
+        : data.error || "Clé invalide.",
+    );
+    if (data.authorized) setToken("");
+  }
+  const filtered = offers.filter(
+    (offer) =>
+      (status === "tous" || offer.statut === status) &&
+      `${offer.titre} ${offer.entreprise} ${offer.lieu}`
+        .toLocaleLowerCase("fr")
+        .includes(query.toLocaleLowerCase("fr")),
+  );
+  return (
+    <main className={styles.page}>
+      <div className={styles.shell}>
+        <Header
+          count={offers.length}
+          onSearch={() => run("rechercher")}
+          busy={job?.status === "running"}
+          enabled={actionsEnabled && unlocked}
+        />
+        <section className={styles.intro}>
+          <div>
+            <span className={styles.eyebrow}>ESPACE DE TRAVAIL / 01</span>
+            <h1>
+              Vos opportunités,
+              <br />
+              <em>au même endroit.</em>
+            </h1>
+            <p>
+              Suivez les offres et préparez chaque dossier de candidature en
+              quelques gestes.
+            </p>
+          </div>
+          <div className={styles.metric}>
+            <span>{offers.length.toString().padStart(2, "0")}</span>
+            <small>offres dans votre sélection</small>
+          </div>
+        </section>
+        <section className={styles.workspace}>
+          <div className={styles.sectionHead}>
+            <div>
+              <span className={styles.eyebrow}>VOTRE SÉLECTION</span>
+              <h2>
+                Offres repérées <span>{offers.length}</span>
+              </h2>
+            </div>
+            <form className={styles.access} onSubmit={unlock}>
+              <label htmlFor="access-key">
+                {unlocked ? "Actions déverrouillées" : "Clé d’accès"}
+              </label>
+              {!unlocked && (
+                <>
+                  <input
+                    id="access-key"
+                    type="password"
+                    autoComplete="off"
+                    placeholder="Clé privée"
+                    value={token}
+                    onChange={(event) => setToken(event.target.value)}
+                  />
+                  <button type="submit">Ouvrir</button>
+                </>
+              )}
+            </form>
+          </div>
+          {!actionsEnabled && (
+            <p className={styles.notice}>
+              Les actions sont indisponibles. Configurez DASHBOARD_TOKEN
+              {typeof window !== "undefined"
+                ? " et, sur Vercel, WORKER_URL"
+                : ""}
+              .
+            </p>
+          )}
+          {notice && (
+            <p role="status" className={styles.notice}>
+              {notice}
+            </p>
+          )}
+          {job?.status === "running" && (
+            <p role="status" className={styles.working}>
+              Traitement en cours : {job.action}
+              {job.offerId ? " pour cette offre" : ""}…
+            </p>
+          )}
+          <OfferToolbar
+            query={query}
+            onQuery={setQuery}
+            status={status}
+            onStatus={setStatus}
+            count={filtered.length}
+          />
+          <OfferTable
+            offers={filtered}
+            availability={availability}
+            onRun={run}
+            onPreview={setPreview}
+            busy={job?.status === "running"}
+            enabled={actionsEnabled && unlocked}
+          />
+        </section>
+        <footer className={styles.footer}>
+          <span>ATELIER · CANDIDATURES</span>
+          <span>Un dossier à la fois, bien préparé.</span>
+        </footer>
+      </div>
+      <PdfPreview preview={preview} onClose={() => setPreview(null)} />
+    </main>
+  );
+}

@@ -81,12 +81,10 @@ rechercher:
 	$(CODEX) exec -C . --approve-for-me --model $(CODEX_MODEL) --config model_reasoning_effort=$(CODEX_REASONING) "Lis RECHERCHE_OFFRES.md et, si disponible, data/profil.json. Cherche maintenant de nouvelles alternances sur plusieurs sites publics. Vérifie les offres et enregistre-les dans offres/catalogue.json avec l'outil du projet. Si le catalogue change, crée un commit limité à ce fichier et pousse-le sur origin/main. Résume les nouveaux liens et les incertitudes."
 
 cv: check-latex
-	mkdir -p $(OUTPUT)
-	TEXINPUTS=templates/cv//: $(LATEXMK) -output-directory=$(OUTPUT) templates/cv/cv.tex
+	@if [ -n "$(OFFER_ID)" ]; then $(PYTHON) scripts/generate_offer.py cv "$(OFFER_ID)"; else mkdir -p $(OUTPUT); TEXINPUTS=templates/cv//: $(LATEXMK) -output-directory=$(OUTPUT) templates/cv/cv.tex; fi
 
 lettre: check-latex
-	mkdir -p $(OUTPUT)
-	$(LATEXMK) -output-directory=$(OUTPUT) templates/lettre/lettre.tex
+	@if [ -n "$(OFFER_ID)" ]; then $(PYTHON) scripts/generate_offer.py lettre "$(OFFER_ID)"; else mkdir -p $(OUTPUT); $(LATEXMK) -output-directory=$(OUTPUT) templates/lettre/lettre.tex; fi
 
 pdf: cv lettre
 

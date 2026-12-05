@@ -36,6 +36,16 @@ class GenerateOfferTests(unittest.TestCase):
             self.assertEqual(result.count(r"\begin{rSection}"), source.count(r"\begin{rSection}"))
             self.assertEqual(result.count(r"\begin{itemize}"), source.count(r"\begin{itemize}"))
 
+    def test_overflow_fallback_ends_at_unchanged_template(self):
+        source = generator.cv_template("fr")
+        originals = generator.source_bullets(source)
+        variants = generator.cv_revisions(source, {
+            "cv_summary": "Résumé vérifié de développeur en alternance et élève ingénieur.",
+            "cv_bullets": [bullet + " Texte supplémentaire." for bullet in originals],
+        })
+        self.assertEqual(variants[-1]["cv_bullets"], originals)
+        self.assertEqual(variants[-1]["cv_summary"], generator.SUMMARY.findall(source)[0])
+
     def test_new_number_is_rejected(self):
         source = generator.cv_template("en")
         bullets = generator.source_bullets(source)

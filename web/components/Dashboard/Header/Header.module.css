@@ -53,26 +53,6 @@
   background: #67b885;
   border-radius: 50%;
 }
-.search {
-  border: 0;
-  background: var(--green);
-  color: white;
-  border-radius: 10px;
-  padding: 12px 15px;
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  font-size: 13px;
-  font-weight: 700;
-  box-shadow: 0 6px 12px #1d6b5b20;
-}
-.search:disabled {
-  opacity: 0.55;
-  cursor: not-allowed;
-}
-.search:hover:not(:disabled) {
-  background: #145749;
-}
 @media (max-width: 650px) {
   .header {
     height: 70px;
@@ -85,12 +65,6 @@
   }
   .live {
     display: none;
-  }
-  .search span {
-    display: none;
-  }
-  .search {
-    padding: 11px;
   }
 }
 

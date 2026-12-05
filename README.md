@@ -63,7 +63,7 @@ npm --prefix web run dev
 
 Ouvrir `http://localhost:3000/fr` pour générer en français ou `http://localhost:3000/en` pour générer en anglais. Le sélecteur FR/EN en haut de page change la langue des CV et lettres produits. Les PDF sont séparés dans `candidatures/offres/<id>/<fr|en>/` ; les templates LaTeX originaux restent dans `templates/`.
 
-Le mode « Avec Codex » est sélectionné par défaut. Codex lit [CV.md](CV.md), le template de la langue choisie et les seules informations de l'offre. Il reformule l'accroche et les onze puces existantes, sans modifier la structure du CV, puis rédige trois paragraphes de lettre. Le mode « Rapide » copie le CV du template et crée une lettre générique. Dans les deux cas, la sortie est un brouillon à relire avant candidature. Le CLI Codex doit être installé et connecté sur la machine qui exécute Make ; aucune candidature n'est envoyée automatiquement.
+Le mode « Avec Codex » est sélectionné par défaut. Codex lit [CV.md](CV.md), le template de la langue choisie et les seules informations de l'offre. Il reformule l'accroche et les onze puces existantes, sans modifier la structure du CV, puis rédige trois paragraphes de lettre. Le mode « Rapide » copie le CV du template et crée une lettre générique. Si le texte Codex déborde sur une deuxième page, le générateur reprend progressivement des phrases du template et le signale. Dans les deux cas, la sortie est un brouillon à relire avant candidature. Le CLI Codex doit être installé et connecté sur la machine qui exécute Make ; aucune candidature n'est envoyée automatiquement.
 
 ```sh
 make cv OFFER_ID=<id> LOCALE=fr GENERATOR=codex

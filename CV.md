@@ -20,4 +20,4 @@ Certaines variantes changent toutefois l'ordre des projets, le nombre de puces, 
 
 ## Contrôle avant compilation
 
-Le générateur compare le nombre de puces et l'ossature LaTeX de la copie au template, échappe les caractères spéciaux, puis compile le PDF. Si une réponse Codex ne respecte pas le format attendu, la génération échoue explicitement. Les brouillons CV et LM doivent être relus humainement avant toute candidature.
+Le générateur compare le nombre de puces et l'ossature LaTeX de la copie au template, échappe les caractères spéciaux, puis compile le PDF. Si le texte Codex déborde sur une deuxième page, il retire progressivement les reformulations les plus longues, en revenant aux phrases du template dans les mêmes emplacements. Il signale ce repli dans l'interface ; il ne supprime pas de faits ni de puces. Si une réponse Codex ne respecte pas le format attendu, la génération échoue explicitement. Les brouillons CV et LM doivent être relus humainement avant toute candidature.

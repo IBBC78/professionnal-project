@@ -1,19 +1,12 @@
-import { ArrowUpRight, Search } from "lucide-react";
 import Link from "next/link";
 import type { Locale } from "@/lib/locale";
 import styles from "./Header.module.css";
 export default function Header({
   locale,
   count,
-  onSearch,
-  busy,
-  enabled,
 }: {
   locale: Locale;
   count: number;
-  onSearch: () => void;
-  busy: boolean;
-  enabled: boolean;
 }) {
   return (
     <header className={styles.header}>
@@ -38,15 +31,6 @@ export default function Header({
           <i />
           {count} offres suivies
         </span>
-        <button
-          className={styles.search}
-          onClick={onSearch}
-          disabled={busy || !enabled}
-        >
-          <Search size={16} />
-          <span>Rechercher des offres</span>
-          <ArrowUpRight size={16} />
-        </button>
       </div>
     </header>
   );

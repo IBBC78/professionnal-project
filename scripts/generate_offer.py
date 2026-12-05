@@ -106,7 +106,15 @@ def codex_draft(offer: dict, locale: str, kind: str, source: str) -> dict:
             "--sandbox", "read-only", "--ephemeral", "--output-schema",
             str(schema_path), "--output-last-message", str(result_path), prompt,
         ]
-        subprocess.run(command, cwd=ROOT, check=True, timeout=240)
+        completed = subprocess.run(
+            command, cwd=ROOT, timeout=240, stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE, text=True,
+        )
+        if completed.returncode:
+            raise RuntimeError(
+                f"Codex a échoué (code {completed.returncode}). "
+                "Vérifiez que le CLI est installé et connecté."
+            )
         result = json.loads(result_path.read_text())
     if set(result) != set(properties):
         raise ValueError("La réponse de Codex ne respecte pas le format attendu")
@@ -162,6 +170,41 @@ def make_letter(offer: dict, locale: str, paragraphs: list[str]) -> str:
                 latex(item) for item in paragraphs)))
 
 
+def cv_revisions(source: str, draft: dict) -> list[dict]:
+    """Retire progressivement les reformulations qui allongent le CV."""
+    originals = source_bullets(source)
+    candidate = {
+        "cv_summary": draft["cv_summary"],
+        "cv_bullets": list(draft["cv_bullets"]),
+    }
+    changed = [index for index, (old, new) in enumerate(
+        zip(originals, candidate["cv_bullets"])) if old != new]
+    changed.sort(key=lambda index: len(candidate["cv_bullets"][index])
+                 - len(originals[index]), reverse=True)
+    revisions = [dict(candidate, cv_bullets=list(candidate["cv_bullets"]))]
+    for index in changed:
+        candidate["cv_bullets"][index] = originals[index]
+        revisions.append(dict(candidate, cv_bullets=list(candidate["cv_bullets"])))
+    original_summary = SUMMARY.findall(source)[0]
+    if candidate["cv_summary"] != original_summary:
+        candidate["cv_summary"] = original_summary
+        revisions.append(dict(candidate, cv_bullets=list(candidate["cv_bullets"])))
+    return revisions
+
+
+def compile_pages(target: Path, staging: Path, env: dict) -> int:
+    subprocess.run([
+        "latexmk", "-g", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
+        "-file-line-error", f"-output-directory={staging}", str(target),
+    ], cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL)
+    info = subprocess.run(["pdfinfo", str(staging / f"{target.stem}.pdf")],
+                          capture_output=True, text=True, check=True)
+    pages = re.search(r"(?m)^Pages:\s+(\d+)$", info.stdout)
+    if not pages:
+        raise ValueError("Impossible de lire la pagination du PDF")
+    return int(pages.group(1))
+
+
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("kind", choices=["cv", "lettre", "pdf"])
@@ -193,23 +236,37 @@ def main() -> None:
         for kind in kinds:
             target = staging / f"{kind}.tex"
             if kind == "cv":
-                target.write_text(adapt_cv(source, draft) if mode == "codex" else source)
                 env = dict(os.environ, TEXINPUTS=f'{ROOT / "templates/cv"}//:')
+                if mode == "codex":
+                    revisions = cv_revisions(source, draft)
+                else:
+                    revisions = [None]
+                for attempt, revision in enumerate(revisions):
+                    target.write_text(adapt_cv(source, revision) if revision else source)
+                    pages = compile_pages(target, staging, env)
+                    if pages == 1:
+                        if attempt:
+                            print("NOTE: CV raccourci pour tenir sur une page ; "
+                                  "certaines reformulations ont été remplacées "
+                                  "par le texte du template.")
+                        break
+                else:
+                    raise ValueError("Le template CV lui-même déborde d'une page")
             else:
-                paragraphs = draft["letter_paragraphs"] if mode == "codex" else [
+                env = os.environ.copy()
+                default_paragraphs = [
                     item.format(title=offer["titre"], company=offer["entreprise"])
                     for item in DEFAULT_PARAGRAPHS[locale]]
-                target.write_text(make_letter(offer, locale, paragraphs))
-                env = os.environ.copy()
-            subprocess.run([
-                "latexmk", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
-                "-file-line-error", f"-output-directory={staging}", str(target),
-            ], cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL)
-            info = subprocess.run(["pdfinfo", str(staging / f"{kind}.pdf")],
-                                  capture_output=True, text=True, check=True)
-            pages = re.search(r"(?m)^Pages:\s+(\d+)$", info.stdout)
-            if not pages or pages.group(1) != "1":
-                raise ValueError(f"Le {kind} déborde du template d'une page")
+                paragraph_sets = ([draft["letter_paragraphs"], default_paragraphs]
+                                  if mode == "codex" else [default_paragraphs])
+                for attempt, paragraphs in enumerate(paragraph_sets):
+                    target.write_text(make_letter(offer, locale, paragraphs))
+                    if compile_pages(target, staging, env) == 1:
+                        if attempt:
+                            print("NOTE: Lettre Codex trop longue ; texte court du template utilisé.")
+                        break
+                else:
+                    raise ValueError("Le template de lettre déborde d'une page")
         for kind in kinds:
             for extension in ("tex", "pdf"):
                 os.replace(staging / f"{kind}.{extension}",

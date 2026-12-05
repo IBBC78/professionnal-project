@@ -80,7 +80,8 @@ export async function startJob(
       job.message =
         error?.message ||
         (code === 0
-          ? "Terminé"
+          ? output.split("\n").find((line) => line.startsWith("NOTE:")) ||
+            "Terminé"
           : output.trim().slice(-800) || `Échec (${code})`);
       job.finishedAt = new Date().toISOString();
       try {

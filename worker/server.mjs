@@ -80,7 +80,10 @@ function next() {
     job.status = code === 0 ? "success" : "error";
     job.message =
       error?.message ||
-      (code === 0 ? "Terminé" : output.trim().slice(-800) || `Échec (${code})`);
+      (code === 0
+        ? output.split("\n").find((line) => line.startsWith("NOTE:")) ||
+          "Terminé"
+        : output.trim().slice(-800) || `Échec (${code})`);
     job.finishedAt = new Date().toISOString();
     try {
       await saveJob(job);

@@ -3,6 +3,7 @@ import { useCallback, useEffect, useState } from "react";
 import type { Job, Offer } from "@/lib/types";
 import type { Locale } from "@/lib/locale";
 import Header from "./Header/Header";
+import SearchOffersButton from "./SearchOffersButton/SearchOffersButton";
 import OfferToolbar from "./OfferToolbar/OfferToolbar";
 import OfferTable from "./OfferTable/OfferTable";
 import PdfPreview from "./PdfPreview/PdfPreview";
@@ -86,7 +87,9 @@ export default function Dashboard({
         if (next.status !== "running") {
           setNotice(
             next.status === "success"
-              ? "Opération terminée."
+              ? next.message && next.message !== "Terminé"
+                ? next.message
+                : "Opération terminée."
               : next.message || "La commande a échoué.",
           );
           sessionStorage.removeItem("active-job");
@@ -149,13 +152,7 @@ export default function Dashboard({
   return (
     <main className={styles.page}>
       <div className={styles.shell}>
-        <Header
-          locale={locale}
-          count={offers.length}
-          onSearch={() => run("rechercher")}
-          busy={job?.status === "running"}
-          enabled={actionsEnabled && unlocked}
-        />
+        <Header locale={locale} count={offers.length} />
         <section className={styles.intro}>
           <div>
             <span className={styles.eyebrow}>ESPACE DE TRAVAIL / 01</span>
@@ -182,24 +179,31 @@ export default function Dashboard({
                 Offres repérées <span>{offers.length}</span>
               </h2>
             </div>
-            <form className={styles.access} onSubmit={unlock}>
-              <label htmlFor="access-key">
-                {unlocked ? "Actions déverrouillées" : "Clé d’accès"}
-              </label>
-              {!unlocked && (
-                <>
-                  <input
-                    id="access-key"
-                    type="password"
-                    autoComplete="off"
-                    placeholder="Clé privée"
-                    value={token}
-                    onChange={(event) => setToken(event.target.value)}
-                  />
-                  <button type="submit">Ouvrir</button>
-                </>
-              )}
-            </form>
+            <div className={styles.sectionControls}>
+              <SearchOffersButton
+                onClick={() => run("rechercher")}
+                busy={job?.status === "running"}
+                enabled={actionsEnabled}
+              />
+              <form className={styles.access} onSubmit={unlock}>
+                <label htmlFor="access-key">
+                  {unlocked ? "Actions déverrouillées" : "Clé d’accès"}
+                </label>
+                {!unlocked && (
+                  <>
+                    <input
+                      id="access-key"
+                      type="password"
+                      autoComplete="off"
+                      placeholder="Clé privée"
+                      value={token}
+                      onChange={(event) => setToken(event.target.value)}
+                    />
+                    <button type="submit">Ouvrir</button>
+                  </>
+                )}
+              </form>
+            </div>
           </div>
           {!actionsEnabled && (
             <p className={styles.notice}>

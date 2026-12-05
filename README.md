@@ -8,7 +8,7 @@ Socle Python et modèles LaTeX de référence. Aucun appel IA ni recherche d'off
 make install
 ```
 
-Cette commande crée `.venv`, installe le projet Python et vérifie les dépendances LaTeX. Si elles manquent, elle les installe avec `apt-get` sur Debian/Ubuntu (droits administrateur requis). Sur un autre système, installez `latexmk`, `pdflatex`, `moderncv` et les paquets LaTeX utilisés par les modèles avec votre gestionnaire de paquets.
+Cette commande crée `.venv`, installe le projet Python, le CLI Codex et les dépendances LaTeX seulement si nécessaire. Sur macOS ou Linux sans droits administrateur, LaTeX est installé dans votre dossier personnel avec TinyTeX. Si Codex est absent, `npm` l'installe dans `.tools/` ; Node.js et npm doivent donc être disponibles. L'installation du CLI ne connecte pas votre compte Codex : la première utilisation peut demander une authentification.
 
 ## Compilation
 

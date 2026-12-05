@@ -5,6 +5,7 @@ CODEX ?= $(if $(wildcard .tools/node_modules/.bin/codex),.tools/node_modules/.bi
 CODEX_MODEL ?= gpt-6-sol
 CODEX_REASONING ?= low
 GENERATOR ?= template
+LOCALE ?= fr
 VENV := .venv
 PIP := $(VENV)/bin/python -m pip
 LATEXMK := latexmk -pdf -interaction=nonstopmode -halt-on-error -file-line-error
@@ -48,10 +49,10 @@ install-codex:
 	fi
 
 install-latex:
-	@if command -v latexmk >/dev/null && command -v pdflatex >/dev/null && kpsewhich moderncv.cls >/dev/null && kpsewhich enumitem.sty >/dev/null; then \
+	@if command -v latexmk >/dev/null && command -v pdflatex >/dev/null && command -v pdfinfo >/dev/null && kpsewhich moderncv.cls >/dev/null && kpsewhich enumitem.sty >/dev/null; then \
 		echo "Dépendances LaTeX déjà disponibles."; \
 	elif command -v apt-get >/dev/null && [ "$$(id -u)" -eq 0 ]; then \
-		apt-get update && apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended; \
+		apt-get update && apt-get install -y latexmk texlive-latex-extra texlive-fonts-recommended poppler-utils; \
 	else \
 		if [ ! -d "$(TINY_ROOT)/bin" ]; then \
 			command -v curl >/dev/null || { echo "curl est nécessaire pour installer TinyTeX." >&2; exit 1; }; \
@@ -64,10 +65,11 @@ install-latex:
 		[ -n "$$tlmgr" ] || { echo "TinyTeX installé, mais tlmgr est introuvable." >&2; exit 1; }; \
 		PATH="$$(dirname "$$tlmgr"):$$PATH" "$$tlmgr" install latexmk moderncv enumitem parskip geometry hyperref ragged2e microtype babel-english; \
 	fi
+	@command -v pdfinfo >/dev/null || { echo "Installez Poppler (pdfinfo) pour vérifier les PDF générés." >&2; exit 1; }
 
 check-latex:
-	@command -v latexmk >/dev/null && command -v pdflatex >/dev/null && kpsewhich moderncv.cls >/dev/null || \
-		{ echo "LaTeX incomplet : lancez make install-latex." >&2; exit 1; }
+	@command -v latexmk >/dev/null && command -v pdflatex >/dev/null && command -v pdfinfo >/dev/null && kpsewhich moderncv.cls >/dev/null || \
+		{ echo "LaTeX ou pdfinfo incomplet : installez LaTeX et poppler-utils (ou Poppler)." >&2; exit 1; }
 
 test: $(VENV)/bin/python
 	@if find tests -name 'test_*.py' -print -quit | grep -q .; then \
@@ -82,13 +84,13 @@ rechercher:
 	$(CODEX) exec -C . --approve-for-me --model $(CODEX_MODEL) --config model_reasoning_effort=$(CODEX_REASONING) "Lis RECHERCHE_OFFRES.md et, si disponible, data/profil.json. Cherche maintenant de nouvelles alternances sur plusieurs sites publics. Vérifie les offres et enregistre-les dans offres/catalogue.json avec l'outil du projet. Si le catalogue change, crée un commit limité à ce fichier et pousse-le sur origin/main. Résume les nouveaux liens et les incertitudes."
 
 cv: check-latex
-	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py cv "$(OFFER_ID)"; else mkdir -p $(OUTPUT); TEXINPUTS=templates/cv//: $(LATEXMK) -output-directory=$(OUTPUT) templates/cv/cv.tex; fi
+	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" LOCALE="$(LOCALE)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py cv "$(OFFER_ID)"; else mkdir -p $(OUTPUT); TEXINPUTS=templates/cv//: $(LATEXMK) -output-directory=$(OUTPUT) templates/cv/cv.tex; fi
 
 lettre: check-latex
-	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py lettre "$(OFFER_ID)"; else mkdir -p $(OUTPUT); $(LATEXMK) -output-directory=$(OUTPUT) templates/lettre/lettre.tex; fi
+	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" LOCALE="$(LOCALE)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py lettre "$(OFFER_ID)"; else mkdir -p $(OUTPUT); $(LATEXMK) -output-directory=$(OUTPUT) templates/lettre/lettre.tex; fi
 
 pdf:
-	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py pdf "$(OFFER_ID)"; else $(MAKE) cv lettre; fi
+	@if [ -n "$(OFFER_ID)" ]; then GENERATOR="$(GENERATOR)" LOCALE="$(LOCALE)" CODEX="$(CODEX)" $(PYTHON) scripts/generate_offer.py pdf "$(OFFER_ID)"; else $(MAKE) cv lettre; fi
 
 clean:
 	@if [ -d $(OUTPUT) ]; then latexmk -C -output-directory=$(OUTPUT) templates/cv/cv.tex templates/lettre/lettre.tex; fi

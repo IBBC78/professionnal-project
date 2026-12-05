@@ -42,11 +42,13 @@ async function offers() {
     await readFile(path.join(root, "offres/catalogue.json"), "utf8"),
   );
 }
-async function availability(id) {
+async function availability(id, locale) {
   const result = { cv: false, lettre: false };
   for (const kind of ["cv", "lettre"])
     try {
-      await stat(path.join(root, "candidatures/offres", id, `${kind}.pdf`));
+      await stat(
+        path.join(root, "candidatures/offres", id, locale, `${kind}.pdf`),
+      );
       result[kind] = true;
     } catch {}
   return result;
@@ -59,6 +61,7 @@ function next() {
     job.action,
     ...(job.offerId ? [`OFFER_ID=${job.offerId}`] : []),
     `GENERATOR=${job.mode || "template"}`,
+    `LOCALE=${job.locale || "fr"}`,
   ];
   const child = spawn("make", args, {
     cwd: root,
@@ -95,6 +98,9 @@ createServer(async (request, response) => {
       return json(response, 401, { error: "Accès refusé." });
     const url = new URL(request.url, "http://localhost");
     const parts = url.pathname.split("/").filter(Boolean);
+    const locale = url.searchParams.get("locale") || "fr";
+    if (!["fr", "en"].includes(locale))
+      return json(response, 400, { error: "Langue invalide." });
     if (request.method === "GET" && url.pathname === "/offers")
       return json(response, 200, await offers());
     if (
@@ -102,7 +108,7 @@ createServer(async (request, response) => {
       parts[0] === "availability" &&
       /^[a-f0-9]{12}$/.test(parts[1] || "")
     )
-      return json(response, 200, await availability(parts[1]));
+      return json(response, 200, await availability(parts[1], locale));
     if (request.method === "GET" && parts[0] === "jobs") {
       const job = await getJob(parts[1]);
       return json(
@@ -121,7 +127,13 @@ createServer(async (request, response) => {
         return json(response, 404, { error: "Offre introuvable." });
       try {
         const file = await readFile(
-          path.join(root, "candidatures/offres", parts[1], `${parts[2]}.pdf`),
+          path.join(
+            root,
+            "candidatures/offres",
+            parts[1],
+            locale,
+            `${parts[2]}.pdf`,
+          ),
         );
         response.writeHead(200, {
           "content-type": "application/pdf",
@@ -142,10 +154,12 @@ createServer(async (request, response) => {
       const data = JSON.parse(body),
         action = data.action,
         offerId = data.offerId,
-        mode = data.mode || "template";
+        mode = data.mode || "template",
+        jobLocale = data.locale || "fr";
       if (
         !["rechercher", "cv", "lettre", "pdf"].includes(action) ||
         !["template", "codex"].includes(mode) ||
+        !["fr", "en"].includes(jobLocale) ||
         (action === "rechercher" && offerId) ||
         (action !== "rechercher" &&
           (!/^[a-f0-9]{12}$/.test(offerId || "") ||
@@ -157,6 +171,7 @@ createServer(async (request, response) => {
         action,
         offerId,
         mode,
+        locale: jobLocale,
         status: "running",
         startedAt: new Date().toISOString(),
       };

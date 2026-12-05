@@ -1,3 +1,4 @@
+import type { Locale } from "./locale";
 export type Offer = {
   id: string;
   titre: string;
@@ -14,6 +15,7 @@ export type Job = {
   action: "rechercher" | "cv" | "lettre" | "pdf";
   offerId?: string;
   mode?: "template" | "codex";
+  locale?: Locale;
   status: "running" | "success" | "error";
   message?: string;
   startedAt: string;

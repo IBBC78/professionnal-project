@@ -1,10 +1,13 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Download, X } from "lucide-react";
 import styles from "./PdfPreview.module.css";
+import type { Locale } from "@/lib/locale";
 export default function PdfPreview({
+  locale,
   preview,
   onClose,
 }: {
+  locale: Locale;
   preview: { id: string; kind: "cv" | "lettre"; title: string } | null;
   onClose: () => void;
 }) {
@@ -24,7 +27,7 @@ export default function PdfPreview({
               <a
                 href={
                   preview
-                    ? `/api/documents/${preview.id}/${preview.kind}?download`
+                    ? `/api/documents/${preview.id}/${preview.kind}?locale=${locale}&download`
                     : "#"
                 }
                 aria-label="Télécharger le PDF"
@@ -39,7 +42,7 @@ export default function PdfPreview({
           {preview && (
             <iframe
               title={preview.title}
-              src={`/api/documents/${preview.id}/${preview.kind}`}
+              src={`/api/documents/${preview.id}/${preview.kind}?locale=${locale}`}
             />
           )}
         </Dialog.Content>

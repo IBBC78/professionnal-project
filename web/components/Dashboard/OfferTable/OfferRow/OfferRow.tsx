@@ -1,5 +1,6 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Job, Offer } from "@/lib/types";
+import type { Locale } from "@/lib/locale";
 import DocumentActions from "./DocumentActions/DocumentActions";
 import styles from "./OfferRow.module.css";
 const labels: Record<Offer["statut"], string> = {
@@ -9,6 +10,7 @@ const labels: Record<Offer["statut"], string> = {
   ecartee: "Écartée",
 };
 export default function OfferRow({
+  locale,
   offer,
   available,
   onRun,
@@ -16,6 +18,7 @@ export default function OfferRow({
   busy,
   enabled,
 }: {
+  locale: Locale;
   offer: Offer;
   available: { cv: boolean; lettre: boolean };
   onRun: (action: Job["action"], id?: string) => void;
@@ -57,14 +60,18 @@ export default function OfferRow({
         </span>
       </td>
       <td className={styles.date}>
-        {new Date(offer.ajoutee_le).toLocaleDateString("fr-FR", {
-          day: "2-digit",
-          month: "short",
-          year: "numeric",
-        })}
+        {new Date(offer.ajoutee_le).toLocaleDateString(
+          locale === "fr" ? "fr-FR" : "en-GB",
+          {
+            day: "2-digit",
+            month: "short",
+            year: "numeric",
+          },
+        )}
       </td>
       <td>
         <DocumentActions
+          locale={locale}
           offer={offer}
           available={available}
           onRun={onRun}

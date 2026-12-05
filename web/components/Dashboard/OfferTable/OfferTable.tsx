@@ -7,9 +7,11 @@ import {
 } from "@tanstack/react-table";
 import { useMemo, useState } from "react";
 import type { Job, Offer } from "@/lib/types";
+import type { Locale } from "@/lib/locale";
 import OfferRow from "./OfferRow/OfferRow";
 import styles from "./OfferTable.module.css";
 export default function OfferTable({
+  locale,
   offers,
   availability,
   onRun,
@@ -17,6 +19,7 @@ export default function OfferTable({
   busy,
   enabled,
 }: {
+  locale: Locale;
   offers: Offer[];
   availability: Record<string, { cv: boolean; lettre: boolean }>;
   onRun: (action: Job["action"], id?: string) => void;
@@ -77,6 +80,7 @@ export default function OfferTable({
           <tbody>
             {table.getRowModel().rows.map((row) => (
               <OfferRow
+                locale={locale}
                 key={row.original.id}
                 offer={row.original}
                 available={

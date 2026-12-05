@@ -61,11 +61,19 @@ cp web/.env.example web/.env.local
 npm --prefix web run dev
 ```
 
-Ouvrir `http://localhost:3000`, saisir la clé d'accès affichée dans votre configuration, puis utiliser les actions. `make cv OFFER_ID=<id>`, `make lettre OFFER_ID=<id>` et `make pdf OFFER_ID=<id>` produisent les fichiers dans `candidatures/offres/<id>/`. Le mode « Rapide » reprend le CV de référence et produit une lettre générique à partir des informations de l’offre. Le mode « Avec Codex » demande au CLI Codex, installé et authentifié sur la machine qui exécute Make, de rédiger un résumé de CV et trois paragraphes de lettre à partir des seuls faits du CV de référence et du catalogue. Les deux modes produisent des brouillons à relire avant envoi. En terminal : `make pdf OFFER_ID=<id> GENERATOR=codex`. Aucun dossier n'est envoyé automatiquement.
+Ouvrir `http://localhost:3000/fr` pour générer en français ou `http://localhost:3000/en` pour générer en anglais. Le sélecteur FR/EN en haut de page change la langue des CV et lettres produits. Les PDF sont séparés dans `candidatures/offres/<id>/<fr|en>/` ; les templates LaTeX originaux restent dans `templates/`.
+
+Le mode « Avec Codex » est sélectionné par défaut. Codex lit [CV.md](CV.md), le template de la langue choisie et les seules informations de l'offre. Il reformule l'accroche et les onze puces existantes, sans modifier la structure du CV, puis rédige trois paragraphes de lettre. Le mode « Rapide » copie le CV du template et crée une lettre générique. Dans les deux cas, la sortie est un brouillon à relire avant candidature. Le CLI Codex doit être installé et connecté sur la machine qui exécute Make ; aucune candidature n'est envoyée automatiquement.
+
+```sh
+make cv OFFER_ID=<id> LOCALE=fr GENERATOR=codex
+make lettre OFFER_ID=<id> LOCALE=en GENERATOR=codex
+make pdf OFFER_ID=<id> LOCALE=fr GENERATOR=template
+```
 
 ### Vercel et worker
 
-Déployer `web/` comme projet Next.js sur Vercel (Root Directory : `web`). Configurer `DASHBOARD_TOKEN`, `WORKER_URL` et `WORKER_TOKEN`. Le worker fourni dans `worker/server.mjs` doit tourner sur une machine persistante avec ce dépôt, Python, Codex et LaTeX installés :
+Déployer `web/` comme projet Next.js sur Vercel (Root Directory : `web`). Configurer `DASHBOARD_TOKEN`, `WORKER_URL` et `WORKER_TOKEN`. Le worker fourni dans `worker/server.mjs` doit tourner sur une machine persistante avec ce dépôt, Python, Codex, LaTeX et Poppler (`pdfinfo`) installés :
 
 ```sh
 WORKER_TOKEN=une-cle-longue PORT=3001 node worker/server.mjs

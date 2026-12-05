@@ -3,6 +3,7 @@ import { randomUUID } from "node:crypto";
 import { mkdir, readFile, rename, writeFile } from "node:fs/promises";
 import path from "node:path";
 import type { Job } from "./types";
+import type { Locale } from "./locale";
 import { repoRoot } from "./catalogue";
 
 const jobDir = path.join(repoRoot, "candidatures", "jobs");
@@ -42,12 +43,14 @@ export async function startJob(
   action: Job["action"],
   offerId?: string,
   mode: "template" | "codex" = "template",
+  locale: Locale = "fr",
 ) {
   const job: Job = {
     id: randomUUID(),
     action,
     offerId,
     mode,
+    locale,
     status: "running",
     startedAt: new Date().toISOString(),
   };
@@ -56,6 +59,7 @@ export async function startJob(
     action,
     ...(offerId ? [`OFFER_ID=${offerId}`] : []),
     `GENERATOR=${mode}`,
+    `LOCALE=${locale}`,
   ];
   state.queue.push(() => {
     const child = spawn("make", args, {

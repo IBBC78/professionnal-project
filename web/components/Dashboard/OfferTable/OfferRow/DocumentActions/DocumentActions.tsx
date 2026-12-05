@@ -1,7 +1,9 @@
 import { FileText, Download, Eye } from "lucide-react";
 import type { Job, Offer } from "@/lib/types";
+import type { Locale } from "@/lib/locale";
 import styles from "./DocumentActions.module.css";
 export default function DocumentActions({
+  locale,
   offer,
   available,
   onRun,
@@ -9,6 +11,7 @@ export default function DocumentActions({
   busy,
   enabled,
 }: {
+  locale: Locale;
   offer: Offer;
   available: { cv: boolean; lettre: boolean };
   onRun: (action: Job["action"], id?: string) => void;
@@ -64,7 +67,7 @@ export default function DocumentActions({
                 </button>
                 <a
                   aria-label={`Télécharger ${kind === "cv" ? "le CV" : "la lettre"} pour ${offer.entreprise}`}
-                  href={`/api/documents/${offer.id}/${kind}?download`}
+                  href={`/api/documents/${offer.id}/${kind}?locale=${locale}&download`}
                 >
                   <Download size={14} />
                 </a>

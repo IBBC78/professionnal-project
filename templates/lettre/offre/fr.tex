@@ -1,0 +1,25 @@
+\PassOptionsToPackage{expansion=false}{microtype}
+\documentclass[11pt,a4paper,roman]{moderncv}
+\IfFileExists{french.ldf}{\usepackage[french]{babel}}{\usepackage[english]{babel}}
+\usepackage[utf8]{inputenc}
+\usepackage[scale=0.78]{geometry}
+\usepackage{ragged2e}
+\moderncvstyle[nosymbols]{classic}
+\moderncvcolor{blue}
+\name{Ibrahima}{Baldé Cissé}
+\address{Paris, France}
+\phone[mobile]{+33 7 83 09 96 74}
+\email{ibrahima.balde.cisse@gmail.com}
+\begin{document}
+\recipient{@@RECIPIENT@@}{@@PLACE@@}
+\date{@@DATE@@}
+\opening{Madame, Monsieur,}
+\makelettertitle
+\justifying
+@@BODY@@
+\par\vspace{0.25cm}
+Je vous remercie pour l'attention portée à ma candidature et serais heureux d'échanger avec vous.
+\vspace{0.35cm}
+Cordialement,\\
+\textbf{Ibrahima Baldé Cissé}
+\end{document}

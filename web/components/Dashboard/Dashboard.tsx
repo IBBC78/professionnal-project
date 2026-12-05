@@ -1,6 +1,7 @@
 "use client";
 import { useCallback, useEffect, useState } from "react";
 import type { Job, Offer } from "@/lib/types";
+import type { Locale } from "@/lib/locale";
 import Header from "./Header/Header";
 import OfferToolbar from "./OfferToolbar/OfferToolbar";
 import OfferTable from "./OfferTable/OfferTable";
@@ -8,10 +9,12 @@ import PdfPreview from "./PdfPreview/PdfPreview";
 import styles from "./Dashboard.module.css";
 type Availability = Record<string, { cv: boolean; lettre: boolean }>;
 export default function Dashboard({
+  locale,
   initialOffers,
   initialAvailability,
   actionsEnabled,
 }: {
+  locale: Locale;
   initialOffers: Offer[];
   initialAvailability: Availability;
   actionsEnabled: boolean;
@@ -20,7 +23,7 @@ export default function Dashboard({
     [availability, setAvailability] = useState(initialAvailability),
     [query, setQuery] = useState(""),
     [status, setStatus] = useState("tous"),
-    [mode, setMode] = useState<"template" | "codex">("template"),
+    [mode, setMode] = useState<"template" | "codex">("codex"),
     [token, setToken] = useState(""),
     [unlocked, setUnlocked] = useState(false),
     [job, setJob] = useState<Job | null>(null),
@@ -32,14 +35,16 @@ export default function Dashboard({
     } | null>(null);
   const refresh = useCallback(async () => {
     try {
-      const response = await fetch("/api/offres", { cache: "no-store" });
+      const response = await fetch(`/api/offres?locale=${locale}`, {
+        cache: "no-store",
+      });
       if (response.ok) {
         const data = await response.json();
         setOffers(data.offers);
         setAvailability(data.availability);
       }
     } catch {}
-  }, []);
+  }, [locale]);
   useEffect(() => {
     fetch("/api/auth")
       .then((response) => response.json())
@@ -105,6 +110,7 @@ export default function Dashboard({
           action,
           offerId,
           mode: action === "rechercher" ? "template" : mode,
+          locale,
         }),
       });
       const data = await response.json();
@@ -144,6 +150,7 @@ export default function Dashboard({
     <main className={styles.page}>
       <div className={styles.shell}>
         <Header
+          locale={locale}
           count={offers.length}
           onSearch={() => run("rechercher")}
           busy={job?.status === "running"}
@@ -224,6 +231,7 @@ export default function Dashboard({
             onMode={setMode}
           />
           <OfferTable
+            locale={locale}
             offers={filtered}
             availability={availability}
             onRun={run}
@@ -237,7 +245,11 @@ export default function Dashboard({
           <span>Un dossier à la fois, bien préparé.</span>
         </footer>
       </div>
-      <PdfPreview preview={preview} onClose={() => setPreview(null)} />
+      <PdfPreview
+        locale={locale}
+        preview={preview}
+        onClose={() => setPreview(null)}
+      />
     </main>
   );
 }

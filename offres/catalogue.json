@@ -1,52 +1,32 @@
 [
   {
-    "id": "33b85e30197d",
-    "titre": "Développeur logiciel – équipe R&D",
-    "entreprise": "AmeXio",
-    "lieu": "Neuilly-sur-Seine (92)",
-    "url": "https://careers.amexiogroup.com/fr/vacancy/115/stage-developpeur-se-logiciel-equipe-r-d",
-    "source": "AmeXio Careers",
-    "statut": "a_etudier",
-    "ajoutee_le": "2026-12-05T18:30:44.481042+00:00"
-  },
-  {
-    "id": "5a723412e8d3",
-    "titre": "Développeur Full Stack & IA",
-    "entreprise": "Courir",
+    "id": "53db7041a5e7",
+    "titre": "Alternance Software Engineer",
+    "entreprise": "SAHAR",
     "lieu": "Paris (75)",
-    "url": "https://jobboard.bloom-alternance.fr/offers/74204",
-    "source": "Bloom Alternance",
-    "statut": "a_etudier",
-    "ajoutee_le": "2026-12-05T18:30:44.626932+00:00"
-  },
-  {
-    "id": "7914525814f2",
-    "titre": "Analyste développeur",
-    "entreprise": "VIASAY",
-    "lieu": "Paris 17e (75)",
-    "url": "https://alter-recrut.fr/job/analyste-developpeur-analyste-developpeuse-h-f-alternance-paris-17e-arrondissement-8236",
-    "source": "Alter Recrut",
-    "statut": "a_etudier",
-    "ajoutee_le": "2026-12-05T18:30:44.765339+00:00"
-  },
-  {
-    "id": "a54c60669b6d",
-    "titre": "AI Engineer (LLM & Agents)",
-    "entreprise": "muchbetter.ai",
-    "lieu": "Paris 10e (75)",
-    "url": "https://www.welcometothejungle.com/fr/companies/muchbetter-ai/jobs/alternance-ai-engineer-llm-voix_paris",
+    "url": "https://www.welcometothejungle.com/fr/companies/sahar/jobs/alternance-software-engineer_paris_SAHAR_kJK2jpZ",
     "source": "Welcome to the Jungle",
     "statut": "a_etudier",
-    "ajoutee_le": "2026-12-05T18:30:44.901174+00:00"
+    "ajoutee_le": "2026-12-05T19:57:53.650589+00:00"
   },
   {
-    "id": "2c6d07712dec",
-    "titre": "Data Analyst / Scientist – Startup à impact",
-    "entreprise": "HOLIS",
-    "lieu": "Paris 1er (75)",
-    "url": "https://alter-recrut.fr/job/data-analyst-scientist-startup-a-impact-h-f-alternance-paris-7913",
-    "source": "Alter Recrut",
+    "id": "44ed2afd1233",
+    "titre": "Développeur·se Frontend Angular - Alternance",
+    "entreprise": "Affluences",
+    "lieu": "Paris 12e (75)",
+    "url": "https://www.welcometothejungle.com/fr/companies/affluences/jobs/developpeur-se-frontend-angular-alternance_paris",
+    "source": "Welcome to the Jungle",
     "statut": "a_etudier",
-    "ajoutee_le": "2026-12-05T18:30:45.036929+00:00"
+    "ajoutee_le": "2026-12-05T19:57:53.728071+00:00"
+  },
+  {
+    "id": "d41a2838f8a7",
+    "titre": "Alternance Développeur full-stack - Paris (F/H)",
+    "entreprise": "ISCOD / entreprise partenaire",
+    "lieu": "Paris 8e (75)",
+    "url": "https://www.iscod.fr/offres-emploi-en-alternance/alternance-developpeur-full-stack-paris-f-h-5384a9",
+    "source": "ISCOD",
+    "statut": "a_etudier",
+    "ajoutee_le": "2026-12-05T19:57:53.805861+00:00"
   }
 ]

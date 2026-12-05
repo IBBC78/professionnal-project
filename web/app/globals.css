@@ -1,94 +1,61 @@
 :root {
   color-scheme: light;
-  --ink: #2B211B;
-  --ink-soft: #514239;
-  --muted: #685B51;
-  --paper: #F4F0E8;
-  --surface: #FFFCF7;
-  --surface-alt: #F9F5EE;
-  --line: #D8CCBC;
-  --line-strong: #B9A995;
-  --accent: #513527;
-  --accent-hover: #3D281E;
-  --accent-on: #FFFFFF;
-  --focus: #8A4F24;
-  --success: #315E43;
-  --success-bg: #E8F1E8;
-  --warning: #795116;
-  --warning-bg: #FAEFD9;
-  --error: #8A3227;
-  --error-bg: #F8E9E5
+  --canvas: #f4f0e9;
+  --surface: #fffcf8;
+  --surface-raised: #fff;
+  --ink: #29211d;
+  --ink-secondary: #51463f;
+  --muted: #71655c;
+  --line: #ddd3c8;
+  --line-strong: #bfae9e;
+  --brown: #4b3025;
+  --brown-hover: #362219;
+  --brown-soft: #f0e8e1;
+  --focus: #a45d2a;
+  --success: #315c45;
+  --success-soft: #e9f1eb;
+  --warning: #80551d;
+  --warning-soft: #faf0db;
+  --error: #963c30;
+  --error-soft: #faebe8;
 }
-
 * {
-  box-sizing: border-box
+  box-sizing: border-box;
 }
-
 html {
-  font: 15px/1.5 Arial, Helvetica, sans-serif;
-  background: var(--paper)
+  font-family: Arial, Helvetica, sans-serif;
+  background: var(--canvas);
 }
-
 body {
   margin: 0;
-  color: var(--ink)
+  color: var(--ink);
 }
-
 button,
 input,
 select {
-  font: inherit
+  font: inherit;
 }
-
 button {
-  cursor: pointer
+  cursor: pointer;
 }
-
 a {
-  color: inherit
+  color: inherit;
 }
-
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
   outline: 3px solid var(--focus);
-  outline-offset: 2px
+  outline-offset: 2px;
 }
-
-button:disabled {
-  cursor: not-allowed;
-  opacity: .55
+::selection {
+  background: #e6d3be;
 }
-
-h1,
-h2 {
-  font-family: Georgia, "Times New Roman", serif
-}
-
-h1 {
-  font-size: clamp(30px, 3.2vw, 46px);
-  line-height: 1.08
-}
-
-h2 {
-  font-size: 25px;
-  line-height: 1.2
-}
-
-button,
-a,
-input,
-select {
-  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease
-}
-
-@media(prefers-reduced-motion:reduce) {
-
-  button,
-  a,
-  input,
-  select {
-    transition: none
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
   }
 }

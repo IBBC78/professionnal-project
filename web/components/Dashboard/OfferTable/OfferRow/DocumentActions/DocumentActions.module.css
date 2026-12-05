@@ -1,46 +1,100 @@
 .actions {
   display: grid;
-  gap: 8px;
-  min-width: 0
+  gap: 7px;
+  min-width: 0;
 }
-
-.generate,
-.documents,
-.document {
+.generate {
   display: flex;
+  align-items: center;
   flex-wrap: wrap;
-  gap: 4px;
-  min-width: 0
+  gap: 5px;
 }
-
-.generate button,
+.generate button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--brown);
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+.generate button:hover:not(:disabled) {
+  background: var(--brown-soft);
+}
+.generate button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.generate .primary {
+  border-color: var(--brown);
+  background: var(--brown);
+  color: white;
+}
+.generate .primary:hover:not(:disabled) {
+  background: var(--brown-hover);
+}
+.documents {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px 9px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
+}
+.documentsLabel {
+  color: var(--muted);
+  font-size: 12px;
+}
+.document {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+}
+.ready {
+  color: var(--success);
+  background: var(--success-soft);
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 700;
+}
 .document button,
 .document a {
-  min-height: 44px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: var(--surface);
-  color: var(--accent);
-  padding: 8px;
-  font-size: 13px;
-  text-align: center;
-  text-decoration: none;
-  overflow-wrap: anywhere
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--brown);
 }
-
-.generate button:hover:not(:disabled),
 .document button:hover,
 .document a:hover {
-  background: var(--surface-alt);
-  border-color: var(--accent)
+  background: var(--brown-soft);
 }
-
-.documents {
-  border-top: 1px solid var(--line);
-  padding-top: 8px
-}
-
 .locked {
-  font-size: 13px;
-  color: var(--muted)
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 767px) {
+  .generate button,
+  .document button,
+  .document a {
+    min-height: 44px;
+  }
+  .document button,
+  .document a {
+    width: 44px;
+    height: 44px;
+  }
 }

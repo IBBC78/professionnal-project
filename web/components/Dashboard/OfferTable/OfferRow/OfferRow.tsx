@@ -1,2 +1,80 @@
-import type { Job, Offer } from "@/lib/types"; import type { Locale } from "@/lib/locale"; import { t } from "@/lib/copy"; import DocumentActions from "./DocumentActions/DocumentActions"; import styles from "./OfferRow.module.css";
-export default function OfferRow({ locale, offer, available, onRun, onPreview, busy, launching, enabled, unlocked, mobile = false }: { locale: Locale; offer: Offer; available: { cv: boolean; lettre: boolean }; onRun: (action: Job["action"], id?: string) => void; onPreview: (p: { id: string; kind: "cv" | "lettre"; title: string }) => void; busy: boolean; launching: boolean; enabled: boolean; unlocked: boolean; mobile?: boolean }) { const c = t(locale), date = offer.ajoutee_le ? new Date(offer.ajoutee_le) : null, dateText = date && !Number.isNaN(date.getTime()) ? date.toLocaleDateString(locale === "fr" ? "fr-FR" : "en-GB", { day: "2-digit", month: "short", year: "numeric" }) : c.unknownDate; const title = <div className={styles.offer}><a className={styles.title} href={offer.url} target="_blank" rel="noopener noreferrer" aria-label={`${offer.titre} · ${offer.entreprise} (${c.newTab})`}>{offer.titre}</a><span className={styles.company}>{offer.entreprise}{offer.source ? ` · ${offer.source}` : ` · ${c.unknownSource}`}</span></div>; const badge = <span className={`${styles.status} ${styles[offer.statut]}`}>{c.statuses[offer.statut]}</span>; const actions = <DocumentActions locale={locale} offer={offer} available={available} onRun={onRun} onPreview={onPreview} busy={busy} launching={launching} enabled={enabled} unlocked={unlocked} />; return mobile ? <li className={styles.mobile}>{title}<div className={styles.meta}>{badge}<span>{dateText}</span></div><p className={styles.place}>{offer.lieu || c.unknownPlace}</p>{actions}</li> : <tr className={styles.row}><td>{title}</td><td className={styles.place}>{offer.lieu || c.unknownPlace}</td><td>{badge}</td><td className={styles.date}>{dateText}</td><td>{actions}</td></tr> }
+import { ArrowUpRight } from "lucide-react";
+import type { Job, Offer } from "@/lib/types";
+import type { Locale } from "@/lib/locale";
+import { uiCopy } from "@/lib/ui-copy";
+import DocumentActions from "./DocumentActions/DocumentActions";
+import styles from "./OfferRow.module.css";
+
+export function offerDate(value: string, locale: Locale): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? uiCopy(locale).missingDate
+    : date.toLocaleDateString(locale === "fr" ? "fr-FR" : "en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+}
+
+export default function OfferRow({
+  locale,
+  offer,
+  available,
+  onRun,
+  onPreview,
+  busy,
+  enabled,
+}: {
+  locale: Locale;
+  offer: Offer;
+  available: { cv: boolean; lettre: boolean };
+  onRun: (action: Job["action"], id?: string) => void;
+  onPreview: (preview: {
+    id: string;
+    kind: "cv" | "lettre";
+    title: string;
+  }) => void;
+  busy: boolean;
+  enabled: boolean;
+}) {
+  const t = uiCopy(locale);
+  return (
+    <tr className={styles.row}>
+      <td className={styles.primary}>
+        <div className={styles.offer}>
+          <a
+            href={offer.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.title}
+            aria-label={t.external(offer.titre)}
+          >
+            {offer.titre}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <span className={styles.company}>
+            {offer.entreprise} · {offer.source}
+          </span>
+        </div>
+      </td>
+      <td className={styles.place}>{offer.lieu || t.missingPlace}</td>
+      <td>
+        <span className={`${styles.status} ${styles[offer.statut]}`}>
+          {t.statuses[offer.statut]}
+        </span>
+      </td>
+      <td className={styles.date}>{offerDate(offer.ajoutee_le, locale)}</td>
+      <td className={styles.actionCell}>
+        <DocumentActions
+          locale={locale}
+          offer={offer}
+          available={available}
+          onRun={onRun}
+          onPreview={onPreview}
+          busy={busy}
+          enabled={enabled}
+        />
+      </td>
+    </tr>
+  );
+}

@@ -1,3 +1,182 @@
-import {getCoreRowModel,getSortedRowModel,useReactTable,type SortingState} from "@tanstack/react-table";import {useMemo,useState} from "react";import type {Job,Offer} from "@/lib/types";import type {Locale} from "@/lib/locale";import {t} from "@/lib/copy";import OfferRow from "./OfferRow/OfferRow";import styles from "./OfferTable.module.css";
-type Props={locale:Locale;offers:Offer[];availability:Record<string,{cv:boolean;lettre:boolean}>;onRun:(action:Job["action"],id?:string)=>void;onPreview:(p:{id:string;kind:"cv"|"lettre";title:string})=>void;busy:boolean;launching:boolean;enabled:boolean;unlocked:boolean};
-export default function OfferTable(props:Props){const {locale,offers,availability}=props,c=t(locale),[sorting,setSorting]=useState<SortingState>([{id:"ajoutee_le",desc:true}]);const columns=useMemo(()=>[{accessorKey:"titre",header:c.columns.titre},{accessorKey:"lieu",header:c.columns.lieu},{accessorKey:"statut",header:c.columns.statut},{accessorKey:"ajoutee_le",header:c.columns.ajoutee_le}], [c]);const table=useReactTable({data:offers,columns,state:{sorting},onSortingChange:setSorting,getCoreRowModel:getCoreRowModel(),getSortedRowModel:getSortedRowModel()});const rowProps=(offer:Offer)=>({...props,offer,available:availability[offer.id]||{cv:false,lettre:false}});return <div className={styles.frame}><div className={styles.mobileSort}><label>{c.sort}<select value={sorting[0]?.id||"ajoutee_le"} onChange={e=>setSorting([{id:e.target.value,desc:sorting[0]?.desc??true}])}>{Object.entries(c.columns).map(([id,label])=><option key={id} value={id}>{label}</option>)}</select></label><label>{c.direction}<select value={sorting[0]?.desc?"desc":"asc"} onChange={e=>setSorting([{id:sorting[0]?.id||"ajoutee_le",desc:e.target.value==="desc"}])}><option value="asc">{c.ascending}</option><option value="desc">{c.descending}</option></select></label></div><table className={styles.table}><thead><tr>{table.getHeaderGroups()[0].headers.map(header=><th key={header.id} scope="col" aria-sort={header.column.getIsSorted()==="asc"?"ascending":header.column.getIsSorted()==="desc"?"descending":"none"}><button type="button" onClick={header.column.getToggleSortingHandler()} aria-label={`${c.sort} ${String(header.column.columnDef.header)}`}>{String(header.column.columnDef.header)} {header.column.getIsSorted()==="asc"?"↑":header.column.getIsSorted()==="desc"?"↓":""}</button></th>)}<th scope="col">{c.actions}</th></tr></thead><tbody>{table.getRowModel().rows.map(row=><OfferRow key={row.original.id} {...rowProps(row.original)}/>)}</tbody></table><ul className={styles.mobileList}>{table.getRowModel().rows.map(row=><OfferRow key={row.original.id} {...rowProps(row.original)} mobile/>)}</ul></div>}
+import { ArrowDown, ArrowUp, ArrowUpDown } from "lucide-react";
+import {
+  flexRender,
+  getCoreRowModel,
+  getSortedRowModel,
+  useReactTable,
+  type SortingState,
+} from "@tanstack/react-table";
+import { useMemo, useState } from "react";
+import type { Job, Offer } from "@/lib/types";
+import type { Locale } from "@/lib/locale";
+import { uiCopy } from "@/lib/ui-copy";
+import OfferRow from "./OfferRow/OfferRow";
+import MobileOffer from "./MobileOffer";
+import styles from "./OfferTable.module.css";
+
+export default function OfferTable({
+  locale,
+  offers,
+  allCount,
+  availability,
+  onRun,
+  onPreview,
+  busy,
+  enabled,
+  onClear,
+}: {
+  locale: Locale;
+  offers: Offer[];
+  allCount: number;
+  availability: Record<string, { cv: boolean; lettre: boolean }>;
+  onRun: (action: Job["action"], id?: string) => void;
+  onPreview: (preview: {
+    id: string;
+    kind: "cv" | "lettre";
+    title: string;
+  }) => void;
+  busy: boolean;
+  enabled: boolean;
+  onClear: () => void;
+}) {
+  const t = uiCopy(locale);
+  const [sorting, setSorting] = useState<SortingState>([
+    { id: "ajoutee_le", desc: true },
+  ]);
+  const columns = useMemo(
+    () => [
+      { accessorKey: "titre", header: t.offer },
+      { accessorKey: "lieu", header: t.location },
+      { accessorKey: "statut", header: t.status },
+      { accessorKey: "ajoutee_le", header: t.added },
+    ],
+    [t.offer, t.location, t.status, t.added],
+  );
+  const table = useReactTable({
+    data: offers,
+    columns,
+    state: { sorting },
+    onSortingChange: setSorting,
+    getCoreRowModel: getCoreRowModel(),
+    getSortedRowModel: getSortedRowModel(),
+  });
+  const currentSort = sorting[0] || { id: "ajoutee_le", desc: true };
+  const common = { locale, availability, onRun, onPreview, busy, enabled };
+  return (
+    <div className={styles.frame}>
+      {offers.length > 0 && (
+        <div className={styles.mobileSort}>
+          <label>
+            {t.sortBy}
+            <select
+              value={currentSort.id}
+              onChange={(event) =>
+                setSorting([{ id: event.target.value, desc: currentSort.desc }])
+              }
+            >
+              {columns.map((column) => (
+                <option value={column.accessorKey} key={column.accessorKey}>
+                  {column.header}
+                </option>
+              ))}
+            </select>
+          </label>
+          <button
+            type="button"
+            aria-label={t.sortOrder}
+            onClick={() =>
+              setSorting([{ id: currentSort.id, desc: !currentSort.desc }])
+            }
+          >
+            {currentSort.desc ? (
+              <ArrowDown size={16} aria-hidden="true" />
+            ) : (
+              <ArrowUp size={16} aria-hidden="true" />
+            )}
+            {currentSort.desc ? t.descending : t.ascending}
+          </button>
+        </div>
+      )}
+      {offers.length > 0 && (
+        <>
+          <table className={styles.table}>
+            <thead>
+              <tr>
+                {table.getHeaderGroups()[0].headers.map((header) => {
+                  const direction = header.column.getIsSorted();
+                  return (
+                    <th
+                      key={header.id}
+                      aria-sort={
+                        direction === "asc"
+                          ? "ascending"
+                          : direction === "desc"
+                            ? "descending"
+                            : "none"
+                      }
+                    >
+                      <button
+                        type="button"
+                        onClick={header.column.getToggleSortingHandler()}
+                      >
+                        {flexRender(
+                          header.column.columnDef.header,
+                          header.getContext(),
+                        )}
+                        {direction === "asc" ? (
+                          <ArrowUp size={14} aria-hidden="true" />
+                        ) : direction === "desc" ? (
+                          <ArrowDown size={14} aria-hidden="true" />
+                        ) : (
+                          <ArrowUpDown size={14} aria-hidden="true" />
+                        )}
+                      </button>
+                    </th>
+                  );
+                })}
+                <th>{t.actions}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {table.getRowModel().rows.map((row) => (
+                <OfferRow
+                  key={row.original.id}
+                  offer={row.original}
+                  available={
+                    availability[row.original.id] || {
+                      cv: false,
+                      lettre: false,
+                    }
+                  }
+                  {...common}
+                />
+              ))}
+            </tbody>
+          </table>
+          <div className={styles.mobileList}>
+            {table.getRowModel().rows.map((row) => (
+              <MobileOffer
+                key={row.original.id}
+                offer={row.original}
+                available={
+                  availability[row.original.id] || { cv: false, lettre: false }
+                }
+                {...common}
+              />
+            ))}
+          </div>
+        </>
+      )}
+      {offers.length === 0 && (
+        <div className={styles.empty}>
+          <p>{allCount === 0 ? t.emptyCatalogue : t.noResults}</p>
+          {allCount > 0 && (
+            <button type="button" onClick={onClear}>
+              {t.clearFilters}
+            </button>
+          )}
+        </div>
+      )}
+    </div>
+  );
+}

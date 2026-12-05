@@ -1,56 +1,90 @@
 .header {
   height: 64px;
-  border-bottom: 1px solid var(--line);
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px
+  gap: 16px;
+  border-bottom: 1px solid var(--line);
 }
-
 .brand {
-  font: 700 20px Georgia, "Times New Roman", serif;
-  text-decoration: none
-}
-
-.languages {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 4px;
-  font-size: 13px;
-  color: var(--ink-soft)
+  gap: 10px;
+  min-width: 0;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
-
-.languages span {
-  margin-right: 8px
-}
-
-.languages a {
-  min-width: 44px;
-  min-height: 44px;
+.mark {
+  flex: none;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
+  border-radius: 6px;
+  color: white;
+  background: var(--brown);
+  font:
+    21px Georgia,
+    serif;
+}
+.mark span {
+  color: #d3a980;
+}
+.right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+.languages {
+  display: flex;
+  padding: 2px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+}
+.languages a {
+  padding: 5px 8px;
+  color: var(--muted);
   text-decoration: none;
-  border: 1px solid transparent;
-  border-radius: 4px
+  font-size: 12px;
+  font-weight: 700;
+  border-radius: 4px;
 }
-
-.languages a[aria-current=page] {
-  border-color: var(--line-strong);
-  background: var(--surface);
-  font-weight: 700
+.languages a[aria-current="page"] {
+  background: var(--brown);
+  color: white;
 }
-
-@media(max-width:480px) {
+.active,
+.unlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.active {
+  color: var(--success);
+}
+.unlock {
+  border: 0;
+  background: none;
+  color: var(--brown);
+  padding: 8px 0;
+  font-weight: 700;
+}
+.unlock:hover {
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
   .brand {
-    font-size: 16px
+    font-size: 12px;
   }
-
-  .languages {
-    font-size: 12px
+  .right {
+    gap: 7px;
   }
-
-  .languages span {
-    max-width: 70px;
-    line-height: 1.2
+  .active,
+  .unlock {
+    font-size: 12px;
   }
 }

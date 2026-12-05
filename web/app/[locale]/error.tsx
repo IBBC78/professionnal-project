@@ -1,2 +1,43 @@
-"use client";import {usePathname} from "next/navigation";
-export default function ErrorPage({reset}:{error:Error&{digest?:string};reset:()=>void}){const en=usePathname()?.startsWith("/en");return <main style={{maxWidth:700,margin:"64px auto",padding:16}}><h1>{en?"Page unavailable":"Page indisponible"}</h1><p role="alert">{en?"Offers could not be loaded. Please try again.":"Les offres n’ont pas pu être chargées. Veuillez réessayer."}</p><button style={{minHeight:44,padding:"8px 16px"}} onClick={reset}>{en?"Retry":"Réessayer"}</button></main>}
+"use client";
+import { usePathname } from "next/navigation";
+import { uiCopy } from "@/lib/ui-copy";
+export default function ErrorPage({
+  reset,
+}: {
+  error: Error;
+  reset: () => void;
+}) {
+  const locale = usePathname().startsWith("/en") ? "en" : "fr";
+  const t = uiCopy(locale);
+  return (
+    <main
+      lang={locale}
+      style={{ maxWidth: 760, margin: "80px auto", padding: "0 24px" }}
+      role="alert"
+    >
+      <h1 style={{ font: "400 34px Georgia, serif" }}>
+        {locale === "fr"
+          ? "Impossible de charger les offres"
+          : "Could not load offers"}
+      </h1>
+      <p>
+        {locale === "fr"
+          ? "Le catalogue est momentanément indisponible."
+          : "The catalogue is temporarily unavailable."}
+      </p>
+      <button
+        type="button"
+        onClick={reset}
+        style={{
+          border: 0,
+          borderRadius: 6,
+          padding: "12px 16px",
+          background: "#4b3025",
+          color: "white",
+        }}
+      >
+        {t.retry}
+      </button>
+    </main>
+  );
+}

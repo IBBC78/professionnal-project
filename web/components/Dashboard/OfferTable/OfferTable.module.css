@@ -1,90 +1,107 @@
 .frame {
-  border-top: 1px solid var(--line);
-  min-width: 0
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+  overflow: hidden;
 }
-
 .table {
   width: 100%;
   border-collapse: collapse;
-  table-layout: fixed
+  table-layout: fixed;
 }
-
 .table th {
+  height: 42px;
+  padding: 0 14px;
+  border-bottom: 1px solid var(--line);
+  color: var(--muted);
   text-align: left;
-  padding: 8px 10px;
-  background: var(--surface-alt);
-  color: var(--ink-soft);
-  font-size: 13px;
-  border-bottom: 1px solid var(--line)
-}
-
-.table th:nth-child(1) {
-  width: 25%
-}
-
-.table th:nth-child(2) {
-  width: 12%
-}
-
-.table th:nth-child(3) {
-  width: 11%
-}
-
-.table th:nth-child(4) {
-  width: 12%
-}
-
-.table th:nth-child(5) {
-  width: 40%
-}
-
-.table th button {
-  min-height: 44px;
-  background: none;
-  border: 0;
-  color: inherit;
-  text-align: left;
+  font-size: 12px;
   font-weight: 700;
-  padding: 4px
 }
-
-.mobileSort,
-.mobileList {
-  display: none
+.table th:first-child {
+  width: 28%;
 }
-
-@media(max-width:1023px) {
+.table th:nth-child(2) {
+  width: 12%;
+}
+.table th:nth-child(3) {
+  width: 10%;
+}
+.table th:nth-child(4) {
+  width: 11%;
+}
+.table th:last-child {
+  width: 39%;
+}
+.table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  border: 0;
+  background: none;
+  color: inherit;
+  padding: 8px 0;
+  font-size: inherit;
+  font-weight: inherit;
+}
+.table th button:hover {
+  color: var(--brown);
+}
+.mobileList,
+.mobileSort {
+  display: none;
+}
+.empty {
+  padding: 36px 16px;
+  text-align: center;
+  color: var(--muted);
+  font-size: 14px;
+}
+.empty p {
+  margin: 0 0 12px;
+}
+.empty button {
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 9px 13px;
+  background: var(--surface);
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 700;
+}
+@media (max-width: 1023px) {
   .table {
-    display: none
+    display: none;
   }
-
+  .mobileList {
+    display: block;
+  }
   .mobileSort {
     display: flex;
-    gap: 12px;
-    padding: 12px 0
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
   }
-
   .mobileSort label {
     display: grid;
     gap: 4px;
-    flex: 1;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .mobileSort select,
+  .mobileSort button {
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-raised);
+    color: var(--ink);
+    padding: 0 10px;
     font-size: 13px;
-    font-weight: 700
   }
-
-  .mobileSort select {
-    height: 44px;
-    min-width: 0;
-    border: 1px solid var(--line-strong);
-    border-radius: 4px;
-    background: white;
-    padding: 0 8px
-  }
-
-  .mobileList {
-    display: block;
-    list-style: none;
-    padding: 0;
-    margin: 0
+  .mobileSort button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 }

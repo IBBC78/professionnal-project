@@ -1,2 +1,80 @@
-import type { Locale } from "@/lib/locale"; import { t } from "@/lib/copy"; import styles from "./OfferToolbar.module.css";
-export default function OfferToolbar({ locale, query, onQuery, status, onStatus, count, mode, onMode }: { locale: Locale; query: string; onQuery: (v: string) => void; status: string; onStatus: (v: string) => void; count: number; mode: "template" | "codex"; onMode: (v: "template" | "codex") => void }) { const c = t(locale); return <div className={styles.toolbar}><label className={styles.field}>{c.search}<input value={query} onChange={e => onQuery(e.target.value)} placeholder={c.searchPlaceholder} /></label><label className={styles.field}>{c.filter}<select value={status} onChange={e => onStatus(e.target.value)}><option value="tous">{c.all}</option>{Object.entries(c.statuses).map(([v, label]) => <option key={v} value={v}>{label}</option>)}</select></label><label className={styles.field}>{c.mode}<select value={mode} onChange={e => onMode(e.target.value as "template" | "codex")}><option value="template">{c.template}</option><option value="codex">{c.codex}</option></select><small>{mode === "template" ? c.templateHelp : c.codexHelp}</small></label><span className={styles.count}>{count} {c.results}</span></div> }
+import { Filter, Search } from "lucide-react";
+import type { Locale } from "@/lib/locale";
+import { uiCopy } from "@/lib/ui-copy";
+import styles from "./OfferToolbar.module.css";
+
+export default function OfferToolbar({
+  locale,
+  query,
+  onQuery,
+  status,
+  onStatus,
+  count,
+  mode,
+  onMode,
+}: {
+  locale: Locale;
+  query: string;
+  onQuery: (value: string) => void;
+  status: string;
+  onStatus: (value: string) => void;
+  count: number;
+  mode: "template" | "codex";
+  onMode: (mode: "template" | "codex") => void;
+}) {
+  const t = uiCopy(locale);
+  return (
+    <div className={styles.toolbar}>
+      <label className={styles.search}>
+        <Search size={16} aria-hidden="true" />
+        <input
+          aria-label={t.searchLabel}
+          value={query}
+          onChange={(event) => onQuery(event.target.value)}
+          placeholder={t.searchPlaceholder}
+        />
+      </label>
+      <label className={styles.filter}>
+        <Filter size={16} aria-hidden="true" />
+        <span className={styles.visuallyHidden}>{t.filter}</span>
+        <select
+          value={status}
+          aria-label={t.filter}
+          onChange={(event) => onStatus(event.target.value)}
+        >
+          <option value="tous">{t.all}</option>
+          {(Object.keys(t.statuses) as Array<keyof typeof t.statuses>).map(
+            (key) => (
+              <option key={key} value={key}>
+                {t.statuses[key]}
+              </option>
+            ),
+          )}
+        </select>
+      </label>
+      <fieldset className={styles.mode}>
+        <legend>{t.mode}</legend>
+        <div>
+          <button
+            type="button"
+            aria-pressed={mode === "template"}
+            onClick={() => onMode("template")}
+          >
+            {t.quick}
+          </button>
+          <button
+            type="button"
+            aria-pressed={mode === "codex"}
+            onClick={() => onMode("codex")}
+          >
+            {t.codex}
+          </button>
+        </div>
+      </fieldset>
+      <span className={styles.count}>{t.results(count)}</span>
+      <p className={styles.hint}>
+        {mode === "template" ? t.quickHelp : t.codexHelp}
+      </p>
+    </div>
+  );
+}

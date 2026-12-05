@@ -1,1 +1,45 @@
-export default function Loading(){return <main style={{maxWidth:1320,margin:"auto",padding:"0 16px"}}><div style={{height:64,borderBottom:"1px solid var(--line)"}}/><div style={{height:100,paddingTop:24}}><div style={{height:28,width:220,background:"var(--line)"}}/></div><div style={{border:"1px solid var(--line)",borderRadius:8,padding:24}}><div style={{height:28,width:120,background:"var(--line)"}}/><div style={{height:44,background:"var(--surface-alt)",marginTop:24}}/>{[1,2,3].map(n=><div key={n} style={{height:72,borderTop:"1px solid var(--line)"}}/>)}</div></main>}
+export default function Loading() {
+  return (
+    <main
+      aria-busy="true"
+      style={{ maxWidth: 1440, margin: "auto", padding: "24px 40px" }}
+    >
+      <div
+        style={{
+          height: 40,
+          width: 200,
+          background: "#e8dfd4",
+          borderRadius: 6,
+          marginBottom: 52,
+        }}
+      />
+      <div
+        style={{
+          height: 40,
+          width: 300,
+          background: "#e8dfd4",
+          borderRadius: 6,
+          marginBottom: 28,
+        }}
+      />
+      <div
+        style={{
+          height: 42,
+          background: "#e8dfd4",
+          borderRadius: 6,
+          marginBottom: 16,
+        }}
+      />
+      {[0, 1, 2].map((item) => (
+        <div
+          key={item}
+          style={{
+            height: 74,
+            background: "#fffcf8",
+            borderBottom: "1px solid #ddd3c8",
+          }}
+        />
+      ))}
+    </main>
+  );
+}

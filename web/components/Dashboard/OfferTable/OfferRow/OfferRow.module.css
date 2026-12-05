@@ -1,95 +1,66 @@
 .row {
-  border-bottom: 1px solid var(--line)
+  border-bottom: 1px solid var(--line);
 }
-
 .row:last-child {
-  border-bottom: 0
+  border-bottom: 0;
 }
-
+.row:hover {
+  background: #faf6f0;
+}
 .row td {
-  padding: 12px 10px;
-  vertical-align: top;
-  min-width: 0
+  padding: 16px 14px;
+  vertical-align: middle;
+  overflow-wrap: anywhere;
 }
-
 .offer {
-  min-width: 0;
-  overflow-wrap: anywhere
+  display: grid;
+  gap: 5px;
 }
-
 .title {
-  font-size: 16px;
-  line-height: 1.35;
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  text-decoration: none;
+  color: var(--ink);
+  font-size: 15px;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 2px
+  line-height: 1.35;
 }
-
 .title:hover {
-  color: var(--accent-hover)
+  color: var(--brown);
+  text-decoration: underline;
 }
-
-.company {
-  display: block;
+.title svg {
+  flex: none;
+}
+.company,
+.place,
+.date {
   color: var(--muted);
   font-size: 13px;
   line-height: 1.45;
-  margin-top: 4px
 }
-
-.place,
-.date,
-.meta {
-  font-size: 13px;
-  line-height: 1.45;
-  color: var(--ink-soft);
-  overflow-wrap: anywhere
-}
-
 .status {
   display: inline-block;
   border-radius: 999px;
-  padding: 4px 8px;
-  font-size: 13px;
-  line-height: 1.45;
+  padding: 5px 9px;
+  font-size: 12px;
   font-weight: 700;
-  white-space: nowrap
+  white-space: nowrap;
 }
-
 .a_etudier {
-  background: var(--warning-bg);
-  color: var(--warning)
+  color: var(--warning);
+  background: var(--warning-soft);
 }
-
-.retenue,
+.retenue {
+  color: var(--success);
+  background: var(--success-soft);
+}
 .postulee {
-  background: var(--success-bg);
-  color: var(--success)
+  color: #485874;
+  background: #e7e9ef;
 }
-
 .ecartee {
-  background: var(--surface-alt);
-  color: var(--ink-soft)
-}
-
-.mobile {
-  border-bottom: 1px solid var(--line);
-  padding: 16px 0;
-  min-width: 0
-}
-
-.mobile:last-child {
-  border-bottom: 0
-}
-
-.meta {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  margin: 12px 0 8px;
-  flex-wrap: wrap
-}
-
-.mobile .place {
-  margin: 0 0 12px
+  color: var(--ink-secondary);
+  background: #eae6e1;
 }

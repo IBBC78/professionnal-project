@@ -1,76 +1,59 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: rgba(43, 33, 27, .6);
-  z-index: 20
+  z-index: 20;
+  background: #29211db3;
 }
-
 .panel {
   position: fixed;
-  inset: 4vh 8vw;
   z-index: 21;
+  inset: 4vh 8vw;
   display: flex;
   flex-direction: column;
-  min-width: 0;
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  background: var(--surface);
-  box-shadow: 0 12px 32px rgba(43, 33, 27, .16);
-  overflow: hidden
+  overflow: hidden;
+  border-radius: 10px;
+  background: var(--surface-raised);
+  box-shadow: 0 16px 40px rgba(41, 33, 29, 0.18);
 }
-
-.header,
-.footer {
-  padding: 12px 16px;
+.header {
+  min-height: 60px;
+  flex: none;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 12px
+  gap: 12px;
+  padding: 0 18px;
+  border-bottom: 1px solid var(--line);
+  font-size: 14px;
+  font-weight: 700;
 }
-
-.header {
-  border-bottom: 1px solid var(--line)
+.header div {
+  display: flex;
+  align-items: center;
+  gap: 8px;
 }
-
-.header h2 {
-  font-size: 25px;
-  margin: 0;
-  overflow-wrap: anywhere
-}
-
-.header button,
-.footer a {
-  min-height: 44px;
-  border: 1px solid var(--line-strong);
-  border-radius: 4px;
-  background: white;
-  padding: 8px 12px;
-  text-decoration: none
-}
-
-.panel iframe {
+.header a,
+.header button {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
   border: 0;
+  border-radius: 6px;
+  background: none;
+  color: var(--brown);
+}
+.header a:hover,
+.header button:hover {
+  background: var(--brown-soft);
+}
+.panel iframe {
   width: 100%;
   flex: 1;
-  min-height: 0
+  border: 0;
 }
-
-.footer {
-  border-top: 1px solid var(--line);
-  font-size: 13px
-}
-
-.footer p {
-  margin: 0
-}
-
-@media(max-width:767px) {
+@media (max-width: 700px) {
   .panel {
-    inset: 2vh 16px
-  }
-
-  .footer {
-    align-items: stretch;
-    flex-direction: column
+    inset: 2vh 2vw;
   }
 }

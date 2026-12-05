@@ -1,0 +1,2 @@
+"use client";import {usePathname} from "next/navigation";
+export default function ErrorPage({reset}:{error:Error&{digest?:string};reset:()=>void}){const en=usePathname()?.startsWith("/en");return <main style={{maxWidth:700,margin:"64px auto",padding:16}}><h1>{en?"Page unavailable":"Page indisponible"}</h1><p role="alert">{en?"Offers could not be loaded. Please try again.":"Les offres n’ont pas pu être chargées. Veuillez réessayer."}</p><button style={{minHeight:44,padding:"8px 16px"}} onClick={reset}>{en?"Retry":"Réessayer"}</button></main>}

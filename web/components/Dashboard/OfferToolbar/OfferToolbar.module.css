@@ -1,75 +1,58 @@
 .toolbar {
-  display: flex;
-  align-items: flex-end;
-  flex-wrap: wrap;
-  gap: 12px;
-  margin: 28px 0 16px;
+  display: grid;
+  grid-template-columns: minmax(180px, 1.4fr) minmax(150px, 1fr) minmax(230px, 1.4fr) auto;
+  align-items: start;
+  gap: 16px;
+  margin: 20px 0 16px
 }
-.search {
-  height: 45px;
-  flex: 1 1 280px;
-  max-width: 420px;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 0 13px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--white);
-  color: var(--muted);
-}
-.search input {
-  border: 0;
-  outline: 0;
-  background: transparent;
-  width: 100%;
-  min-width: 0;
-  color: var(--ink);
-  font-size: 13px;
-}
-.search:focus-within {
-  outline: 3px solid #aa7348;
-  outline-offset: 3px;
-}
+
 .field {
   display: grid;
-  gap: 5px;
-  font-size: 11px;
-  font-weight: 700;
-  color: var(--muted);
-}
-.field select {
-  height: 45px;
-  min-width: 134px;
-  border: 1px solid var(--line);
-  border-radius: 7px;
-  background: var(--white);
-  color: var(--ink);
-  padding: 0 11px;
+  gap: 4px;
+  color: var(--ink-soft);
   font-size: 13px;
+  font-weight: 700;
+  min-width: 0
 }
-.count {
-  margin-left: auto;
-  padding-bottom: 14px;
+
+.field input,
+.field select {
+  height: 44px;
+  min-width: 0;
+  width: 100%;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: white;
+  color: var(--ink);
+  padding: 0 12px
+}
+
+.field small {
+  font-size: 13px;
+  line-height: 1.45;
   color: var(--muted);
-  font-size: 12px;
-  white-space: nowrap;
+  font-weight: 400
 }
-@media (max-width: 650px) {
-  .search {
-    flex-basis: 100%;
-    max-width: none;
+
+.count {
+  align-self: center;
+  color: var(--muted);
+  font-size: 13px;
+  white-space: nowrap
+}
+
+@media(max-width:1023px) {
+  .toolbar {
+    grid-template-columns: repeat(2, minmax(0, 1fr))
   }
-  .field {
-    flex: 1;
-  }
-  .field select {
-    width: 100%;
-    min-width: 0;
-  }
+
   .count {
-    width: 100%;
-    text-align: right;
-    padding-bottom: 0;
+    align-self: end
+  }
+}
+
+@media(max-width:600px) {
+  .toolbar {
+    grid-template-columns: 1fr
   }
 }

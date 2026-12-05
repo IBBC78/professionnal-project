@@ -1,69 +1,90 @@
 .frame {
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--white);
-  overflow: hidden;
+  border-top: 1px solid var(--line);
+  min-width: 0
 }
-.scroll {
-  overflow-x: auto;
-}
+
 .table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 900px;
+  table-layout: fixed
 }
+
 .table th {
-  height: 45px;
   text-align: left;
-  padding: 0 18px;
-  border-bottom: 1px solid var(--line);
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.11em;
-  font-weight: 800;
+  padding: 8px 10px;
+  background: var(--surface-alt);
+  color: var(--ink-soft);
+  font-size: 13px;
+  border-bottom: 1px solid var(--line)
 }
-.table th:first-child {
-  width: 32%;
+
+.table th:nth-child(1) {
+  width: 25%
 }
+
 .table th:nth-child(2) {
-  width: 15%;
+  width: 12%
 }
+
 .table th:nth-child(3) {
-  width: 12%;
+  width: 11%
 }
+
 .table th:nth-child(4) {
-  width: 12%;
+  width: 12%
 }
+
+.table th:nth-child(5) {
+  width: 40%
+}
+
 .table th button {
-  border: 0;
+  min-height: 44px;
   background: none;
+  border: 0;
   color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  padding: 9px 0;
   text-align: left;
+  font-weight: 700;
+  padding: 4px
 }
-.table th button span {
-  color: var(--accent);
+
+.mobileSort,
+.mobileList {
+  display: none
 }
-.empty {
-  text-align: center;
-  padding: 44px 18px;
-  color: var(--muted);
-  font-size: 14px;
-}
-@media (max-width: 800px) {
-  .scroll {
-    overflow: visible;
-  }
+
+@media(max-width:1023px) {
   .table {
-    min-width: 0;
-    display: block;
+    display: none
   }
-  .table thead {
-    display: none;
+
+  .mobileSort {
+    display: flex;
+    gap: 12px;
+    padding: 12px 0
   }
-  .table tbody {
+
+  .mobileSort label {
     display: grid;
+    gap: 4px;
+    flex: 1;
+    font-size: 13px;
+    font-weight: 700
+  }
+
+  .mobileSort select {
+    height: 44px;
+    min-width: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 4px;
+    background: white;
+    padding: 0 8px
+  }
+
+  .mobileList {
+    display: block;
+    list-style: none;
+    padding: 0;
+    margin: 0
   }
 }

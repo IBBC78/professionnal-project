@@ -1,45 +1,94 @@
 :root {
   color-scheme: light;
-  --ink: #33261f;
-  --muted: #746961;
-  --paper: #f3efe7;
-  --white: #fffcf7;
-  --line: #ded5c9;
-  --brown: #513827;
-  --brown-dark: #392519;
-  --brown-soft: #ebe0d2;
-  --accent: #a76b3d;
-  --amber-soft: #f4e8d4;
+  --ink: #2B211B;
+  --ink-soft: #514239;
+  --muted: #685B51;
+  --paper: #F4F0E8;
+  --surface: #FFFCF7;
+  --surface-alt: #F9F5EE;
+  --line: #D8CCBC;
+  --line-strong: #B9A995;
+  --accent: #513527;
+  --accent-hover: #3D281E;
+  --accent-on: #FFFFFF;
+  --focus: #8A4F24;
+  --success: #315E43;
+  --success-bg: #E8F1E8;
+  --warning: #795116;
+  --warning-bg: #FAEFD9;
+  --error: #8A3227;
+  --error-bg: #F8E9E5
 }
+
 * {
-  box-sizing: border-box;
+  box-sizing: border-box
 }
+
 html {
-  font-family: Arial, Helvetica, sans-serif;
-  background: var(--paper);
+  font: 15px/1.5 Arial, Helvetica, sans-serif;
+  background: var(--paper)
 }
+
 body {
   margin: 0;
-  color: var(--ink);
+  color: var(--ink)
 }
+
 button,
 input,
 select {
-  font: inherit;
+  font: inherit
 }
+
 button {
-  cursor: pointer;
+  cursor: pointer
 }
+
 a {
-  color: inherit;
+  color: inherit
 }
+
 button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #aa7348;
-  outline-offset: 3px;
+  outline: 3px solid var(--focus);
+  outline-offset: 2px
 }
-::selection {
-  background: #e7d3bb;
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: .55
+}
+
+h1,
+h2 {
+  font-family: Georgia, "Times New Roman", serif
+}
+
+h1 {
+  font-size: clamp(30px, 3.2vw, 46px);
+  line-height: 1.08
+}
+
+h2 {
+  font-size: 25px;
+  line-height: 1.2
+}
+
+button,
+a,
+input,
+select {
+  transition: color 140ms ease, border-color 140ms ease, background-color 140ms ease
+}
+
+@media(prefers-reduced-motion:reduce) {
+
+  button,
+  a,
+  input,
+  select {
+    transition: none
+  }
 }

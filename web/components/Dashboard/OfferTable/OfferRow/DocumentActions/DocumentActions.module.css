@@ -1,70 +1,46 @@
 .actions {
   display: grid;
-  gap: 10px;
-  min-width: 260px;
+  gap: 8px;
+  min-width: 0
 }
+
 .generate,
-.documents {
-  display: flex;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 6px;
-}
-.generate button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--brown);
-  padding: 8px 10px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.generate button:hover:not(:disabled) {
-  background: var(--brown-soft);
-  border-color: #bda58e;
-}
-.generate button:disabled {
-  opacity: 0.46;
-  cursor: not-allowed;
-}
-.generate .pdf {
-  background: var(--brown);
-  border-color: var(--brown);
-  color: white;
-}
-.generate .pdf:hover:not(:disabled) {
-  background: var(--brown-dark);
-  color: white;
-}
-.documents {
-  gap: 12px;
-}
+.documents,
 .document {
-  display: inline-flex;
-  align-items: center;
+  display: flex;
+  flex-wrap: wrap;
   gap: 4px;
-  color: var(--muted);
-  font-size: 11px;
+  min-width: 0
 }
+
+.generate button,
 .document button,
 .document a {
-  display: grid;
-  place-items: center;
-  border: 0;
-  background: none;
-  color: var(--brown);
-  padding: 4px;
+  min-height: 44px;
+  border: 1px solid var(--line-strong);
+  border-radius: 4px;
+  background: var(--surface);
+  color: var(--accent);
+  padding: 8px;
+  font-size: 13px;
+  text-align: center;
+  text-decoration: none;
+  overflow-wrap: anywhere
 }
+
+.generate button:hover:not(:disabled),
 .document button:hover,
 .document a:hover {
-  color: var(--accent);
+  background: var(--surface-alt);
+  border-color: var(--accent)
 }
-@media (max-width: 800px) {
-  .actions {
-    min-width: 0;
-  }
+
+.documents {
+  border-top: 1px solid var(--line);
+  padding-top: 8px
+}
+
+.locked {
+  font-size: 13px;
+  color: var(--muted)
 }

@@ -1,14 +1,21 @@
 import { ArrowUpRight } from "lucide-react";
 import type { Job, Offer } from "@/lib/types";
 import type { Locale } from "@/lib/locale";
+import { uiCopy } from "@/lib/ui-copy";
 import DocumentActions from "./DocumentActions/DocumentActions";
 import styles from "./OfferRow.module.css";
-const labels: Record<Offer["statut"], string> = {
-  a_etudier: "À étudier",
-  retenue: "Retenue",
-  postulee: "Postulée",
-  ecartee: "Écartée",
-};
+
+export function offerDate(value: string, locale: Locale): string {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? uiCopy(locale).missingDate
+    : date.toLocaleDateString(locale === "fr" ? "fr-FR" : "en-GB", {
+        day: "2-digit",
+        month: "short",
+        year: "numeric",
+      });
+}
+
 export default function OfferRow({
   locale,
   offer,
@@ -30,47 +37,33 @@ export default function OfferRow({
   busy: boolean;
   enabled: boolean;
 }) {
+  const t = uiCopy(locale);
   return (
     <tr className={styles.row}>
       <td className={styles.primary}>
         <div className={styles.offer}>
-          <span className={styles.avatar}>
-            {offer.entreprise.slice(0, 2).toUpperCase()}
+          <a
+            href={offer.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            className={styles.title}
+            aria-label={t.external(offer.titre)}
+          >
+            {offer.titre}
+            <ArrowUpRight size={14} aria-hidden="true" />
+          </a>
+          <span className={styles.company}>
+            {offer.entreprise} · {offer.source}
           </span>
-          <div>
-            <a
-              href={offer.url}
-              target="_blank"
-              rel="noopener noreferrer"
-              className={styles.title}
-            >
-              {offer.titre}
-              <ArrowUpRight size={14} />
-            </a>
-            <span className={styles.company}>
-              {offer.entreprise} · {offer.source}
-            </span>
-          </div>
         </div>
       </td>
-      <td className={styles.place} data-label="Lieu">
-        {offer.lieu}
-      </td>
-      <td data-label="Statut">
+      <td className={styles.place}>{offer.lieu || t.missingPlace}</td>
+      <td>
         <span className={`${styles.status} ${styles[offer.statut]}`}>
-          {labels[offer.statut]}
+          {t.statuses[offer.statut]}
         </span>
       </td>
-      <td className={styles.date} data-label="Ajoutée">
-        {new Date(offer.ajoutee_le).toLocaleDateString(
-          locale === "fr" ? "fr-FR" : "en-GB",
-          {
-            day: "2-digit",
-            month: "short",
-            year: "numeric",
-          },
-        )}
-      </td>
+      <td className={styles.date}>{offerDate(offer.ajoutee_le, locale)}</td>
       <td className={styles.actionCell}>
         <DocumentActions
           locale={locale}

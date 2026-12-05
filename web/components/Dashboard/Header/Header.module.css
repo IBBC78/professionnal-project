@@ -1,60 +1,90 @@
 .header {
-  min-height: 76px;
+  height: 64px;
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 20px;
+  gap: 16px;
   border-bottom: 1px solid var(--line);
 }
 .brand {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 12px;
+  gap: 10px;
+  min-width: 0;
   text-decoration: none;
-  font-size: 15px;
-  letter-spacing: -0.025em;
-}
-.brand strong {
-  font-weight: 750;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
 }
 .mark {
-  width: 35px;
-  height: 35px;
+  flex: none;
+  width: 32px;
+  height: 32px;
   display: grid;
   place-items: center;
-  border-radius: 7px;
+  border-radius: 6px;
+  color: white;
   background: var(--brown);
-  color: var(--white);
-  font-family: Georgia, serif;
-  font-size: 23px;
+  font:
+    21px Georgia,
+    serif;
 }
 .mark span {
   color: #d3a980;
 }
+.right {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
 .languages {
   display: flex;
-  gap: 3px;
+  padding: 2px;
   border: 1px solid var(--line);
-  padding: 3px;
-  border-radius: 7px;
+  border-radius: 6px;
 }
 .languages a {
-  text-decoration: none;
+  padding: 5px 8px;
   color: var(--muted);
-  font-size: 11px;
-  font-weight: 800;
-  padding: 7px 10px;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 700;
   border-radius: 4px;
 }
 .languages a[aria-current="page"] {
   background: var(--brown);
   color: white;
 }
-@media (max-width: 650px) {
-  .header {
-    min-height: 66px;
-  }
+.active,
+.unlock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  font-size: 13px;
+}
+.active {
+  color: var(--success);
+}
+.unlock {
+  border: 0;
+  background: none;
+  color: var(--brown);
+  padding: 8px 0;
+  font-weight: 700;
+}
+.unlock:hover {
+  text-decoration: underline;
+}
+@media (max-width: 480px) {
   .brand {
-    font-size: 13px;
+    font-size: 12px;
+  }
+  .right {
+    gap: 7px;
+  }
+  .active,
+  .unlock {
+    font-size: 12px;
   }
 }

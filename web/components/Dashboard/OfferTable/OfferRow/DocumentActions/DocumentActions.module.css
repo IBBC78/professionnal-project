@@ -1,70 +1,100 @@
 .actions {
   display: grid;
-  gap: 10px;
-  min-width: 260px;
+  gap: 7px;
+  min-width: 0;
 }
-.generate,
+.generate {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.generate button {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  background: transparent;
+  color: var(--brown);
+  padding: 0 9px;
+  font-size: 12px;
+  font-weight: 700;
+  white-space: nowrap;
+  transition:
+    background 140ms ease,
+    border-color 140ms ease;
+}
+.generate button:hover:not(:disabled) {
+  background: var(--brown-soft);
+}
+.generate button:disabled {
+  opacity: 0.48;
+  cursor: not-allowed;
+}
+.generate .primary {
+  border-color: var(--brown);
+  background: var(--brown);
+  color: white;
+}
+.generate .primary:hover:not(:disabled) {
+  background: var(--brown-hover);
+}
 .documents {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
-  gap: 6px;
+  gap: 5px 9px;
+  padding-top: 7px;
+  border-top: 1px solid var(--line);
 }
-.generate button {
-  display: inline-flex;
-  align-items: center;
-  gap: 5px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: transparent;
-  color: var(--brown);
-  padding: 8px 10px;
-  font-size: 11px;
-  font-weight: 700;
-  white-space: nowrap;
-}
-.generate button:hover:not(:disabled) {
-  background: var(--brown-soft);
-  border-color: #bda58e;
-}
-.generate button:disabled {
-  opacity: 0.46;
-  cursor: not-allowed;
-}
-.generate .pdf {
-  background: var(--brown);
-  border-color: var(--brown);
-  color: white;
-}
-.generate .pdf:hover:not(:disabled) {
-  background: var(--brown-dark);
-  color: white;
-}
-.documents {
-  gap: 12px;
+.documentsLabel {
+  color: var(--muted);
+  font-size: 12px;
 }
 .document {
   display: inline-flex;
   align-items: center;
-  gap: 4px;
-  color: var(--muted);
-  font-size: 11px;
+  gap: 2px;
+}
+.ready {
+  color: var(--success);
+  background: var(--success-soft);
+  border-radius: 999px;
+  padding: 5px 8px;
+  font-size: 12px;
+  font-weight: 700;
 }
 .document button,
 .document a {
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border: 0;
-  background: none;
+  border-radius: 6px;
+  background: transparent;
   color: var(--brown);
-  padding: 4px;
 }
 .document button:hover,
 .document a:hover {
-  color: var(--accent);
+  background: var(--brown-soft);
 }
-@media (max-width: 800px) {
-  .actions {
-    min-width: 0;
+.locked {
+  color: var(--muted);
+  font-size: 12px;
+}
+@media (max-width: 767px) {
+  .generate button,
+  .document button,
+  .document a {
+    min-height: 44px;
+  }
+  .document button,
+  .document a {
+    width: 44px;
+    height: 44px;
   }
 }

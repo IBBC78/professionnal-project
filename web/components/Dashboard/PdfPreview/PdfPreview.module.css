@@ -1,8 +1,8 @@
 .overlay {
   position: fixed;
   inset: 0;
-  background: #2e2019ad;
   z-index: 20;
+  background: #29211db3;
 }
 .panel {
   position: fixed;
@@ -12,8 +12,8 @@
   flex-direction: column;
   overflow: hidden;
   border-radius: 10px;
-  background: var(--white);
-  box-shadow: 0 25px 80px #2e201950;
+  background: var(--surface-raised);
+  box-shadow: 0 16px 40px rgba(41, 33, 29, 0.18);
 }
 .header {
   min-height: 60px;
@@ -30,21 +30,27 @@
 .header div {
   display: flex;
   align-items: center;
-  gap: 13px;
+  gap: 8px;
 }
 .header a,
 .header button {
+  width: 40px;
+  height: 40px;
   display: grid;
   place-items: center;
   border: 0;
+  border-radius: 6px;
   background: none;
   color: var(--brown);
-  padding: 5px;
+}
+.header a:hover,
+.header button:hover {
+  background: var(--brown-soft);
 }
 .panel iframe {
-  border: 0;
   width: 100%;
   flex: 1;
+  border: 0;
 }
 @media (max-width: 700px) {
   .panel {

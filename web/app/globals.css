@@ -1,22 +1,30 @@
 :root {
   color-scheme: light;
-  --ink: #33261f;
-  --muted: #746961;
-  --paper: #f3efe7;
-  --white: #fffcf7;
-  --line: #ded5c9;
-  --brown: #513827;
-  --brown-dark: #392519;
-  --brown-soft: #ebe0d2;
-  --accent: #a76b3d;
-  --amber-soft: #f4e8d4;
+  --canvas: #f4f0e9;
+  --surface: #fffcf8;
+  --surface-raised: #fff;
+  --ink: #29211d;
+  --ink-secondary: #51463f;
+  --muted: #71655c;
+  --line: #ddd3c8;
+  --line-strong: #bfae9e;
+  --brown: #4b3025;
+  --brown-hover: #362219;
+  --brown-soft: #f0e8e1;
+  --focus: #a45d2a;
+  --success: #315c45;
+  --success-soft: #e9f1eb;
+  --warning: #80551d;
+  --warning-soft: #faf0db;
+  --error: #963c30;
+  --error-soft: #faebe8;
 }
 * {
   box-sizing: border-box;
 }
 html {
   font-family: Arial, Helvetica, sans-serif;
-  background: var(--paper);
+  background: var(--canvas);
 }
 body {
   margin: 0;
@@ -37,9 +45,17 @@ button:focus-visible,
 a:focus-visible,
 input:focus-visible,
 select:focus-visible {
-  outline: 3px solid #aa7348;
-  outline-offset: 3px;
+  outline: 3px solid var(--focus);
+  outline-offset: 2px;
 }
 ::selection {
-  background: #e7d3bb;
+  background: #e6d3be;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
 }

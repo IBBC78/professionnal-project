@@ -1,69 +1,107 @@
 .frame {
   border: 1px solid var(--line);
-  border-radius: 10px;
-  background: var(--white);
+  border-radius: 6px;
+  background: var(--surface);
   overflow: hidden;
-}
-.scroll {
-  overflow-x: auto;
 }
 .table {
   width: 100%;
   border-collapse: collapse;
-  min-width: 900px;
+  table-layout: fixed;
 }
 .table th {
-  height: 45px;
-  text-align: left;
-  padding: 0 18px;
+  height: 42px;
+  padding: 0 14px;
   border-bottom: 1px solid var(--line);
   color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.11em;
-  font-weight: 800;
+  text-align: left;
+  font-size: 12px;
+  font-weight: 700;
 }
 .table th:first-child {
-  width: 32%;
+  width: 28%;
 }
 .table th:nth-child(2) {
-  width: 15%;
+  width: 12%;
 }
 .table th:nth-child(3) {
-  width: 12%;
+  width: 10%;
 }
 .table th:nth-child(4) {
-  width: 12%;
+  width: 11%;
+}
+.table th:last-child {
+  width: 39%;
 }
 .table th button {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
   border: 0;
   background: none;
   color: inherit;
-  font: inherit;
-  letter-spacing: inherit;
-  padding: 9px 0;
-  text-align: left;
+  padding: 8px 0;
+  font-size: inherit;
+  font-weight: inherit;
 }
-.table th button span {
-  color: var(--accent);
+.table th button:hover {
+  color: var(--brown);
+}
+.mobileList,
+.mobileSort {
+  display: none;
 }
 .empty {
+  padding: 36px 16px;
   text-align: center;
-  padding: 44px 18px;
   color: var(--muted);
   font-size: 14px;
 }
-@media (max-width: 800px) {
-  .scroll {
-    overflow: visible;
-  }
+.empty p {
+  margin: 0 0 12px;
+}
+.empty button {
+  border: 1px solid var(--line-strong);
+  border-radius: 6px;
+  padding: 9px 13px;
+  background: var(--surface);
+  color: var(--brown);
+  font-size: 13px;
+  font-weight: 700;
+}
+@media (max-width: 1023px) {
   .table {
-    min-width: 0;
-    display: block;
-  }
-  .table thead {
     display: none;
   }
-  .table tbody {
+  .mobileList {
+    display: block;
+  }
+  .mobileSort {
+    display: flex;
+    align-items: flex-end;
+    gap: 8px;
+    padding: 10px 14px;
+    border-bottom: 1px solid var(--line);
+  }
+  .mobileSort label {
     display: grid;
+    gap: 4px;
+    color: var(--muted);
+    font-size: 12px;
+  }
+  .mobileSort select,
+  .mobileSort button {
+    height: 40px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface-raised);
+    color: var(--ink);
+    padding: 0 10px;
+    font-size: 13px;
+  }
+  .mobileSort button {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
   }
 }

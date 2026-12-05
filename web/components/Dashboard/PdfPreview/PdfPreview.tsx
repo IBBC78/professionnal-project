@@ -1,7 +1,9 @@
 import * as Dialog from "@radix-ui/react-dialog";
 import { Download, X } from "lucide-react";
-import styles from "./PdfPreview.module.css";
 import type { Locale } from "@/lib/locale";
+import { uiCopy } from "@/lib/ui-copy";
+import styles from "./PdfPreview.module.css";
+
 export default function PdfPreview({
   locale,
   preview,
@@ -11,6 +13,7 @@ export default function PdfPreview({
   preview: { id: string; kind: "cv" | "lettre"; title: string } | null;
   onClose: () => void;
 }) {
+  const t = uiCopy(locale);
   return (
     <Dialog.Root
       open={Boolean(preview)}
@@ -22,20 +25,21 @@ export default function PdfPreview({
         <Dialog.Overlay className={styles.overlay} />
         <Dialog.Content className={styles.panel}>
           <div className={styles.header}>
-            <Dialog.Title>{preview?.title || "Aperçu du PDF"}</Dialog.Title>
+            <Dialog.Title>{preview?.title || t.documentsReady}</Dialog.Title>
             <div>
-              <a
-                href={
-                  preview
-                    ? `/api/documents/${preview.id}/${preview.kind}?locale=${locale}&download`
-                    : "#"
-                }
-                aria-label="Télécharger le PDF"
-              >
-                <Download size={18} />
-              </a>
-              <Dialog.Close aria-label="Fermer">
-                <X size={20} />
+              {preview && (
+                <a
+                  href={`/api/documents/${preview.id}/${preview.kind}?locale=${locale}&download`}
+                  aria-label={t.download(
+                    preview.kind === "cv" ? t.cv : t.letter,
+                    preview.title,
+                  )}
+                >
+                  <Download size={18} aria-hidden="true" />
+                </a>
+              )}
+              <Dialog.Close aria-label={t.close}>
+                <X size={20} aria-hidden="true" />
               </Dialog.Close>
             </div>
           </div>

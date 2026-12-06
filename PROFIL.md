@@ -21,6 +21,7 @@
 
 * **Établissement** : **CY Tech** (Cergy) — Étudiant en **2e année du cycle ingénieur**, filière **Génie Informatique**.
 * **Période** : Début des études en **2023** ; diplôme attendu en **septembre 2028** *(le CV mentionne uniquement « Expected 2028 »)*.
+* **Rythme d'alternance indiqué par l'étudiant (6 décembre 2026)** : 2 semaines école / 2 semaines entreprise en ING2, puis 1 semaine / 1 semaine en ING3.
 * **Enseignements mentionnés (2026–2027)** : Algorithmique avancée, bases de données avancées et NoSQL, programmation fonctionnelle, analyse de données, statistique inférentielle, séries temporelles.
   * *Contrainte* : Présenter ces matières comme des enseignements suivis/mentionnés par le CV, **sans supposer qu'ils ont tous déjà été validés**.
 
@@ -36,7 +37,16 @@
   * Investigation des valeurs manquantes et des intervalles incohérents faussant les visualisations de séries temporelles et les indicateurs de campagne.
   * Harmonisation côté backend : propagation de la dernière valeur connue (*forward fill*) et alignement des intervalles temporels sur la fréquence de mise à jour des sources.
 * **Qualité & Sécurité** : Contribution aux tests automatisés, aux revues de code et à des fonctionnalités d'authentification par jeton.
-* **Garde-fou strict** : Ne déduire de cette expérience **aucun résultat chiffré**, **aucune responsabilité exclusive** sur le produit, ni **aucune expertise non attestée**.
+* **Reporting Spotify Ads et Spotify for Artists (rapport S1 2025–2026, PPP)** : Développement de services d'import et de reporting pour ces deux sources. Chaîne documentée : récupération de l'identifiant artiste, collecte, mise en forme des données, puis insertion ou mise à jour en base. Travail sur les schémas de métriques, campagnes et ad sets, les vues par audience et les requêtes des widgets de reporting. Les sources présentaient des champs absents ou des formats différents ; les campagnes multiples et les données « lifetime » ont demandé une logique spécifique. Le rapport S1 indique que le module Spotify Ads permettait l'import automatique et la consultation des performances. Ne pas attribuer à Ibrahima la refonte intégrale de Reporting V2 ni les intégrations Meta, YouTube ou TikTok.
+* **Estimation de ROI (rapport S1)** : Réintégration d'une fonctionnalité existante ; transcription en TypeScript de formules fournies dans un tableur et vérification des calculs par rapport aux exemples attendus. Ne pas présenter ces formules comme une modélisation conçue par Ibrahima.
+* **Migration de stockage (rapport S2 2025–2026)** : Développement d'un service backend pour Google Cloud Storage et d'un script de migration depuis AWS S3, avec inspection préalable, inventaire et rapport de vérification des fichiers transférés. Le CTO a repris le déploiement et l'exécution en production : ne pas créditer Ibrahima de cette phase ni affirmer une économie chiffrée ou zéro perte constatée.
+* **Mailing transactionnel (rapport S2)** : Contribution au service d'envoi via Customer.io, couvrant de nombreuses combinaisons de scénarios de campagne et de langues (le rapport évoque plus de 200 typologies). Mise en place d'un test de bout en bout de l'envoi à la réception et de tableaux de bord de suivi, alimentés notamment par des tests planifiés à une fréquence horaire. Ne pas assimiler le nombre de typologies au nombre d'e-mails effectivement envoyés.
+* **Artist V2 (rapport S2, bilan intermédiaire)** : Développement de pages et composants de campagne, paramètres, factures et audience selon les maquettes Figma ; mutualisation d'un composant de factures entre Company V2 et Artist V2, avec correction d'un filtre affecté par cette mutualisation. Le rapport précise que l'application était encore en développement à la fin du semestre.
+* **Travaux récents consignés dans les PPP (novembre–décembre 2026)** : Correction de l'axe des dates des graphiques pour couvrir la plage sélectionnée sans inventer des mesures à zéro ; itérations sur une carte d'audience monde/continent/pays et tests de navigation ; contribution à un tableau générique basé sur TanStack Table avec tri, pagination, sélection, colonnes fixes et états de chargement, en cours de construction au 3 décembre. Les PPP sont des notes de travail : vérifier la fusion et la mise en production avant de décrire ces fonctions comme livrées.
+* **Méthodes de travail (déclaration de l'étudiant, 6 décembre 2026)** : Usage quotidien d'agents IA pour aider à implémenter, avec revue humaine, tests et pipelines de merge request ; travail avec GitHub/GitLab, SSH et tmux. Ne pas transformer cet usage en expérience de développement de modèles d'IA.
+* **Évaluation du maître d'apprentissage (grille CY Tech fournie en décembre 2026)** : Cases « Très bien » cochées pour les critères professionnels et techniques renseignés. Commentaires : montée en autonomie rapide, capacité à reprendre l'existant, livrables utilisables en production, compréhension des API hétérogènes et de la fiabilité des métriques ; autonomie et force de proposition face aux imprévus. Ce sont des appréciations du tuteur, non des résultats quantifiés à attribuer au candidat.
+* **Garde-fou strict** : Ne déduire de cette expérience **aucun résultat chiffré non attesté**, **aucune responsabilité exclusive** sur le produit, ni **aucune expertise non attestée**.
+  * **Précision** : Les nombres explicitement présents dans les sources (plus de 10 pages, plus de 200 typologies de mails, fréquence horaire des tests) décrivent un périmètre ou une fréquence, pas un gain de performance ou un volume d'utilisateurs. Leur usage public reste soumis à la confidentialité de l'entreprise.
 
 ---
 
@@ -77,18 +87,24 @@
 
 ### Critères établis (Filtres actifs)
 * **Type de contrat** : **Alternance uniquement** (écarter strictement les stages, CDI ou CDD sans alternance).
-* **Domaines visés** : **Data Science** et **Développement Logiciel**.
+* **Domaines visés (priorités précisées le 6 décembre 2026)** : d'abord **Data Science, Data Analytics et IA appliquée** ; également **Data Engineering** et **développement full-stack**.
 * **Zone géographique** : **Île-de-France**, avec préférence pour **Paris** ou les secteurs proches des **Yvelines**.
-* **Période visée** : Début souhaité **dès maintenant** (à partir du 5 décembre 2026) jusqu'à **septembre 2027 inclus** ; fin visée en **septembre 2028** (diplomation). Vérifier la compatibilité de durée avec septembre 2028.
-* **Typologie d'employeurs** : Privilégier les **grands groupes** ; **PME acceptées** ; **exclure les startups**.
+* **Période visée** : Nouvelle alternance **idéalement dès janvier 2027**, avec contrat permettant d'aller jusqu'au diplôme prévu en 2028. Aucune date de fin de l'alternance actuelle n'est confirmée ; le risque de séparation annoncé par le CTO est budgétaire et non lié aux performances.
+* **Typologie d'employeurs** : Une ancienne version du profil privilégiait les grands groupes et excluait les startups ; le brief utilisateur plus récent ne reprend pas cette exclusion. Ne pas écarter une offre pour ce seul motif sans confirmation.
+* **Nationalité déclarée** : française et sénégalaise. À utiliser seulement pour vérifier les conditions de mobilité ou de droit au travail, pas sur le CV sauf nécessité explicite.
+
+### Mobilité internationale distincte de l'alternance
+* **Stage recherché** : 9 à 12 semaines, intégralement entre le **7 juin et le 31 août 2027** ; Canada et Angleterre d'abord, puis autres destinations où le travail peut se faire en anglais.
+* **Domaines** : priorité aux stages rémunérés de recherche en Data Science / IA, puis aux autres stages data ; Software Engineering ensuite.
+* **Contrainte ouverte** : compatibilité avec la continuité d'une nouvelle alternance et validation de CY Tech. Un report à 2028 est une option à examiner, pas une décision.
 
 ### Points ouverts (À confirmer avant tout filtrage ou génération en série)
 Les paramètres suivants **ne sont pas encore figés** et doivent faire l'objet d'une confirmation utilisateur avant d'automatiser un scoring ou un lot de candidatures :
 1. Intitulés de postes prioritaires et intitulés à écarter dans chacun des deux domaines (*Data Science* / *Développement Logiciel*).
-2. Date de début précise et rythme d'alternance souhaité.
+2. Date de début contractuelle précise (rythme communiqué ci-dessus).
 3. Villes exactes acceptées, temps de trajet maximal et modalités de télétravail.
 4. Langue souhaitée (`fr` ou `en`) selon le type d'offre.
-5. Contraintes éventuelles de visa, d'autorisation de travail ou de mobilité.
+5. Conditions administratives du stage international selon le pays et validation par CY Tech (nationalités communiquées ci-dessus).
 6. Pondération/priorité entre Data Science et Développement Logiciel pour départager les offres.
 
 ---
@@ -108,3 +124,5 @@ Les paramètres suivants **ne sont pas encore figés** et doivent faire l'objet 
 * `templates/cv/cv.tex` : Formation, expérience, projets, compétences, langues, intérêts et coordonnées (non accentuées).
 * `templates/lettre/lettre.tex` : Identité accentuée, coordonnées et modèle historique de candidature en analyse de données.
 * `README.md` : État du dépôt et rappel de vérification des coordonnées avant diffusion.
+* **Documents fournis en décembre 2026** : `PPP.pdf` (notes de travail de septembre 2025 à décembre 2026), rapports d'apprentissage 2025–2026 S1 et S2, `Grille Evaluation apprentissage CY TECH - Rempli par MA.xlsx`. La version `.numbers` de la grille accompagne le fichier `.xlsx` ; les appréciations citées ici proviennent du `.xlsx`.
+* **Conversation du 6 décembre 2026** : priorités alternance et mobilité, nationalités, rythme CY Tech, pratique des agents IA et absence de métriques comparatives établies.

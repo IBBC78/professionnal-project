@@ -12,6 +12,7 @@ Paris, France · +33 7 83 09 96 74 · ibrahima.balde.cisse@gmail.com · linkedin
 - Contribue à la refonte d’un dashboard d’analytics pour artistes de plus de 10 pages, sur les interfaces React / Next.js et les services NestJS, avec TypeScript et SQL.
 - A développé des services d'import et de reporting pour Spotify Ads et Spotify for Artists : collecte, normalisation et insertion des métriques en base, avec gestion de formats hétérogènes et de campagnes multiples.
 - Investigue les incohérences de séries temporelles liées aux données manquantes et aux cadences de mise à jour différentes ; contribue à l’alignement des intervalles et au traitement des valeurs manquantes côté backend.
+- A développé un service Google Cloud Storage et un script de migration depuis AWS S3 avec inventaire préalable et vérification des fichiers transférés.
 - A mis en place un test de bout en bout et un suivi des erreurs pour un service de mailing transactionnel intégré à Customer.io.
 - Travaille avec des agents IA pour l’implémentation, puis vérifie les changements par tests, revue de code et pipelines de merge request avant mise en production sous la supervision du lead.
 

@@ -12,6 +12,7 @@ Computer Science engineering student at CY Tech, graduating in 2028, and a full-
 - Contribute to the redesign of a 10+ page artist analytics dashboard using React, Next.js, NestJS, TypeScript, and SQL.
 - Developed import and reporting services for Spotify Ads and Spotify for Artists, handling data collection, normalization, database updates, heterogeneous formats, and multiple campaigns.
 - Investigate time-series inconsistencies caused by missing values and differing source update schedules; contribute to backend handling of time intervals and missing observations.
+- Developed a Google Cloud Storage service and an AWS S3 migration script with a pre-migration inventory and transfer checks.
 - Built an end-to-end test and monitoring dashboards for a transactional email service integrated with Customer.io.
 - Use AI coding agents during implementation and validate changes through automated tests, merge-request reviews, and CI pipelines under lead developer review.
 

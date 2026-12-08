@@ -14,31 +14,26 @@ LOCALES = ("fr", "en")
 BULLET = re.compile(r"(?m)^(\\item[ \t]+)([^\n]+)$")
 SUMMARY = re.compile(r"(?m)^\\catchphrase\{([^{}]*)\}$")
 DEFAULT_PARAGRAPHS = {
-    "en": [
-        "I am applying for the {title} position at {company}. I am pursuing a "
-        "Computer Science engineering degree at CY Tech while working as a "
-        "Full Stack Developer apprentice at Base for Music.",
-        "In my current role, I develop React interfaces and NestJS APIs, "
-        "integrate external data sources and contribute to testing and code "
-        "reviews. My academic work also includes algorithms, databases, "
-        "statistics and data analysis.",
-        "I would welcome the opportunity to discuss how this experience "
-        "could contribute to your team and to learn more about the role.",
-    ],
-    "fr": [
-        "Je souhaite présenter ma candidature au poste de {title} chez "
-        "{company}. Je poursuis un diplôme d'ingénieur en informatique à "
-        "CY Tech tout en travaillant comme développeur full stack en "
-        "alternance chez Base for Music.",
-        "Dans mon poste actuel, je développe des interfaces React et des API "
-        "NestJS, j'intègre des sources de données externes et je participe "
-        "aux tests et aux revues de code. Ma formation comprend également "
-        "l'algorithmique, les bases de données, les statistiques et l'analyse "
-        "de données.",
-        "Je serais heureux d'échanger sur la manière dont cette expérience "
-        "pourrait contribuer à votre équipe et d'en apprendre davantage "
-        "sur ce poste.",
-    ],
+    "en": {
+        "you": "The responsibilities described in your posting at {company} "
+               "interest me and offer an opportunity to contribute to your work.",
+        "me": "I study Computer Science engineering at CY Tech and work as a "
+              "Full Stack Developer apprentice at Base for Music. My work "
+              "includes React interfaces, NestJS APIs and external data sources.",
+        "us": "This experience could support the work of your team while "
+              "allowing me to develop my skills in the responsibilities of the role.",
+    },
+    "fr": {
+        "you": "Les missions décrites dans votre annonce chez {company} "
+               "m'intéressent et rejoignent le travail que je souhaite poursuivre.",
+        "me": "Je prépare un diplôme d'ingénieur en informatique à CY Tech "
+              "et travaille comme développeur full stack en alternance chez "
+              "Base for Music, sur des interfaces React, des API NestJS et "
+              "des sources de données externes.",
+        "us": "Cette expérience pourrait soutenir les missions de votre "
+              "équipe tout en me permettant de progresser dans les "
+              "responsabilités du poste.",
+    },
 }
 
 
@@ -114,18 +109,20 @@ def codex_draft(offer: dict, locale: str, kind: str, source: str) -> dict:
             "Lis l'URL de l'offre et au moins une source publique officielle "
             "sur l'entreprise. Si la recherche ou l'identification de "
             "l'employeur échoue, signale l'échec au lieu d'inventer. "
-            "Rends les quatre parties me, you, us et closing et les URL "
+            "Rends les quatre champs you, me, us et closing et les URL "
             "réellement consultées dans letter_sources. Si la recherche échoue, "
             "mets letter_research_status à unavailable, laisse letter_sources "
             "vide et n'invente aucune information. Sinon mets verified. "
-            "Avant d'écrire, choisis dans PROFIL.md une réalisation principale "
-            "pertinente pour une responsabilité précise de l'offre. La partie "
-            "you doit contenir un fait spécifique vérifié sur l'entreprise "
-            "et le relier à ce même fil conducteur. Rédige les quatre champs "
-            "comme une seule lettre continue : chaque paragraphe poursuit "
-            "le précédent, sans répétition du même exemple ni fiche produit "
-            "autonome. Relis mentalement le texte assemblé avant de rendre "
-            "le JSON. Respecte les faits et les limites décrits dans LM.md.",
+            "Suis les étapes de LM.md : analyse des exigences essentielles, "
+            "fait d'entreprise vérifié, sélection d'une réalisation probante "
+            "dans PROFIL.md, puis rédaction vous → moi → nous. Le champ you "
+            "ouvre la lettre sur l'intérêt précis pour le poste et contient "
+            "un fait vérifié sur l'entreprise ; me raconte une action réelle ; "
+            "us explique l'apport plausible et l'apprentissage visé ; "
+            "closing propose un échange. L'objet, l'appel, la formule de "
+            "politesse et la signature sont ajoutés par le gabarit. Rédige "
+            "les champs comme une lettre continue et relis mentalement le "
+            "texte assemblé avant de rendre le JSON.",
             f"RÈGLES LM:\n{(ROOT / 'LM.md').read_text()}",
         ])
     prompt = "\n\n".join(instructions)
@@ -193,6 +190,12 @@ def make_letter(offer: dict, locale: str, sections: dict[str, str]) -> str:
     template = (ROOT / "templates/lettre/offre" / f"{locale}.tex").read_text()
     recipient = str(offer["entreprise"]) + (
         "" if locale == "fr" else " Recruitment Team")
+    title = str(offer["titre"])
+    reference = str(offer.get("reference", "")).strip()
+    subject = (f"Candidature au poste de {title}" if locale == "fr"
+               else f"Application for {title}")
+    if reference:
+        subject += f" — réf. {reference}" if locale == "fr" else f" — ref. {reference}"
     now = datetime.now()
     if locale == "fr":
         months = ("janvier", "février", "mars", "avril", "mai", "juin", "juillet", "août", "septembre", "octobre", "novembre", "décembre")
@@ -201,6 +204,7 @@ def make_letter(offer: dict, locale: str, sections: dict[str, str]) -> str:
         date = f"{now.strftime('%B')} {now.day}, {now.year}"
     result = (template.replace("@@DATE@@", latex(date))
               .replace("@@RECIPIENT@@", latex(recipient))
+              .replace("@@SUBJECT@@", latex(subject))
               .replace("@@PLACE@@", latex(str(offer["lieu"]))))
     for part in parts:
         result = result.replace(f"@@{part.upper()}@@", latex(sections[part]))
@@ -299,16 +303,14 @@ def main() -> None:
                     raise ValueError("Le template CV lui-même déborde d'une page")
             else:
                 env = os.environ.copy()
-                default_paragraphs = [
-                    item.format(title=offer["titre"], company=offer["entreprise"])
-                    for item in DEFAULT_PARAGRAPHS[locale]]
-                default_sections = dict(
-                    zip(("me", "you", "us"), default_paragraphs),
-                    closing=("Je vous remercie pour l'attention portée à ma "
-                             "candidature et serais heureux d'échanger avec vous."
+                default_sections = {
+                    key: value.format(title=offer["titre"], company=offer["entreprise"])
+                    for key, value in DEFAULT_PARAGRAPHS[locale].items()
+                }
+                default_sections["closing"] = (
+                    "Je serais heureux d'échanger avec vous lors d'un entretien."
                              if locale == "fr" else
-                             "Thank you for considering my application. "
-                             "I would welcome the opportunity to discuss my candidacy."))
+                             "I would welcome the opportunity to discuss my application.")
                 if mode == "codex":
                     if draft["letter_research_status"] != "verified":
                         raise ValueError("Recherche web indisponible pour la lettre")

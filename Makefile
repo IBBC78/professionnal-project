@@ -1,4 +1,4 @@
-.PHONY: help install install-python install-codex install-latex check-latex test offres rechercher cv lettre pdf clean
+.PHONY: help install install-python install-codex install-latex check-latex test offres rechercher cv lettre pdf clean clean-generated
 
 PYTHON ?= python3
 CODEX ?= $(if $(wildcard .tools/node_modules/.bin/codex),.tools/node_modules/.bin/codex,codex)
@@ -27,6 +27,7 @@ help:
 	@echo "  make lettre         Compile la lettre"
 	@echo "  make pdf            Compile le CV et la lettre"
 	@echo "  make clean          Supprime les fichiers de compilation"
+	@echo "  make clean-generated Supprime les CV et lettres générés pour les offres"
 
 install: install-python install-codex install-latex
 
@@ -94,3 +95,6 @@ pdf:
 
 clean:
 	@if [ -d $(OUTPUT) ]; then latexmk -C -output-directory=$(OUTPUT) templates/cv/cv.tex templates/lettre/lettre.tex; fi
+
+clean-generated: clean
+	@if [ -d candidatures/offres ]; then find candidatures/offres -type f \( -name 'cv.pdf' -o -name 'cv.tex' -o -name 'lettre.pdf' -o -name 'lettre.tex' -o -name 'lettre.sources.json' \) -delete; fi

@@ -20,6 +20,7 @@ make cv        # CV seulement
 make lettre    # lettre seulement
 make test      # tests Python
 make clean     # fichiers de compilation
+make clean-generated # CV et lettres générés pour les offres, ainsi que les références compilées
 make help      # toutes les commandes
 make rechercher # recherche des offres avec le CLI Codex
 ```

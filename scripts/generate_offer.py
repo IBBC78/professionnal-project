@@ -118,9 +118,14 @@ def codex_draft(offer: dict, locale: str, kind: str, source: str) -> dict:
             "réellement consultées dans letter_sources. Si la recherche échoue, "
             "mets letter_research_status à unavailable, laisse letter_sources "
             "vide et n'invente aucune information. Sinon mets verified. "
-            "La partie you doit "
-            "contenir un fait spécifique vérifié sur l'entreprise et le relier "
-            "au poste. Respecte les volumes et faits décrits dans LM.md.",
+            "Avant d'écrire, choisis dans PROFIL.md une réalisation principale "
+            "pertinente pour une responsabilité précise de l'offre. La partie "
+            "you doit contenir un fait spécifique vérifié sur l'entreprise "
+            "et le relier à ce même fil conducteur. Rédige les quatre champs "
+            "comme une seule lettre continue : chaque paragraphe poursuit "
+            "le précédent, sans répétition du même exemple ni fiche produit "
+            "autonome. Relis mentalement le texte assemblé avant de rendre "
+            "le JSON. Respecte les faits et les limites décrits dans LM.md.",
             f"RÈGLES LM:\n{(ROOT / 'LM.md').read_text()}",
         ])
     prompt = "\n\n".join(instructions)

@@ -52,6 +52,22 @@
 * **Garde-fou strict** : Ne déduire de cette expérience **aucun résultat chiffré non attesté**, **aucune responsabilité exclusive** sur le produit, ni **aucune expertise non attestée**.
   * **Précision** : Les nombres explicitement présents dans les sources (plus de 10 pages, plus de 200 typologies de mails, fréquence horaire des tests) décrivent un périmètre ou une fréquence, pas un gain de performance ou un volume d'utilisateurs. Leur usage public reste soumis à la confidentialité de l'entreprise.
 
+### Exemples à sélectionner pour une candidature (un récit principal par lettre)
+
+Ces exemples servent à choisir une situation pertinente, pas à tout raconter dans la même lettre. Les formulations du CV et de la lettre doivent rester proportionnées à la mission réellement exercée.
+
+| Situation | Problème et action personnelle attestés | Ce que cela montre | Limite |
+| :--- | :--- | :--- | :--- |
+| Reporting Spotify Ads / Spotify for Artists | Sources de formats différents, métriques manquantes et campagnes multiples ; développement des imports, du mapping et des requêtes de reporting. | Mettre des données externes en état d'être exploitées dans un produit. | Ne pas s'attribuer toute la refonte du reporting ni un gain chiffré. |
+| Séries temporelles des dashboards | Observations manquantes et rythmes de mise à jour distincts ; investigation des intervalles, traitement backend et correction de l'axe des dates sans créer de faux zéros. | Distinguer une absence de mesure d'une valeur nulle et fiabiliser la lecture d'un indicateur. | Ne pas présenter le *forward fill* comme une règle universelle ou une expertise ML. |
+| Migration S3 vers Google Cloud Storage | Risque de fichiers omis ; développement d'un service, d'un inventaire avant migration et d'un contrôle des transferts. | Concevoir une opération vérifiable et tenir compte du risque opérationnel. | Le CTO a repris l'exécution en production ; aucun montant économisé ni taux de réussite établi. |
+| Architecture Artist / Company | Première approche de routage trop complexe pour l'usage ; simplification par URL, mutualisation de requêtes et migration vers des modules par fonctionnalités. | Réviser un choix technique à partir d'une contrainte réelle et collaborer sur une refonte. | Contribution à une architecture collective, pas responsabilité exclusive. |
+| Onboarding HubSpot | Besoin de relier étapes du parcours, disponibilités et réservation ; création de services backend, raccordement frontend et tests de plusieurs cas. | Faire tenir ensemble logique métier, API et expérience utilisateur. | Pas de taux de conversion ni de déploiement complet confirmé. |
+| Mailing transactionnel | Nombreux scénarios et langues ; contribution au service Customer.io, test de bout en bout, exécution horaire en préproduction et suivi Grafana. | Vérifier un parcours complet et rendre les erreurs visibles. | Les alertes détaillées dans les plans du PPP ne sont pas toutes attestées comme implémentées. |
+| Tableau partagé (fin 2026) | Multiplication des tableaux et de leurs comportements ; création en cours d'un composant DataTable et de préférences de colonnes testées. | Réutilisation de composants, états d'interface et qualité des interactions. | Chantier encore en cours au 3 décembre 2026 : vérifier sa fusion avant de le dire livré. |
+
+**Choix éditorial** : Pour une offre data, examiner d'abord reporting Spotify, séries temporelles et migration. Pour une offre d'ingénierie logicielle, examiner architecture Artist/Company, onboarding et mailing. Pour une offre IA appliquée, parler des données, des tests ou de l'usage contrôlé d'agents IA seulement si le lien avec la mission est précis ; ne pas prétendre avoir développé un modèle d'IA.
+
 ---
 
 ## 4. Projets Académiques (Faits attestés)

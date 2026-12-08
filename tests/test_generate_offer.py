@@ -69,13 +69,20 @@ class GenerateOfferTests(unittest.TestCase):
         sections = {part: "Texte vérifié suffisamment long pour cette section."
                     for part in ("me", "you", "us", "closing")}
         result = generator.make_letter(offer, "fr", sections)
-        self.assertIn(r"\subject{Candidature au poste de Développeur Data — réf. ABC-12}", result)
+        self.assertIn(r"\subject{Candidature au poste de Développeur Data - réf. ABC-12}", result)
 
     def test_letter_requires_research_sources(self):
         for sources in ([], ["not a url"], ["https://example.com", "file:///tmp/x"]):
             with self.subTest(sources=sources), self.assertRaises(ValueError):
                 generator.validate_letter_sources(sources)
         generator.validate_letter_sources(["https://example.com/about"])
+
+    def test_letter_normalizes_common_unicode_before_latex(self):
+        value = "Données\u202f: source A → source B…"
+        self.assertIn("source A vers source B...", generator.latex(value))
+        self.assertNotIn("\u202f", generator.latex(value))
+        with self.assertRaisesRegex(ValueError, "Caractère non pris en charge"):
+            generator.latex("Données 📈")
 
     def test_new_number_is_rejected(self):
         source = generator.cv_template("en")

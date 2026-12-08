@@ -97,4 +97,4 @@ clean:
 	@if [ -d $(OUTPUT) ]; then latexmk -C -output-directory=$(OUTPUT) templates/cv/cv.tex templates/lettre/lettre.tex; fi
 
 clean-generated: clean
-	@if [ -d candidatures/offres ]; then find candidatures/offres -type f \( -name 'cv.pdf' -o -name 'cv.tex' -o -name 'lettre.pdf' -o -name 'lettre.tex' -o -name 'lettre.sources.json' \) -delete; fi
+	@if [ -d candidatures/offres ]; then find candidatures/offres -type f \( -name 'cv.pdf' -o -name 'cv.tex' -o -name 'lettre.pdf' -o -name 'lettre.tex' -o -name 'lettre.sources.json' -o -name 'cv.failed.tex' -o -name 'cv.failed.log' -o -name 'lettre.failed.tex' -o -name 'lettre.failed.log' \) -delete; fi

@@ -66,6 +66,8 @@ Ouvrir `http://localhost:3000/fr` pour générer en français ou `http://localho
 
 Le mode « Avec Codex » est sélectionné par défaut. Pour le CV, Codex lit [CV.md](CV.md) et reformule l'accroche et les onze puces existantes sans changer la structure. Pour la lettre, il lit [LM.md](LM.md) et `PROFIL.md`, recherche l'offre et l'entreprise sur le web, puis rédige un argumentaire « vous, moi, nous » suivi d'une invitation à l'entretien. Le gabarit LaTeX ajoute l'objet, l'appel, la formule de politesse et la signature. Les URL consultées sont enregistrées dans `candidatures/offres/<id>/<fr|en>/lettre.sources.json`. Le mode « Rapide » copie le CV du template et crée une lettre générique sans recherche. Si le CV Codex déborde, le générateur revient progressivement aux phrases du template et le signale ; si la lettre déborde, il échoue explicitement. Dans les deux cas, la sortie est un brouillon à relire avant candidature. Le CLI Codex doit être installé, connecté et disposer de la recherche web sur la machine qui exécute Make ; aucune candidature n'est envoyée automatiquement.
 
+En cas d'échec LaTeX, le générateur affiche maintenant la première erreur utile et conserve `lettre.failed.tex` et `lettre.failed.log` (ou les équivalents CV) dans `candidatures/offres/<id>/<fr|en>/`. Ces fichiers restent locaux et sont supprimés par `make clean-generated`.
+
 ```sh
 make cv OFFER_ID=<id> LOCALE=fr GENERATOR=codex
 make lettre OFFER_ID=<id> LOCALE=en GENERATOR=codex

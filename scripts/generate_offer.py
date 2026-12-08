@@ -4,8 +4,10 @@ import argparse
 import json
 import os
 import re
+import shutil
 import subprocess
 import tempfile
+import unicodedata
 from datetime import datetime
 from pathlib import Path
 
@@ -38,6 +40,16 @@ DEFAULT_PARAGRAPHS = {
 
 
 def latex(value: str) -> str:
+    value = unicodedata.normalize("NFKC", value).translate(str.maketrans({
+        "’": "'", "‘": "'", "“": '"', "”": '"', "«": '"', "»": '"',
+        "–": " - ", "—": " - ", "…": "...", "→": " vers ",
+        "←": " depuis ", "•": "-", "œ": "oe", "Œ": "Oe", "€": " EUR",
+    }))
+    value = re.sub(r" {2,}", " ", value)
+    unsupported = sorted({char for char in value if ord(char) > 255})
+    if unsupported:
+        details = ", ".join(f"{char!r} (U+{ord(char):04X})" for char in unsupported)
+        raise ValueError(f"Caractère non pris en charge par le PDF : {details}")
     replacements = {
         "\\": r"\textbackslash{}", "&": r"\&", "%": r"\%", "$": r"\$",
         "#": r"\#", "_": r"\_", "{": r"\{", "}": r"\}",
@@ -242,10 +254,24 @@ def cv_revisions(source: str, draft: dict) -> list[dict]:
 
 
 def compile_pages(target: Path, staging: Path, env: dict) -> int:
-    subprocess.run([
+    completed = subprocess.run([
         "latexmk", "-g", "-pdf", "-interaction=nonstopmode", "-halt-on-error",
         "-file-line-error", f"-output-directory={staging}", str(target),
-    ], cwd=ROOT, env=env, check=True, stdout=subprocess.DEVNULL)
+    ], cwd=ROOT, env=env, capture_output=True, text=True)
+    if completed.returncode:
+        failed_log = staging / f"{target.stem}.log"
+        if failed_log.exists():
+            shutil.copyfile(failed_log, staging.parent / f"{target.stem}.failed.log")
+        shutil.copyfile(target, staging.parent / f"{target.stem}.failed.tex")
+        lines = (completed.stdout + "\n" + completed.stderr).splitlines()
+        clues = [line.strip() for line in lines if re.search(
+            r"(?i)(?:^!|\.tex:\d+:|unicode character|undefined control sequence|"
+            r"emergency stop|fatal error|latex error)", line)]
+        diagnostic = "\n".join(clues[-8:]) or "\n".join(lines[-15:])
+        raise RuntimeError(
+            f"Échec LaTeX pour {target.name} :\n{diagnostic}\n"
+            f"Le source et le journal ont été conservés dans {staging.parent}."
+        )
     info = subprocess.run(["pdfinfo", str(staging / f"{target.stem}.pdf")],
                           capture_output=True, text=True, check=True)
     pages = re.search(r"(?m)^Pages:\s+(\d+)$", info.stdout)

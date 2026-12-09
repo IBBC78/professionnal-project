@@ -1,6 +1,6 @@
 # Rédiger une lettre de motivation personnalisée
 
-Ce guide pilote la génération d'un **brouillon** à relire avant envoi. Il adapte au profil d'Ibrahima la méthode de [MonCVParfait, « Comment faire une bonne lettre de motivation en 2026 ? »](https://www.moncvparfait.fr/lettre-de-motivation/comment-faire), dont le texte a été fourni par l'utilisateur le 8 décembre 2026. La progression recommandée est **vous → moi → nous**, après une préparation de l'offre, puis une demande d'entretien et une formule de politesse. La mise en page LaTeX reste celle du dépôt.
+Ce guide pilote la génération d'un **brouillon** à relire avant envoi. Il adapte au profil d'Ibrahima la méthode de [MonCVParfait, « Comment faire une bonne lettre de motivation en 2026 ? »](https://www.moncvparfait.fr/lettre-de-motivation/comment-faire), dont le texte a été fourni par l'utilisateur le 8 décembre 2026. Les trois questions « pourquoi moi, pourquoi ce poste, que ferions-nous ensemble ? » restent utiles à la préparation. Dans la lettre, elles suivent un récit plus naturel : **expérience vécue → lien avec la mission → contribution et apprentissage**. La mise en page LaTeX reste celle du dépôt.
 
 ## 1. Préparer la candidature avant toute phrase
 
@@ -33,25 +33,25 @@ Le gabarit prend en charge les coordonnées cohérentes avec le CV, la date, le 
 
 En français, employer « Madame, Monsieur, » si le destinataire est inconnu, puis une formule finale professionnelle de type « Veuillez agréer, Madame, Monsieur, mes salutations distinguées. » Le candidat signe de son nom complet. Le vouvoiement est constant. En anglais, garder des conventions anglaises adaptées ; ne pas traduire mécaniquement une formule française.
 
-## 3. Construire l'argumentaire « vous → moi → nous »
+## 3. Construire un récit continu
 
-Les champs `you`, `me`, `us`, `closing` sont des **emplacements techniques**. Dans le PDF, ils apparaissent dans cet ordre. Il faut écrire le corps **comme une seule lettre**, avec une progression et des transitions, jamais comme quatre réponses séparées. Trois paragraphes de corps suffisent généralement ; adapter leur longueur au sujet plutôt que remplir un quota.
+Les champs `me`, `you`, `us`, `closing` sont des **emplacements techniques**. Le PDF place `me` avant `you`, puis `us` et `closing`. Écrire **une seule lettre** : chaque paragraphe doit donner une raison de lire le suivant. Trois paragraphes de corps suffisent généralement ; leur taille dépend du récit et non d'un quota. L'ordre des champs n'oblige pas à commencer par « Je suis étudiant… » : l'objet donne déjà le poste visé.
 
-### `you` — une accroche tournée vers le poste et l'entreprise
+### `me` — un problème vécu et un choix réel
 
-Ouvrir en deux ou trois phrases sur **l'enjeu précis du poste** et la raison pour laquelle il attire Ibrahima. Utiliser le fait d'entreprise vérifié qui éclaire cet enjeu. On peut faire apparaître dès ce paragraphe un lien bref avec son parcours, mais garder le récit détaillé pour `me`. Éviter les ouvertures automatiques (« Actuellement étudiant…, je vous présente ma candidature »), le résumé de l'annonce, les compliments interchangeables et la fiche descriptive de l'entreprise. Ne pas répéter l'objet.
+Ouvrir sur une situation concrète rencontrée chez Base for Music, avec juste assez de contexte pour comprendre le problème. Expliquer **une décision ou action personnelle**, puis ce qu'elle a rendu possible ou ce qu'elle a appris à Ibrahima. Introduire CY Tech et l'alternance quand c'est utile à la compréhension, sans réciter le cursus ni répéter l'objet. Ne raconter qu'une réalisation principale et éviter la liste de tâches ou de technologies.
 
-Une bonne première phrase permet de comprendre **pourquoi cette mission-là** intéresse le candidat. Une entreprise n'a pas besoin qu'on lui réexplique son produit ; elle doit voir pourquoi son travail rencontre un intérêt professionnel crédible.
+Exemple de structure, à adapter aux faits : « En travaillant sur [situation], j'ai constaté [difficulté précise]. Pour [objectif], j'ai [action attestée]. Ce travail m'a montré [enjeu que le poste partage]. » Ce n'est pas une formule à recopier dans toutes les lettres : changer l'entrée selon la preuve choisie.
 
-### `me` — une preuve de compétence, pas une liste de qualités
+### `you` — le lien avec cette mission
 
-Introduire brièvement CY Tech, le diplôme attendu en 2028 et l'alternance chez Base for Music **là où cela éclaire l'exemple**. Raconter la réalisation principale avec des verbes d'action : ce qui posait problème, ce qu'Ibrahima a effectivement fait, le choix ou la difficulté rencontrée, et ce qui en a résulté. Employer des chiffres uniquement s'ils sont attestés, communicables et pertinents ; « plus de 10 pages » décrit un périmètre, pas une amélioration de performance.
+Reprendre **l'enjeu qui ressort de `me`** et montrer où il apparaît dans la mission vérifiée. Employer un fait d'entreprise seulement s'il éclaire ce lien ; ne pas consacrer un paragraphe à décrire l'entreprise. Préférer « C'est cette attention à [enjeu] que je retrouve dans [mission précise] » à « Ce qui m'attire particulièrement chez [entreprise]… ». Si le lien exige une analogie artificielle, changer de preuve avant de rédiger.
 
-Ne pas prétendre avoir dirigé seul une refonte collective. Distinguer une mise en production confirmée d'un chantier encore en cours. Les appréciations du tuteur peuvent nourrir le choix d'un exemple, sans devenir une auto-évaluation du type « je suis autonome et excellent ».
+Ne pas prétendre avoir dirigé seul une refonte collective. Distinguer une mise en production confirmée d'un chantier encore en cours. Les appréciations du tuteur peuvent nourrir le choix d'un exemple, sans devenir une auto-évaluation du type « je suis autonome et excellent ». Employer des chiffres uniquement s'ils sont attestés, communicables et pertinents.
 
 ### `us` — la promesse de collaboration, précise et mesurée
 
-Faire découler la projection de la preuve précédente : **ce que cette expérience permet d'apporter à la mission** et **ce que le poste permettrait d'apprendre**. Nommer une contribution plausible, sans annoncer une solution à un problème interne dont on ignore les contraintes. Une technologie citée dans l'annonce n'a de place que si elle explique le travail concret à accomplir. La motivation ne doit pas se réduire à une liste d'outils que le candidat aimerait apprendre.
+Faire découler la projection du lien précédent : **ce que cette expérience permet d'apporter à la mission** et **ce que le poste permettrait d'apprendre**. Nommer une contribution plausible, sans annoncer une solution à un problème interne dont on ignore les contraintes. Ne pas répéter l'exemple Base for Music déjà raconté dans `me`. Une technologie citée dans l'annonce n'a de place que si elle explique le travail concret à accomplir. La motivation ne doit pas se réduire à une liste d'outils que le candidat aimerait apprendre.
 
 Pour une alternance, préciser seulement si utile le rythme CY Tech connu (2 semaines / 2 semaines en ING2 puis 1 semaine / 1 semaine en ING3) et l'objectif de poursuivre jusqu'au diplôme en 2028. Ne pas affirmer une date de fin du contrat actuel qui n'est pas confirmée.
 
@@ -61,9 +61,10 @@ Terminer par **une phrase courtoise et ouverte** proposant un entretien ou un é
 
 ## 4. Faire une lettre naturelle et vérifiable
 
-- Lire les trois paragraphes à voix haute. Le passage de l'entreprise au candidat doit répondre à une question créée dans le paragraphe précédent ; le passage au « nous » doit découler de la preuve racontée.
+- Lire les trois paragraphes à voix haute. Le passage de l'expérience au poste doit reprendre le même enjeu concret ; le passage au « nous » doit découler de ce lien, sans nouveau sujet brusque.
 - Éviter de recommencer chaque paragraphe par « Chez Base for Music », « Chez [entreprise] » ou « Je souhaite ». Varier la syntaxe seulement si cela clarifie le sens.
 - Remplacer les analogies vagues par une relation explicite entre **mission vérifiée** et **action attestée**. Ne pas utiliser les séries temporelles pour tous les postes ; pour un outil interne, l'architecture ou les tests peuvent être plus proches du besoin.
+- Écarter les amorces passe-partout (« Ce qui m'attire particulièrement… », « Je crois que mon expérience me permettrait… », « Je pourrais contribuer à… ») lorsqu'elles ne sont suivies d'aucune décision, mission ou contribution précise. Éviter les phrases qui pourraient être copiées dans une autre candidature.
 - Garder un ton sobre : ni flatterie (« entreprise exceptionnelle »), ni promesse de ROI, ni qualificatifs auto-attribués (« candidat idéal », « investissement stratégique »). Les exemples très commerciaux de l'article ne conviennent pas littéralement à une alternance d'ingénieur.
 - Ne pas parler des raisons budgétaires d'un possible départ, d'une recherche qui dure, du salaire, ni critiquer Base for Music. Ces sujets ne servent pas la candidature à ce stade.
 - Viser une lettre dense et lisible, généralement **220 à 320 mots de corps**, sans quota par paragraphe. Couper d'abord les répétitions, la description de l'entreprise et les listes de technologies si le PDF déborde.
@@ -74,10 +75,10 @@ Vérifier dans cet ordre :
 
 1. **Préparation** : offre accessible, employeur identifié, mission centrale et critère essentiel repérés ; source officielle et URL enregistrées.
 2. **Forme** : coordonnées, date, objet exact, appel, formule de politesse et signature ; aucun nom ou adresse inventé.
-3. **Accroche** : intérêt précis pour l'entreprise et le poste dès les premières lignes, sans recopier l'objet.
+3. **Accroche** : situation vécue qui prépare le lien avec ce poste, sans recopier l'objet ni dérouler le CV.
 4. **Preuve** : une réalisation principale expliquée par problème → action → résultat attesté, différente d'une simple liste de puces du CV.
 5. **Promesse** : contribution plausible et apprentissage cohérent, sans supposition sur le fonctionnement interne de l'employeur.
-6. **Continuité** : les champs assemblés se lisent comme une seule lettre ; aucun fait majeur raconté deux fois ; transitions naturelles.
+6. **Continuité** : les champs assemblés se lisent comme une seule lettre ; l'enjeu du premier paragraphe rejoint une mission vérifiée au deuxième, puis une contribution et un apprentissage au troisième ; aucun fait majeur raconté deux fois.
 7. **Exactitude** : distinction entre faits du candidat, faits de l'entreprise et compétences à apprendre ; aucun chiffre inventé ni responsabilité exclusive.
 8. **Rendu** : une page A4 au plus, texte relu et aucun contenu LaTeX dans les champs structurés.
 

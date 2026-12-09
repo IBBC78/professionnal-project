@@ -53,13 +53,14 @@ class GenerateOfferTests(unittest.TestCase):
         for locale in ("fr", "en"):
             with self.subTest(locale=locale):
                 result = generator.make_letter(offer, locale, sections)
-                self.assertEqual(result.count(r"\par\vspace{0.25cm}"), 3)
+                self.assertEqual(result.count(r"\par\vspace{0.25cm}"), 4)
                 self.assertEqual(result.count(r"\documentclass"), 1)
                 self.assertEqual(result.count(r"\textbf{Ibrahima Baldé Cissé}"), 1)
                 self.assertLess(result.index(r"% YOU"), result.index(r"% ME"))
                 self.assertLess(result.index(r"% ME"), result.index(r"% US"))
                 self.assertIn("Texte vérifié de la section you", result)
-                self.assertIn(r"\subject{", result)
+                self.assertIn(r"\textbf{", result)
+                self.assertNotIn(r"\subject{", result)
                 self.assertIn(r"A\&B", result)
                 self.assertNotIn("@@", result)
 
@@ -69,7 +70,7 @@ class GenerateOfferTests(unittest.TestCase):
         sections = {part: "Texte vérifié suffisamment long pour cette section."
                     for part in ("me", "you", "us", "closing")}
         result = generator.make_letter(offer, "fr", sections)
-        self.assertIn(r"\subject{Candidature au poste de Développeur Data - réf. ABC-12}", result)
+        self.assertIn(r"\textbf{Objet : Candidature au poste de Développeur Data - réf. ABC-12}", result)
 
     def test_letter_requires_research_sources(self):
         for sources in ([], ["not a url"], ["https://example.com", "file:///tmp/x"]):

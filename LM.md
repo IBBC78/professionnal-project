@@ -35,17 +35,17 @@ En français, employer « Madame, Monsieur, » si le destinataire est inconnu, p
 
 ## 3. Construire un récit continu
 
-Les champs `me`, `you`, `us`, `closing` sont des **emplacements techniques**. Le PDF place `me` avant `you`, puis `us` et `closing`. Écrire **une seule lettre** : chaque paragraphe doit donner une raison de lire le suivant. Trois paragraphes de corps suffisent généralement ; leur taille dépend du récit et non d'un quota. L'ordre des champs n'oblige pas à commencer par « Je suis étudiant… » : l'objet donne déjà le poste visé.
+Les champs `me`, `you`, `us`, `closing` sont des **emplacements techniques**. Le PDF place `me` avant `you`, puis `us` et `closing`. Écrire **une seule lettre** : chaque paragraphe doit donner une raison de lire le suivant. Trois paragraphes de corps suffisent généralement ; leur taille dépend du récit et non d'un quota. L'ouverture présente le candidat avant de raconter l'exemple : le lecteur doit savoir qui parle et pour quel type de mission il postule.
 
-### `me` — un problème vécu et un choix réel
+### `me` — identité, intérêt et preuve vécue
 
-Ouvrir sur une situation concrète rencontrée chez Base for Music, avec juste assez de contexte pour comprendre le problème. Expliquer **une décision ou action personnelle**, puis ce qu'elle a rendu possible ou ce qu'elle a appris à Ibrahima. Introduire CY Tech et l'alternance quand c'est utile à la compréhension, sans réciter le cursus ni répéter l'objet. Ne raconter qu'une réalisation principale et éviter la liste de tâches ou de technologies.
+La première phrase présente Ibrahima comme **élève ingénieur en informatique à CY Tech et développeur en alternance chez Base for Music**, puis indique brièvement le type de travail recherché. Ne pas répéter l'intitulé de l'objet mot pour mot ni commencer par une formule administrative. Enchaîner sur une situation concrète rencontrée chez Base for Music, avec juste assez de contexte pour comprendre le problème. Expliquer **une décision ou action personnelle**, puis ce qu'elle a rendu possible ou ce qu'elle a appris à Ibrahima. Ne raconter qu'une réalisation principale et éviter la liste de tâches ou de technologies.
 
-Exemple de structure, à adapter aux faits : « En travaillant sur [situation], j'ai constaté [difficulté précise]. Pour [objectif], j'ai [action attestée]. Ce travail m'a montré [enjeu que le poste partage]. » Ce n'est pas une formule à recopier dans toutes les lettres : changer l'entrée selon la preuve choisie.
+Exemple de progression, à adapter aux faits : « Élève ingénieur à CY Tech et développeur en alternance chez Base for Music, je souhaite poursuivre dans [domaine lié à l'offre]. Sur [travail réel], j'ai rencontré [difficulté précise] et [action attestée]. Cette expérience m'a montré [enjeu que le poste partage]. » Ce n'est pas un texte à recopier dans toutes les lettres : varier l'entrée et choisir la preuve selon l'offre.
 
 ### `you` — le lien avec cette mission
 
-Reprendre **l'enjeu qui ressort de `me`** et montrer où il apparaît dans la mission vérifiée. Employer un fait d'entreprise seulement s'il éclaire ce lien ; ne pas consacrer un paragraphe à décrire l'entreprise. Préférer « C'est cette attention à [enjeu] que je retrouve dans [mission précise] » à « Ce qui m'attire particulièrement chez [entreprise]… ». Si le lien exige une analogie artificielle, changer de preuve avant de rédiger.
+Reprendre **l'enjeu qui ressort de `me`** et montrer où il apparaît dans la mission vérifiée. Nommer la mission avant un éventuel produit d'entreprise ; celui-ci n'apparaît que s'il éclaire précisément le travail visé. Deux phrases peuvent suffire. Ne pas expliquer à l'employeur comment fonctionne son produit ni déduire les besoins de ses utilisateurs sans source. Préférer « C'est cette attention à [enjeu] que je retrouve dans [mission précise] » à « Ce qui m'attire particulièrement chez [entreprise]… ». Si le lien exige une analogie artificielle, changer de preuve avant de rédiger.
 
 Ne pas prétendre avoir dirigé seul une refonte collective. Distinguer une mise en production confirmée d'un chantier encore en cours. Les appréciations du tuteur peuvent nourrir le choix d'un exemple, sans devenir une auto-évaluation du type « je suis autonome et excellent ». Employer des chiffres uniquement s'ils sont attestés, communicables et pertinents.
 
@@ -53,7 +53,7 @@ Ne pas prétendre avoir dirigé seul une refonte collective. Distinguer une mise
 
 Faire découler la projection du lien précédent : **ce que cette expérience permet d'apporter à la mission** et **ce que le poste permettrait d'apprendre**. Nommer une contribution plausible, sans annoncer une solution à un problème interne dont on ignore les contraintes. Ne pas répéter l'exemple Base for Music déjà raconté dans `me`. Une technologie citée dans l'annonce n'a de place que si elle explique le travail concret à accomplir. La motivation ne doit pas se réduire à une liste d'outils que le candidat aimerait apprendre.
 
-Pour une alternance, préciser seulement si utile le rythme CY Tech connu (2 semaines / 2 semaines en ING2 puis 1 semaine / 1 semaine en ING3) et l'objectif de poursuivre jusqu'au diplôme en 2028. Ne pas affirmer une date de fin du contrat actuel qui n'est pas confirmée.
+Le rythme CY Tech connu (2 semaines / 2 semaines en ING2 puis 1 semaine / 1 semaine en ING3) et l'objectif de poursuivre jusqu'au diplôme en 2028 sont des informations de candidature, **pas des arguments de motivation**. Ne les insérer dans le corps que si l'offre pose explicitement une contrainte de rythme ou de durée. Sinon, proposer d'en parler dans l'échange final sans détailler le calendrier. Ne pas affirmer une date de fin du contrat actuel qui n'est pas confirmée.
 
 ### `closing` — invitation à l'échange
 
@@ -75,7 +75,7 @@ Vérifier dans cet ordre :
 
 1. **Préparation** : offre accessible, employeur identifié, mission centrale et critère essentiel repérés ; source officielle et URL enregistrées.
 2. **Forme** : coordonnées, date, objet exact, appel, formule de politesse et signature ; aucun nom ou adresse inventé.
-3. **Accroche** : situation vécue qui prépare le lien avec ce poste, sans recopier l'objet ni dérouler le CV.
+3. **Accroche** : CY Tech et Base for Music identifient le candidat dès la première phrase ; l'intérêt professionnel mène à une situation vécue, sans recopier l'objet ni dérouler le CV.
 4. **Preuve** : une réalisation principale expliquée par problème → action → résultat attesté, différente d'une simple liste de puces du CV.
 5. **Promesse** : contribution plausible et apprentissage cohérent, sans supposition sur le fonctionnement interne de l'employeur.
 6. **Continuité** : les champs assemblés se lisent comme une seule lettre ; l'enjeu du premier paragraphe rejoint une mission vérifiée au deuxième, puis une contribution et un apprentissage au troisième ; aucun fait majeur raconté deux fois.

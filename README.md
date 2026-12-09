@@ -68,6 +68,8 @@ Le mode « Avec Codex » est sélectionné par défaut. Pour le CV, Codex lit [C
 
 En cas d'échec LaTeX, le générateur affiche maintenant la première erreur utile et conserve `lettre.failed.tex` et `lettre.failed.log` (ou les équivalents CV) dans `candidatures/offres/<id>/<fr|en>/`. Ces fichiers restent locaux et sont supprimés par `make clean-generated`.
 
+Si Codex renvoie « recherche de l'offre impossible », le CLI a répondu mais n'a pas pu vérifier l'annonce et une source officielle de l'employeur. Le message indique désormais son motif et l'URL concernée. Vérifier que cette URL s'ouvre depuis la machine qui exécute Make et que la recherche web du CLI Codex y fonctionne. Le générateur n'invente pas de lettre personnalisée lorsque cette vérification échoue. La note « CV raccourci » signale seulement un repli de mise en page du CV ; elle n'est pas la cause de l'échec de la lettre.
+
 ```sh
 make cv OFFER_ID=<id> LOCALE=fr GENERATOR=codex
 make lettre OFFER_ID=<id> LOCALE=en GENERATOR=codex

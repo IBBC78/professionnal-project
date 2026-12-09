@@ -84,6 +84,7 @@ def codex_draft(offer: dict, locale: str, kind: str, source: str) -> dict:
         properties["letter_research_status"] = {
             "type": "string", "enum": ["verified", "unavailable"],
         }
+        properties["letter_research_reason"] = {"type": "string"}
         properties["letter_sections"] = {
             "type": "object",
             "properties": {part: {"type": "string"} for part in
@@ -124,7 +125,10 @@ def codex_draft(offer: dict, locale: str, kind: str, source: str) -> dict:
             "Rends les quatre champs you, me, us et closing et les URL "
             "réellement consultées dans letter_sources. Si la recherche échoue, "
             "mets letter_research_status à unavailable, laisse letter_sources "
-            "vide et n'invente aucune information. Sinon mets verified. "
+            "vide et explique brièvement le blocage concret dans "
+            "letter_research_reason (URL inaccessible, site bloqué, "
+            "employeur ambigu ou recherche web indisponible). Sinon mets "
+            "verified et letter_research_reason à une chaîne vide. "
             "Suis les étapes de LM.md : analyse des exigences essentielles, "
             "fait d'entreprise vérifié, sélection d'une réalisation probante "
             "dans PROFIL.md, puis rédaction vous → moi → nous. Le champ you "
@@ -339,7 +343,12 @@ def main() -> None:
                              "I would welcome the opportunity to discuss my application.")
                 if mode == "codex":
                     if draft["letter_research_status"] != "verified":
-                        raise ValueError("Recherche web indisponible pour la lettre")
+                        reason = draft["letter_research_reason"].strip()[:500]
+                        raise ValueError(
+                            f"Lettre non générée : recherche de l'offre impossible. "
+                            f"{reason or 'Codex n’a pas donné de motif précis.'} "
+                            f"Offre : {offer['url']}"
+                        )
                     validate_letter_sources(draft["letter_sources"])
                     sections = draft["letter_sections"]
                 else:

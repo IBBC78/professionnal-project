@@ -6,11 +6,11 @@ Ce guide pilote la génération d'un **brouillon** à relire avant envoi. Il ada
 
 ### Lire l'offre et connaître l'entreprise
 
-1. Ouvrir l'URL de l'offre enregistrée dans `offres/catalogue.json`. Vérifier qu'elle correspond à une alternance, que l'employeur final est identifiable et que l'annonce reste accessible. Relever l'intitulé **exact**, une éventuelle référence, le lieu, les missions, l'équipe et le rythme ou la date demandés.
+1. Essayer d'ouvrir l'URL de l'offre enregistrée dans `offres/catalogue.json`. Vérifier qu'elle correspond à une alternance et identifier l'employeur final. Relever uniquement les éléments effectivement accessibles : intitulé, référence, lieu, missions, équipe, rythme ou date. Si l'ouverture directe échoue, chercher des extraits indexés de l'annonce officielle. Ils doivent confirmer le poste, l'employeur et suffisamment de missions pour personnaliser la lettre ; une simple ligne de résultat ne suffit pas.
 2. Séparer dans une courte analyse de travail les **exigences essentielles** des éléments simplement souhaités. Repérer le problème que le poste cherche à traiter, pas seulement la liste d'outils. Une mention de Python, Kubernetes ou d'IA dans l'annonce n'autorise pas à prétendre les maîtriser.
 3. Lire une page officielle de l'employeur. Garder **un seul fait utile** à la lettre : produit, public, projet, méthode de travail ou enjeu directement lié au poste. Vérifier ce fait à la source. Une réputation, une valeur ou un résultat commercial non vérifié ne doit pas être repris.
 4. Chercher le nom du destinataire **dans l'annonce ou une source officielle fiable**. S'il n'est pas établi, conserver « Madame, Monsieur, ». Ne jamais inventer un nom, une fonction ou une adresse postale pour remplir l'en-tête. Le générateur ne personnalise actuellement pas ce champ : si un nom vérifié est disponible, le signaler pour adaptation avant envoi.
-5. Enregistrer les URL effectivement consultées dans `letter_sources`. Au moins une doit soutenir le fait d'entreprise utilisé dans la lettre. Si l'offre, la recherche ou l'identité de l'employeur échoue, déclarer la recherche indisponible et **ne pas fabriquer de lettre personnalisée**.
+5. Enregistrer les URL effectivement consultées dans `letter_sources`. Au moins une doit soutenir le fait d'entreprise utilisé dans la lettre. Si l'annonce n'a été lue que dans des extraits indexés, signaler `limited`, décrire précisément cette limite et ne reprendre que les faits visibles. Si le poste, ses missions ou l'identité de l'employeur restent trop incertains, déclarer la recherche indisponible et **ne pas fabriquer de lettre personnalisée**.
 
 ### Sélectionner la preuve pertinente
 

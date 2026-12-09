@@ -70,7 +70,8 @@ def source_bullets(source: str) -> list[str]:
     return bullets
 
 
-def codex_draft(offer: dict, locale: str, kind: str, source: str) -> dict:
+def codex_draft(offer: dict, locale: str, kind: str, source: str,
+                compact_cv_seed: dict | None = None) -> dict:
     properties = {}
     if kind in ("cv", "pdf"):
         properties.update({
@@ -82,7 +83,7 @@ def codex_draft(offer: dict, locale: str, kind: str, source: str) -> dict:
         })
     if kind in ("lettre", "pdf"):
         properties["letter_research_status"] = {
-            "type": "string", "enum": ["verified", "unavailable"],
+            "type": "string", "enum": ["verified", "limited", "unavailable"],
         }
         properties["letter_research_reason"] = {"type": "string"}
         properties["letter_sections"] = {
@@ -113,22 +114,41 @@ def codex_draft(offer: dict, locale: str, kind: str, source: str) -> dict:
             "Pour le CV, applique CV.md. Reformule seulement l'accroche et les "
             "onze puces existantes dans le même ordre, sans nouveau fait. "
             "Si aucun changement sûr n'est utile, garde le texte d'origine.",
+            "Vise une accroche et des puces de longueur au plus égale aux "
+            "phrases d'origine : le CV doit tenir sur une page. Change "
+            "réellement l'angle et les verbes quand le fait le permet.",
             f"RÈGLES CV:\n{(ROOT / 'CV.md').read_text()}",
             f"TEMPLATE CV ({language}):\n{source}",
         ])
+        if compact_cv_seed is not None:
+            instructions.append(
+                "Cette première adaptation déborde d'une page. Réécris-la "
+                "plus brièvement, en conservant ses angles pertinents et "
+                "strictement les faits du template. Chaque nouvelle puce "
+                "doit être au plus aussi longue que sa puce source. "
+                "Première adaptation :\n"
+                + json.dumps(compact_cv_seed, ensure_ascii=False)
+            )
     if kind in ("lettre", "pdf"):
         instructions.extend([
             "Avant de rédiger la lettre, utilise la recherche web en direct. "
-            "Lis l'URL de l'offre et au moins une source publique officielle "
-            "sur l'entreprise. Si la recherche ou l'identification de "
-            "l'employeur échoue, signale l'échec au lieu d'inventer. "
+            "Essaie de lire l'URL de l'offre et lis au moins une source "
+            "publique officielle sur l'entreprise. Si l'URL directe est "
+            "bloquée mais que des extraits indexés de l'annonce officielle "
+            "confirment le poste, l'employeur et suffisamment de missions, "
+            "tu peux rédiger une lettre prudente fondée seulement sur les "
+            "faits effectivement lus. Dans ce cas, mets le statut limited "
+            "et explique la limite dans letter_research_reason. Si la "
+            "recherche, le poste ou l'employeur restent ambigus, signale "
+            "l'échec au lieu d'inventer. "
             "Rends les quatre champs you, me, us et closing et les URL "
             "réellement consultées dans letter_sources. Si la recherche échoue, "
             "mets letter_research_status à unavailable, laisse letter_sources "
             "vide et explique brièvement le blocage concret dans "
             "letter_research_reason (URL inaccessible, site bloqué, "
-            "employeur ambigu ou recherche web indisponible). Sinon mets "
-            "verified et letter_research_reason à une chaîne vide. "
+            "employeur ambigu ou recherche web indisponible). Si l'annonce "
+            "directe et l'entreprise sont vérifiées, mets verified et "
+            "letter_research_reason à une chaîne vide. "
             "Suis les étapes de LM.md : analyse des exigences essentielles, "
             "fait d'entreprise vérifié, sélection d'une réalisation probante "
             "dans PROFIL.md, puis rédaction vous → moi → nous. Le champ you "
@@ -320,6 +340,20 @@ def main() -> None:
                     revisions = cv_revisions(source, draft)
                 else:
                     revisions = [None]
+                if mode == "codex":
+                    target.write_text(adapt_cv(source, revisions[0]))
+                    if compile_pages(target, staging, env) > 1:
+                        try:
+                            compact = codex_draft(
+                                offer, locale, "cv", source,
+                                compact_cv_seed={key: draft[key] for key in
+                                                 ("cv_summary", "cv_bullets")})
+                            compact_revisions = cv_revisions(source, compact)
+                            # Une réponse invalide ne doit pas bloquer le repli sûr.
+                            adapt_cv(source, compact_revisions[0])
+                            revisions = compact_revisions
+                        except (RuntimeError, ValueError, KeyError) as error:
+                            print(f"NOTE: Réécriture courte indisponible : {error}")
                 for attempt, revision in enumerate(revisions):
                     target.write_text(adapt_cv(source, revision) if revision else source)
                     pages = compile_pages(target, staging, env)
@@ -342,7 +376,7 @@ def main() -> None:
                              if locale == "fr" else
                              "I would welcome the opportunity to discuss my application.")
                 if mode == "codex":
-                    if draft["letter_research_status"] != "verified":
+                    if draft["letter_research_status"] not in ("verified", "limited"):
                         reason = draft["letter_research_reason"].strip()[:500]
                         raise ValueError(
                             f"Lettre non générée : recherche de l'offre impossible. "
@@ -350,6 +384,11 @@ def main() -> None:
                             f"Offre : {offer['url']}"
                         )
                     validate_letter_sources(draft["letter_sources"])
+                    if draft["letter_research_status"] == "limited":
+                        print("NOTE: annonce inaccessible directement ; lettre "
+                              "rédigée à partir des sources indexées et "
+                              "officielles. Vérifiez l'offre avant envoi. "
+                              + draft["letter_research_reason"].strip()[:300])
                     sections = draft["letter_sections"]
                 else:
                     sections = default_sections
